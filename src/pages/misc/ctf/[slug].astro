@@ -1,0 +1,42 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import CaseStudyView from '../../../components/CaseStudyView.astro';
+
+export async function getStaticPaths() {
+  const entries = await getCollection('ctf', ({ data }) => data.draft !== true);
+  return entries.map((entry) => ({
+    params: { slug: entry.id },
+    props: { entry },
+  }));
+}
+
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+---
+
+<BaseLayout
+  title={entry.data.title}
+  description={entry.data.subtitle}
+  ogType="article"
+>
+  <CaseStudyView
+    title={entry.data.title}
+    subtitle={entry.data.subtitle}
+    date={entry.data.date}
+    role={entry.data.role}
+    tags={entry.data.tags}
+    heroImage={entry.data.heroImage}
+    heroAlt={entry.data.heroAlt}
+    resources={entry.data.resources}
+    backLabel="← Back to Misc"
+    backHref="/misc/"
+    breadcrumbs={[
+      { label: 'Misc', href: '/misc/' },
+      { label: entry.data.event ?? 'CTF Write-ups' },
+      { label: entry.data.title },
+    ]}
+  >
+    <Content />
+  </CaseStudyView>
+</BaseLayout>

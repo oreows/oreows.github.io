@@ -1,0 +1,112 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { AWARDS } from '../data/awards';
+
+const featuredAward = AWARDS.find((a) => a.featured);
+const otherAwards = AWARDS.filter((a) => !a.featured);
+---
+
+<BaseLayout
+  title="Awards"
+  description="Hall of Fame featuring AFA CyberPatriot Platinum competition honors and future collegiate awards."
+>
+  <section class="border-b border-[#26262B] py-14 sm:py-20">
+    <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl space-y-4" data-reveal>
+        <p class="section-eyebrow">Hall of Fame // Honors</p>
+        <h1 class="font-display text-4xl font-bold tracking-tight text-[#F4F4F5] sm:text-5xl">
+          Awards &amp; Distinctions
+        </h1>
+        <p class="text-base leading-relaxed text-[#A1A1AA] sm:text-lg">
+          Competitive cyber defense milestones and upcoming collegiate honors.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-16 sm:py-24">
+    <div class="mx-auto max-w-6xl space-y-8 px-4 sm:px-6 lg:px-8">
+      {/* Featured Award */}
+      {
+        featuredAward && (
+          <article
+            data-reveal
+            class="relative overflow-hidden rounded-2xl border border-[#CFB991]/70 bg-[#151518] p-8 sm:p-10"
+          >
+            <div class="flex flex-wrap items-center justify-between gap-4">
+              <div class="flex flex-wrap items-center gap-3">
+                <span class="rounded bg-[#CFB991] px-3 py-1 font-mono text-xs font-semibold uppercase tracking-wider text-[#0B0B0D]">
+                  Featured Honor
+                </span>
+                <span class="rounded border border-[#CFB991]/50 bg-[#CFB991]/10 px-3 py-1 font-mono text-xs text-[#CFB991]">
+                  {featuredAward.tier}
+                </span>
+              </div>
+              <span class="font-mono text-sm text-[#CFB991]">{featuredAward.timeframe}</span>
+            </div>
+
+            <h2 class="mt-6 font-display text-3xl font-bold tracking-tight text-[#F4F4F5] sm:text-4xl">
+              {featuredAward.title}
+            </h2>
+            <p class="mt-2 font-mono text-xs uppercase tracking-wider text-[#A1A1AA]">
+              {featuredAward.organization}
+            </p>
+            <p class="mt-5 max-w-3xl text-base leading-relaxed text-[#A1A1AA]">
+              {featuredAward.description}
+            </p>
+
+            <div class="mt-7 grid gap-3 border-t border-[#26262B] pt-6 sm:grid-cols-3">
+              {featuredAward.highlights.map((item) => (
+                <div class="rounded-lg border border-[#26262B] bg-[#0B0B0D] px-4 py-3 font-mono text-xs text-[#F4F4F5]">
+                  <span class="mr-2 text-[#CFB991]">◆</span>
+                  {item}
+                </div>
+              ))}
+            </div>
+          </article>
+        )
+      }
+
+      {/* Additional / Placeholder Milestone Grid */}
+      <div class="grid gap-6 md:grid-cols-3">
+        {
+          otherAwards.map((award, idx) => (
+            <article
+              data-reveal
+              data-reveal-delay={idx * 60}
+              class:list={[
+                'flex flex-col justify-between rounded-xl p-6',
+                award.isPlaceholder
+                  ? 'border border-dashed border-[#26262B] bg-[#151518]/60'
+                  : 'editorial-card-hover',
+              ]}
+            >
+              <div>
+                <div class="flex items-center justify-between gap-2">
+                  <span class="font-mono text-[11px] uppercase tracking-wider text-[#CFB991]">
+                    {award.tier}
+                  </span>
+                  <span class="font-mono text-xs text-[#A1A1AA]">{award.timeframe}</span>
+                </div>
+
+                <h3 class="mt-4 font-display text-xl font-bold text-[#F4F4F5]">
+                  {award.title}
+                </h3>
+                <p class="mt-1 font-mono text-xs text-[#A1A1AA]">{award.organization}</p>
+                <p class="mt-4 text-sm leading-relaxed text-[#A1A1AA]">
+                  {award.description}
+                </p>
+              </div>
+
+              <div class="mt-6 flex flex-wrap gap-1.5 border-t border-[#26262B] pt-4">
+                {award.highlights.map((h) => (
+                  <span class="pill-tag">{h}</span>
+                ))}
+              </div>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+</BaseLayout>

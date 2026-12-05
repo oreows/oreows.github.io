@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 1125" fill="none">
+  <rect width="900" height="1125" fill="#151518"/>
+  <rect x="36" y="36" width="828" height="1053" stroke="#26262B" stroke-width="2"/>
+  <circle cx="450" cy="520" r="280" stroke="#26262B" stroke-width="2"/>
+  <circle cx="450" cy="520" r="210" stroke="#CFB991" stroke-opacity="0.55" stroke-width="2"/>
+  <circle cx="450" cy="520" r="140" stroke="#F4F4F5" stroke-opacity="0.28" stroke-width="2"/>
+  <text x="72" y="1020" font-family="monospace" font-size="22" fill="#CFB991">FRAME 05 // PORTRAIT 4:5</text>
+</svg>

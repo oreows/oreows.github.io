@@ -1,0 +1,108 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ProjectCard from '../../components/ProjectCard.astro';
+import { PROJECTS, TRACKS, type ProjectTrack } from '../../data/projects';
+
+const trackOrder: ProjectTrack[] = ['security', 'cloud', 'ai', 'economics'];
+const flagshipProjects = trackOrder
+  .map((track) => PROJECTS.find((p) => p.track === track && p.featured) ?? PROJECTS.find((p) => p.track === track))
+  .filter((p): p is NonNullable<typeof p> => Boolean(p));
+---
+
+<BaseLayout
+  title="Projects"
+  description="Flagship engineering projects and track hubs spanning Security & Networking, Cloud Infrastructure, AI & ML, and Economics."
+>
+  <section class="border-b border-[#26262B] py-16 sm:py-20">
+    <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl space-y-4" data-reveal>
+        <p class="section-eyebrow">Projects // Hybrid Hub</p>
+        <h1 class="font-display text-4xl font-bold tracking-tight text-[#F4F4F5] sm:text-5xl">
+          Selected Systems, Labs &amp; Studies
+        </h1>
+        <p class="text-base leading-relaxed text-[#A1A1AA] sm:text-lg">
+          One flagship build from each core track below, followed by dedicated gateways into
+          Security &amp; Networking, Cloud, AI, and Economics.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Flagship Showcase (Top: 1 Featured per Track) -->
+  <section class="border-b border-[#26262B] py-16 sm:py-20">
+    <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+      <div class="mb-10 flex items-end justify-between gap-4" data-reveal>
+        <div>
+          <p class="section-eyebrow">Flagship Showcase</p>
+          <h2 class="mt-2 font-display text-2xl font-bold text-[#F4F4F5] sm:text-3xl">
+            Featured Across All Four Tracks
+          </h2>
+        </div>
+      </div>
+
+      <div class="grid gap-6 lg:grid-cols-2">
+        {
+          flagshipProjects.map((project, idx) => (
+            <ProjectCard project={project} showTrackBadge={true} delayMs={idx * 60} />
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- 4 Visual Gateways (Bottom) -->
+  <section class="py-16 sm:py-24">
+    <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+      <div class="mb-10" data-reveal>
+        <p class="section-eyebrow">Track Subfolders</p>
+        <h2 class="mt-2 font-display text-2xl font-bold text-[#F4F4F5] sm:text-3xl">
+          Browse by Discipline
+        </h2>
+      </div>
+
+      <div class="grid gap-6 md:grid-cols-2">
+        {
+          trackOrder.map((slug, idx) => {
+            const track = TRACKS[slug];
+            const count = PROJECTS.filter((p) => p.track === slug).length;
+            return (
+              <a
+                href={`/projects/${track.slug}/`}
+                data-reveal
+                data-reveal-delay={idx * 60}
+                class="editorial-card-hover group flex flex-col justify-between p-7 sm:p-8"
+              >
+                <div>
+                  <div class="flex items-center justify-between gap-3">
+                    <span class="font-mono text-xs text-[#CFB991]">{track.eyebrow}</span>
+                    <span class="rounded border border-[#26262B] bg-[#0B0B0D] px-2.5 py-0.5 font-mono text-xs text-[#A1A1AA]">
+                      {count} {count === 1 ? 'Project' : 'Projects'}
+                    </span>
+                  </div>
+
+                  <h3 class="mt-4 font-display text-2xl font-bold text-[#F4F4F5] transition-colors group-hover:text-[#CFB991] sm:text-3xl">
+                    {track.title}
+                  </h3>
+                  <p class="mt-3 text-sm leading-relaxed text-[#A1A1AA] sm:text-base">
+                    {track.description}
+                  </p>
+                </div>
+
+                <div class="mt-8 space-y-4 border-t border-[#26262B] pt-5">
+                  <div class="flex flex-wrap gap-2">
+                    {track.previewTopics.map((topic) => (
+                      <span class="pill-tag">{topic}</span>
+                    ))}
+                  </div>
+                  <div class="font-mono text-xs font-medium text-[#CFB991]">
+                    Enter {track.shortTitle} Track →
+                  </div>
+                </div>
+              </a>
+            );
+          })
+        }
+      </div>
+    </div>
+  </section>
+</BaseLayout>

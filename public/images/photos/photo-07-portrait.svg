@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 1260" fill="none">
+  <rect width="900" height="1260" fill="#151518"/>
+  <rect x="36" y="36" width="828" height="1188" stroke="#26262B" stroke-width="2"/>
+  <path d="M120 420 H780 M120 480 H780 M240 420 V960 M660 420 V960" stroke="#CFB991" stroke-opacity="0.45" stroke-width="2.5"/>
+  <text x="72" y="1150" font-family="monospace" font-size="22" fill="#CFB991">FRAME 07 // PORTRAIT</text>
+</svg>

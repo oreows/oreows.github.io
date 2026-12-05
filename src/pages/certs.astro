@@ -1,0 +1,136 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { CERTS } from '../data/certs';
+
+const earnedCerts = CERTS.filter((c) => c.status === 'earned');
+const inProgressCerts = CERTS.filter((c) => c.status === 'in-progress');
+---
+
+<BaseLayout
+  title="Certifications"
+  description="Industry certifications earned and in progress across AI, Cybersecurity, Cloud, and Networking."
+>
+  <section class="border-b border-[#26262B] py-14 sm:py-20">
+    <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl space-y-4" data-reveal>
+        <p class="section-eyebrow">Credentials // Verified &amp; Active Track</p>
+        <h1 class="font-display text-4xl font-bold tracking-tight text-[#F4F4F5] sm:text-5xl">
+          Certifications
+        </h1>
+        <p class="text-base leading-relaxed text-[#A1A1AA] sm:text-lg">
+          Completed credentials and active exam tracks spanning applied AI, cybersecurity operations,
+          cloud architecture, and enterprise networking.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Band 1: Earned Credentials -->
+  <section class="border-b border-[#26262B] py-16 sm:py-20">
+    <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+      <div class="mb-8 flex items-center justify-between gap-4" data-reveal>
+        <div>
+          <p class="section-eyebrow">Band 01</p>
+          <h2 class="mt-2 font-display text-2xl font-bold text-[#F4F4F5] sm:text-3xl">
+            Earned Credentials
+          </h2>
+        </div>
+        <span class="rounded border border-[#CFB991]/50 bg-[#CFB991]/10 px-3 py-1 font-mono text-xs text-[#CFB991]">
+          {earnedCerts.length} Verified
+        </span>
+      </div>
+
+      <div class="grid gap-6 md:grid-cols-2">
+        {
+          earnedCerts.map((cert, idx) => (
+            <article
+              data-reveal
+              data-reveal-delay={idx * 60}
+              class="editorial-card-hover flex flex-col justify-between p-7"
+            >
+              <div>
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <span class="rounded border border-[#CFB991]/50 bg-[#CFB991]/10 px-2.5 py-0.5 font-mono text-[11px] uppercase tracking-wider text-[#CFB991]">
+                    {cert.domain}
+                  </span>
+                  <span class="font-mono text-xs text-[#F4F4F5]">{cert.dateLabel}</span>
+                </div>
+
+                <h3 class="mt-4 font-display text-2xl font-bold text-[#F4F4F5]">
+                  {cert.name}
+                </h3>
+                <p class="mt-1 font-mono text-xs text-[#CFB991]">Issued by {cert.issuer}</p>
+                <p class="mt-4 text-sm leading-relaxed text-[#A1A1AA]">{cert.summary}</p>
+              </div>
+
+              {cert.verifyUrl && (
+                <div class="mt-6 border-t border-[#26262B] pt-5">
+                  <a
+                    href={cert.verifyUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="btn-gold px-4 py-2 text-xs"
+                  >
+                    <span>Verify Credential</span>
+                    <span aria-hidden="true">↗</span>
+                  </a>
+                </div>
+              )}
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- Band 2: In Progress / Expected -->
+  <section class="py-16 sm:py-24">
+    <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+      <div class="mb-8 flex items-center justify-between gap-4" data-reveal>
+        <div>
+          <p class="section-eyebrow">Band 02</p>
+          <h2 class="mt-2 font-display text-2xl font-bold text-[#F4F4F5] sm:text-3xl">
+            In Progress / Expected
+          </h2>
+        </div>
+        <span class="rounded border border-dashed border-[#CFB991]/60 px-3 py-1 font-mono text-xs text-[#A1A1AA]">
+          {inProgressCerts.length} Active Targets
+        </span>
+      </div>
+
+      <div class="grid gap-6 md:grid-cols-3">
+        {
+          inProgressCerts.map((cert, idx) => (
+            <article
+              data-reveal
+              data-reveal-delay={idx * 60}
+              class="flex flex-col justify-between rounded-xl border border-dashed border-[#CFB991]/55 bg-[#151518] p-6 transition-colors hover:border-[#CFB991]"
+            >
+              <div>
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <span class="rounded border border-[#26262B] bg-[#0B0B0D] px-2.5 py-0.5 font-mono text-[11px] uppercase tracking-wider text-[#CFB991]">
+                    {cert.domain}
+                  </span>
+                  <span class="rounded border border-[#CFB991]/40 bg-[#CFB991]/10 px-2.5 py-0.5 font-mono text-[11px] text-[#CFB991]">
+                    {cert.dateLabel}
+                  </span>
+                </div>
+
+                <h3 class="mt-4 font-display text-xl font-bold text-[#F4F4F5]">
+                  {cert.name}
+                </h3>
+                <p class="mt-1 font-mono text-xs text-[#A1A1AA]">{cert.issuer}</p>
+                <p class="mt-4 text-sm leading-relaxed text-[#A1A1AA]">{cert.summary}</p>
+              </div>
+
+              <div class="mt-6 flex items-center gap-2 border-t border-[#26262B] pt-4 font-mono text-xs text-[#A1A1AA]">
+                <span class="h-2 w-2 rounded-full bg-[#CFB991]" aria-hidden="true" />
+                <span>Exam Prep Active</span>
+              </div>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+</BaseLayout>

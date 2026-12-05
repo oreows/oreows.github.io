@@ -1,0 +1,132 @@
+---
+import type { ProjectItem } from '../data/projects';
+import { TRACKS } from '../data/projects';
+
+interface Props {
+  project: ProjectItem;
+  showTrackBadge?: boolean;
+  delayMs?: number;
+}
+
+const { project, showTrackBadge = false, delayMs = 0 } = Astro.props;
+const trackMeta = TRACKS[project.track];
+const caseStudyHref = project.caseStudySlug
+  ? `/projects/${project.track}/${project.caseStudySlug}/`
+  : null;
+---
+
+<article
+  data-reveal
+  data-reveal-delay={delayMs}
+  data-security-category={project.securityCategory ?? ''}
+  class="editorial-card-hover flex h-full flex-col justify-between p-6 sm:p-7"
+>
+  <div class="space-y-5">
+    <!-- Top Meta Row -->
+    <div class="flex flex-wrap items-center justify-between gap-2">
+      <div class="flex flex-wrap items-center gap-2">
+        {showTrackBadge && (
+          <span class="rounded border border-[#CFB991]/40 bg-[#CFB991]/10 px-2.5 py-0.5 font-mono text-[11px] uppercase tracking-wider text-[#CFB991]">
+            {trackMeta.shortTitle}
+          </span>
+        )}
+        {project.securityCategory && (
+          <span class="rounded border border-[#26262B] bg-[#0B0B0D] px-2.5 py-0.5 font-mono text-[11px] text-[#CFB991]">
+            {project.securityCategory}
+          </span>
+        )}
+      </div>
+      <span class="font-mono text-xs text-[#A1A1AA]">{project.date}</span>
+    </div>
+
+    <!-- Title -->
+    <h3 class="font-display text-xl font-bold leading-snug text-[#F4F4F5] sm:text-2xl">
+      {project.title}
+    </h3>
+
+    <!-- Optional Diagram / Image Slot -->
+    {
+      (project.diagramImage || project.diagramLabel) && (
+        <div class="overflow-hidden rounded-lg border border-[#26262B] bg-[#0B0B0D]">
+          {project.diagramImage ? (
+            <img
+              src={project.diagramImage}
+              alt={project.diagramAlt ?? project.title}
+              loading="lazy"
+              class="h-44 w-full object-cover"
+            />
+          ) : (
+            <div class="flex items-center justify-between gap-3 px-4 py-3">
+              <span class="font-mono text-xs text-[#A1A1AA]">{project.diagramLabel}</span>
+              <span class="shrink-0 font-mono text-[10px] uppercase tracking-widest text-[#CFB991]">
+                Diagram
+              </span>
+            </div>
+          )}
+        </div>
+      )
+    }
+
+    <!-- Problem -> Setup -> Outcome Breakdown -->
+    <dl class="space-y-3 border-t border-[#26262B] pt-4 text-sm">
+      <div>
+        <dt class="font-mono text-[11px] uppercase tracking-wider text-[#CFB991]">Problem</dt>
+        <dd class="mt-1 leading-relaxed text-[#A1A1AA]">{project.problem}</dd>
+      </div>
+      <div>
+        <dt class="font-mono text-[11px] uppercase tracking-wider text-[#CFB991]">Setup</dt>
+        <dd class="mt-1 leading-relaxed text-[#A1A1AA]">{project.setup}</dd>
+      </div>
+      <div>
+        <dt class="font-mono text-[11px] uppercase tracking-wider text-[#CFB991]">Outcome</dt>
+        <dd class="mt-1 leading-relaxed text-[#F4F4F5]">{project.outcome}</dd>
+      </div>
+    </dl>
+  </div>
+
+  <!-- Tech Stack & Action Links -->
+  <div class="mt-6 space-y-5 border-t border-[#26262B] pt-5">
+    <div class="flex flex-wrap gap-1.5">
+      {project.techStack.map((tech) => <span class="pill-tag">{tech}</span>)}
+    </div>
+
+    <div class="flex flex-wrap items-center gap-3">
+      {
+        caseStudyHref && (
+          <a
+            href={caseStudyHref}
+            class="btn-gold px-4 py-2 text-xs"
+          >
+            <span>Read Case Study →</span>
+          </a>
+        )
+      }
+      {
+        project.githubUrl && (
+          <a
+            href={project.githubUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn-outline px-3.5 py-2 font-mono text-xs"
+          >
+            <span>GitHub</span>
+            <span aria-hidden="true">↗</span>
+          </a>
+        )
+      }
+      {
+        project.demoUrl && (
+          <a
+            href={project.demoUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn-outline px-3.5 py-2 font-mono text-xs"
+          >
+            <span>Live Demo</span>
+            <span aria-hidden="true">↗</span>
+          </a>
+        )
+      }
+    </div>
+  </div>
+</article>

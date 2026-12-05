@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" fill="none">
+  <rect width="1200" height="630" fill="#0B0B0D"/>
+  <g opacity="0.25" stroke="#26262B" stroke-width="1">
+    <path d="M0 90 H1200 M0 180 H1200 M0 270 H1200 M0 360 H1200 M0 450 H1200 M0 540 H1200"/>
+    <path d="M120 0 V630 M240 0 V630 M360 0 V630 M480 0 V630 M600 0 V630 M720 0 V630 M840 0 V630 M960 0 V630 M1080 0 V630"/>
+  </g>
+  <text x="64" y="72" font-family="monospace" font-size="16" fill="#CFB991" letter-spacing="3">CLOUD IAC // TERRAFORM MULTI-TIER AWS VPC</text>
+
+  <rect x="64" y="116" width="1072" height="404" rx="14" fill="#151518" stroke="#26262B" stroke-width="1.5"/>
+
+  <!-- Public Tier -->
+  <rect x="96" y="156" width="290" height="324" rx="10" fill="#0B0B0D" stroke="#CFB991" stroke-opacity="0.65"/>
+  <text x="120" y="194" font-family="monospace" font-size="13" fill="#CFB991">01 · PUBLIC SUBNETS (2 AZ)</text>
+  <rect x="120" y="220" width="242" height="72" rx="8" fill="#151518" stroke="#26262B"/>
+  <text x="138" y="252" font-family="sans-serif" font-size="16" font-weight="700" fill="#F4F4F5">Application Load Balancer</text>
+  <text x="138" y="274" font-family="monospace" font-size="12" fill="#A1A1AA">HTTPS 443 Ingress Only</text>
+  <rect x="120" y="314" width="242" height="72" rx="8" fill="#151518" stroke="#26262B"/>
+  <text x="138" y="346" font-family="sans-serif" font-size="16" font-weight="700" fill="#F4F4F5">NAT Gateways</text>
+  <text x="138" y="368" font-family="monospace" font-size="12" fill="#A1A1AA">Zero Public SSH / RDP</text>
+
+  <!-- Private App Tier -->
+  <rect x="455" y="156" width="290" height="324" rx="10" fill="#0B0B0D" stroke="#26262B"/>
+  <text x="479" y="194" font-family="monospace" font-size="13" fill="#CFB991">02 · PRIVATE APP SUBNETS</text>
+  <rect x="479" y="220" width="242" height="72" rx="8" fill="#151518" stroke="#26262B"/>
+  <text x="497" y="252" font-family="sans-serif" font-size="16" font-weight="700" fill="#F4F4F5">App &amp; Container Nodes</text>
+  <text x="497" y="274" font-family="monospace" font-size="12" fill="#A1A1AA">SG Ingress Strictly from ALB</text>
+  <rect x="479" y="314" width="242" height="72" rx="8" fill="#151518" stroke="#26262B"/>
+  <text x="497" y="346" font-family="sans-serif" font-size="16" font-weight="700" fill="#F4F4F5">SSM Session Manager</text>
+  <text x="497" y="368" font-family="monospace" font-size="12" fill="#A1A1AA">IAM Audited Admin Access</text>
+
+  <!-- Isolated Data Tier -->
+  <rect x="814" y="156" width="290" height="324" rx="10" fill="#0B0B0D" stroke="#26262B"/>
+  <text x="838" y="194" font-family="monospace" font-size="13" fill="#CFB991">03 · ISOLATED DATA &amp; LOGS</text>
+  <rect x="838" y="220" width="242" height="72" rx="8" fill="#151518" stroke="#26262B"/>
+  <text x="856" y="252" font-family="sans-serif" font-size="16" font-weight="700" fill="#F4F4F5">Private Data Subnet</text>
+  <text x="856" y="274" font-family="monospace" font-size="12" fill="#A1A1AA">No Internet Gateway Route</text>
+  <rect x="838" y="314" width="242" height="72" rx="8" fill="#151518" stroke="#26262B"/>
+  <text x="856" y="346" font-family="sans-serif" font-size="16" font-weight="700" fill="#F4F4F5">CloudTrail + Flow Logs</text>
+  <text x="856" y="368" font-family="monospace" font-size="12" fill="#A1A1AA">KMS Encrypted S3 Archive</text>
+
+  <path d="M386 256 H470" stroke="#CFB991" stroke-width="2"/>
+  <path d="M745 256 H830" stroke="#CFB991" stroke-width="2" stroke-dasharray="6 5"/>
+  <text x="64" y="574" font-family="monospace" font-size="13" fill="#A1A1AA">TERRAFORM IAC // GITHUB ACTIONS STATIC SECURITY CHECKS</text>
+</svg>

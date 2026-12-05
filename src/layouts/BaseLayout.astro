@@ -1,0 +1,164 @@
+---
+import '../styles/global.css';
+import Navbar from '../components/Navbar.astro';
+import Footer from '../components/Footer.astro';
+import { SITE } from '../data/site';
+
+interface Props {
+  title: string;
+  description?: string;
+  ogType?: 'website' | 'article';
+}
+
+const {
+  title,
+  description = SITE.tagline,
+  ogType = 'website',
+} = Astro.props;
+
+const fullTitle = `${title} | ${SITE.name}`;
+const canonicalUrl = new URL(Astro.url.pathname, Astro.site ?? 'https://oreows.github.io').toString();
+---
+
+<!doctype html>
+<html lang="en" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalUrl} />
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+    <!-- OpenGraph -->
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content={ogType} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:site_name" content={SITE.name} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={fullTitle} />
+    <meta name="twitter:description" content={description} />
+
+    <!-- Google Fonts: Space Grotesk, Inter, JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body class="flex min-h-screen flex-col bg-[#0B0B0D] text-[#F4F4F5] antialiased">
+    <a
+      href="#main-content"
+      class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-lg focus:bg-[#CFB991] focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-[#0B0B0D]"
+    >
+      Skip to main content
+    </a>
+
+    <Navbar />
+
+    <main id="main-content" class="flex-1">
+      <slot />
+    </main>
+
+    <Footer />
+
+    <script>
+      import { copyTextToClipboard } from '../utils/clipboard';
+
+      function initGlobalInteractions() {
+        const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+        // 1. Scroll Reveal via IntersectionObserver (~60ms stagger)
+        const revealEls = Array.from(document.querySelectorAll<HTMLElement>('[data-reveal]'));
+        if (reducedMotion || !('IntersectionObserver' in window)) {
+          revealEls.forEach((el) => el.classList.add('is-visible'));
+        } else {
+          const observer = new IntersectionObserver(
+            (entries) => {
+              entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                  const el = entry.target as HTMLElement;
+                  const delayMs = Number(el.dataset.revealDelay || '0');
+                  if (delayMs > 0) {
+                    el.style.transitionDelay = `${delayMs}ms`;
+                  }
+                  el.classList.add('is-visible');
+                  observer.unobserve(el);
+                }
+              });
+            },
+            { threshold: 0.08, rootMargin: '0px 0px -30px 0px' }
+          );
+
+          revealEls.forEach((el) => {
+            if (!el.classList.contains('is-visible')) {
+              observer.observe(el);
+            }
+          });
+        }
+
+        // 2. Subtle Hero Parallax
+        const parallaxEls = Array.from(document.querySelectorAll<HTMLElement>('[data-parallax]'));
+        if (!reducedMotion && parallaxEls.length > 0) {
+          let ticking = false;
+          const updateParallax = () => {
+            const y = window.scrollY;
+            if (y <= window.innerHeight * 1.2) {
+              parallaxEls.forEach((el) => {
+                const speed = Number(el.dataset.parallax || '0.06');
+                el.style.transform = `translate3d(0, ${(y * speed).toFixed(1)}px, 0)`;
+              });
+            }
+            ticking = false;
+          };
+
+          window.addEventListener(
+            'scroll',
+            () => {
+              if (!ticking) {
+                window.requestAnimationFrame(updateParallax);
+                ticking = true;
+              }
+            },
+            { passive: true }
+          );
+        }
+
+        // 3. Global 1-click Copy Email buttons
+        const copyButtons = document.querySelectorAll<HTMLButtonElement>('[data-copy-email]');
+        copyButtons.forEach((btn) => {
+          if (btn.dataset.copyBound === 'true') return;
+          btn.dataset.copyBound = 'true';
+
+          btn.addEventListener('click', async () => {
+            const email = btn.dataset.copyEmail || 'garunku@purdue.edu';
+            const labelEl = btn.querySelector<HTMLElement>('[data-copy-label]');
+            const defaultLabel = labelEl?.dataset.defaultLabel || labelEl?.textContent || 'Copy Email';
+
+            await copyTextToClipboard(email);
+
+            if (labelEl) {
+              labelEl.textContent = 'Copied!';
+              btn.classList.add('border-[#CFB991]', 'text-[#CFB991]');
+              window.setTimeout(() => {
+                labelEl.textContent = defaultLabel;
+                btn.classList.remove('border-[#CFB991]', 'text-[#CFB991]');
+              }, 2000);
+            }
+          });
+        });
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', initGlobalInteractions);
+      } else {
+        initGlobalInteractions();
+      }
+      document.addEventListener('astro:page-load', initGlobalInteractions);
+    </script>
+  </body>
+</html>

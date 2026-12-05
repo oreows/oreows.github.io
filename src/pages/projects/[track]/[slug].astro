@@ -1,0 +1,47 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import CaseStudyView from '../../../components/CaseStudyView.astro';
+import { TRACKS } from '../../../data/projects';
+
+export async function getStaticPaths() {
+  const entries = await getCollection('projects', ({ data }) => !data.draft);
+  return entries.map((entry) => ({
+    params: {
+      track: entry.data.track,
+      slug: entry.id,
+    },
+    props: { entry },
+  }));
+}
+
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+const trackMeta = TRACKS[entry.data.track];
+---
+
+<BaseLayout
+  title={entry.data.title}
+  description={entry.data.subtitle}
+  ogType="article"
+>
+  <CaseStudyView
+    title={entry.data.title}
+    subtitle={entry.data.subtitle}
+    date={entry.data.date}
+    role={entry.data.role}
+    tags={entry.data.tags}
+    heroImage={entry.data.heroImage}
+    heroAlt={entry.data.heroAlt}
+    resources={entry.data.resources}
+    backLabel={`← Back to ${trackMeta.title}`}
+    backHref={`/projects/${trackMeta.slug}/`}
+    breadcrumbs={[
+      { label: 'Projects', href: '/projects/' },
+      { label: trackMeta.shortTitle, href: `/projects/${trackMeta.slug}/` },
+      { label: entry.data.title },
+    ]}
+  >
+    <Content />
+  </CaseStudyView>
+</BaseLayout>

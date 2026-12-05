@@ -1,0 +1,312 @@
+---
+import { SITE } from '../data/site';
+
+const pathname = Astro.url.pathname;
+
+function isRouteActive(target: string): boolean {
+  if (target === '/') {
+    return pathname === '/' || pathname === '';
+  }
+  return pathname === target || pathname.startsWith(target);
+}
+
+const navLinks = [
+  { label: 'About', href: '/' },
+  { label: 'Projects', href: '/projects/' },
+  { label: 'Experience', href: '/experience/' },
+  { label: 'Certs', href: '/certs/' },
+];
+
+const projectSubLinks = [
+  { label: 'Security & Networking', href: '/projects/security/' },
+  { label: 'Cloud', href: '/projects/cloud/' },
+  { label: 'AI', href: '/projects/ai/' },
+  { label: 'Economics', href: '/projects/economics/' },
+];
+
+const overlayLinks = [
+  { label: 'About', href: '/' },
+  { label: 'Projects', href: '/projects/', children: projectSubLinks },
+  { label: 'Experience', href: '/experience/' },
+  { label: 'Education', href: '/education/' },
+  { label: 'Certifications', href: '/certs/' },
+  { label: 'Awards', href: '/awards/' },
+  { label: 'Research', href: '/research/' },
+  { label: 'Misc', href: '/misc/' },
+];
+---
+
+<header class="sticky top-0 z-40 border-b border-[#26262B] bg-[#0B0B0D]/85 backdrop-blur-md">
+  <nav
+    class="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6 lg:px-8"
+    aria-label="Primary navigation"
+  >
+    <!-- Left: GA Monogram + Name -->
+    <a
+      href="/"
+      class="group flex items-center gap-3 text-sm font-semibold tracking-tight text-[#F4F4F5] transition-colors hover:text-[#CFB991]"
+    >
+      <span
+        class="flex h-9 w-9 items-center justify-center rounded-lg border border-[#26262B] bg-[#151518] font-display text-sm font-bold tracking-tight text-[#CFB991] transition-colors group-hover:border-[#CFB991]"
+      >
+        {SITE.monogram}
+      </span>
+      <span class="font-display text-base font-semibold tracking-tight">{SITE.name}</span>
+    </a>
+
+    <!-- Right: Links + Menu Button -->
+    <div class="flex items-center gap-2 sm:gap-6">
+      <div class="hidden items-center gap-6 md:flex">
+        {
+          navLinks.map((item) => {
+            const active = isRouteActive(item.href);
+            return (
+              <a
+                href={item.href}
+                aria-current={active ? 'page' : undefined}
+                class:list={[
+                  'relative py-1 text-sm font-medium transition-colors duration-150',
+                  active
+                    ? 'text-[#CFB991]'
+                    : 'text-[#A1A1AA] hover:text-[#F4F4F5]',
+                ]}
+              >
+                {item.label}
+                {active && (
+                  <span
+                    class="absolute inset-x-0 -bottom-[21px] h-[2px] bg-[#CFB991]"
+                    aria-hidden="true"
+                  />
+                )}
+              </a>
+            );
+          })
+        }
+      </div>
+
+      <button
+        id="menu-open-btn"
+        type="button"
+        aria-haspopup="dialog"
+        aria-expanded="false"
+        aria-controls="fullscreen-menu-overlay"
+        class="inline-flex items-center gap-2 rounded-lg border border-[#26262B] bg-[#151518] px-3.5 py-2 text-sm font-medium text-[#F4F4F5] transition-colors hover:border-[#CFB991] hover:text-[#CFB991] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#CFB991]"
+      >
+        <span>Menu</span>
+        <span aria-hidden="true" class="font-mono text-[#CFB991]">☰</span>
+      </button>
+    </div>
+  </nav>
+</header>
+
+<!-- Full-Screen Lando-style Menu Overlay (NO Instagram link anywhere here) -->
+<div
+  id="fullscreen-menu-overlay"
+  role="dialog"
+  aria-modal="true"
+  aria-label="Site navigation menu"
+  class="fixed inset-0 z-50 hidden overflow-y-auto bg-[#0B0B0D]"
+>
+  <div class="mx-auto flex min-h-screen max-w-6xl flex-col justify-between px-4 py-5 sm:px-6 lg:px-8">
+    <!-- Top bar inside overlay -->
+    <div class="flex items-center justify-between border-b border-[#26262B] pb-4">
+      <a
+        href="/"
+        data-menu-close-link
+        class="flex items-center gap-3 text-base font-semibold text-[#F4F4F5]"
+      >
+        <span
+          class="flex h-9 w-9 items-center justify-center rounded-lg border border-[#CFB991]/50 bg-[#151518] font-display text-sm font-bold text-[#CFB991]"
+        >
+          {SITE.monogram}
+        </span>
+        <span class="font-display">{SITE.name}</span>
+      </a>
+
+      <button
+        id="menu-close-btn"
+        type="button"
+        aria-label="Close navigation menu"
+        class="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-[#26262B] bg-[#151518] font-mono text-base text-[#F4F4F5] transition-colors hover:border-[#CFB991] hover:text-[#CFB991]"
+      >
+        ✕
+      </button>
+    </div>
+
+    <!-- Main Navigation Links -->
+    <div class="grid gap-10 py-10 lg:grid-cols-12 lg:items-start">
+      <div class="lg:col-span-8">
+        <p class="section-eyebrow mb-6">Directory</p>
+        <ul class="space-y-3 sm:space-y-4">
+          {
+            overlayLinks.map((item, idx) => {
+              const active = isRouteActive(item.href);
+              return (
+                <li class="border-b border-[#26262B]/60 pb-3 sm:pb-4">
+                  <div class="flex flex-wrap items-baseline justify-between gap-2">
+                    <a
+                      href={item.href}
+                      data-menu-close-link
+                      class:list={[
+                        'group inline-flex items-baseline gap-4 font-display text-2xl font-bold tracking-tight transition-colors sm:text-4xl',
+                        active ? 'text-[#CFB991]' : 'text-[#F4F4F5] hover:text-[#CFB991]',
+                      ]}
+                    >
+                      <span class="font-mono text-xs font-normal text-[#A1A1AA] group-hover:text-[#CFB991]">
+                        {String(idx + 1).padStart(2, '0')}
+                      </span>
+                      <span>{item.label}</span>
+                    </a>
+                  </div>
+
+                  {item.children && (
+                    <div class="mt-3 flex flex-wrap gap-2 pl-8">
+                      {item.children.map((sub) => {
+                        const subActive = pathname === sub.href || pathname.startsWith(sub.href);
+                        return (
+                          <a
+                            href={sub.href}
+                            data-menu-close-link
+                            class:list={[
+                              'rounded-md border px-3 py-1.5 font-mono text-xs transition-colors',
+                              subActive
+                                ? 'border-[#CFB991] bg-[#CFB991]/10 text-[#CFB991]'
+                                : 'border-[#26262B] bg-[#151518] text-[#A1A1AA] hover:border-[#CFB991] hover:text-[#F4F4F5]',
+                            ]}
+                          >
+                            {sub.label}
+                          </a>
+                        );
+                      })}
+                    </div>
+                  )}
+                </li>
+              );
+            })
+          }
+        </ul>
+      </div>
+
+      <!-- Direct Contact & Resume Column (NO Instagram) -->
+      <div class="flex flex-col justify-between gap-6 rounded-xl border border-[#26262B] bg-[#151518] p-6 lg:col-span-4">
+        <div class="space-y-5">
+          <div>
+            <p class="section-eyebrow">Profile</p>
+            <p class="mt-2 font-display text-lg font-semibold text-[#F4F4F5]">{SITE.university}</p>
+            <p class="mt-1 text-sm text-[#A1A1AA]">{SITE.location}</p>
+          </div>
+
+          <div class="border-t border-[#26262B] pt-5">
+            <p class="section-eyebrow">Direct Contact</p>
+            <div class="mt-3 flex flex-col gap-2.5">
+              <a
+                href={`mailto:${SITE.email}`}
+                class="font-mono text-sm text-[#F4F4F5] underline decoration-[#26262B] underline-offset-4 transition-colors hover:text-[#CFB991] hover:decoration-[#CFB991]"
+              >
+                {SITE.email}
+              </a>
+
+              <button
+                type="button"
+                data-copy-email={SITE.email}
+                class="btn-outline w-full justify-between px-3.5 py-2 font-mono text-xs"
+              >
+                <span data-copy-label data-default-label="Copy Email">Copy Email</span>
+                <span aria-hidden="true" class="text-[#CFB991]">⧉</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="border-t border-[#26262B] pt-5">
+            <p class="section-eyebrow">Links</p>
+            <div class="mt-3 flex flex-col gap-2.5">
+              <a
+                href={SITE.resumeUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn-gold w-full justify-between"
+              >
+                <span>Resume (PDF)</span>
+                <span aria-hidden="true">↗</span>
+              </a>
+              <a
+                href={SITE.githubUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn-outline w-full justify-between"
+              >
+                <span>GitHub (@{SITE.githubHandle})</span>
+                <span aria-hidden="true">↗</span>
+              </a>
+              <a
+                href={SITE.linkedinUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn-outline w-full justify-between"
+              >
+                <span>LinkedIn</span>
+                <span aria-hidden="true">↗</span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <p class="font-mono text-xs text-[#A1A1AA]">Press ESC to close</p>
+      </div>
+    </div>
+
+    <div class="border-t border-[#26262B] pt-4 font-mono text-xs text-[#A1A1AA]">
+      © {SITE.copyrightYear} {SITE.name} · Purdue University
+    </div>
+  </div>
+</div>
+
+<script>
+  function initMenuOverlay() {
+    const openBtn = document.getElementById('menu-open-btn');
+    const closeBtn = document.getElementById('menu-close-btn');
+    const overlay = document.getElementById('fullscreen-menu-overlay');
+    if (!openBtn || !closeBtn || !overlay) return;
+    if (openBtn.dataset.menuBound === 'true') return;
+    openBtn.dataset.menuBound = 'true';
+
+    const openMenu = () => {
+      overlay.classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+      openBtn.setAttribute('aria-expanded', 'true');
+      closeBtn.focus();
+    };
+
+    const closeMenu = () => {
+      if (overlay.classList.contains('hidden')) return;
+      overlay.classList.add('hidden');
+      document.body.style.overflow = '';
+      openBtn.setAttribute('aria-expanded', 'false');
+      openBtn.focus();
+    };
+
+    openBtn.addEventListener('click', openMenu);
+    closeBtn.addEventListener('click', closeMenu);
+
+    overlay.querySelectorAll('[data-menu-close-link]').forEach((link) => {
+      link.addEventListener('click', () => {
+        overlay.classList.add('hidden');
+        document.body.style.overflow = '';
+        openBtn.setAttribute('aria-expanded', 'false');
+      });
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !overlay.classList.contains('hidden')) {
+        closeMenu();
+      }
+    });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initMenuOverlay);
+  } else {
+    initMenuOverlay();
+  }
+  document.addEventListener('astro:page-load', initMenuOverlay);
+</script>

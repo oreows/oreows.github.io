@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 780" fill="none">
+  <rect width="1200" height="780" fill="#0E0E11"/>
+  <rect x="36" y="36" width="1128" height="708" stroke="#26262B" stroke-width="2"/>
+  <rect x="240" y="180" width="720" height="390" rx="16" fill="#151518" stroke="#CFB991" stroke-opacity="0.5" stroke-width="2"/>
+  <line x1="290" y1="250" x2="620" y2="250" stroke="#CFB991" stroke-width="3"/>
+  <line x1="290" y1="300" x2="780" y2="300" stroke="#26262B" stroke-width="3"/>
+  <line x1="290" y1="350" x2="540" y2="350" stroke="#26262B" stroke-width="3"/>
+  <text x="72" y="700" font-family="monospace" font-size="22" fill="#CFB991">FRAME 06 // LANDSCAPE</text>
+</svg>

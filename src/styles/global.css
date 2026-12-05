@@ -1,0 +1,127 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    background-color: #0B0B0D;
+    color: #F4F4F5;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background-color: #0B0B0D;
+    color: #F4F4F5;
+    min-height: 100vh;
+    overflow-x: clip;
+  }
+
+  ::selection {
+    background-color: #CFB991;
+    color: #0B0B0D;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: 'Space Grotesk', system-ui, sans-serif;
+    letter-spacing: -0.025em;
+  }
+
+  code, pre, .font-mono {
+    font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+  }
+}
+
+@layer components {
+  .editorial-card {
+    @apply bg-[#151518] border border-[#26262B] rounded-xl transition-colors duration-200;
+  }
+
+  .editorial-card-hover {
+    @apply bg-[#151518] border border-[#26262B] rounded-xl transition-all duration-200 hover:border-[#CFB991]/70;
+  }
+
+  .btn-gold {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg bg-[#CFB991] px-5 py-2.5 text-sm font-semibold text-[#0B0B0D] transition-all duration-200 hover:bg-[#CFB991]/90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#CFB991];
+  }
+
+  .btn-outline {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg border border-[#26262B] bg-[#151518] px-5 py-2.5 text-sm font-medium text-[#F4F4F5] transition-all duration-200 hover:border-[#CFB991] hover:text-[#CFB991] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#CFB991];
+  }
+
+  .pill-tag {
+    @apply inline-flex items-center rounded-md border border-[#26262B] bg-[#0B0B0D] px-2.5 py-1 font-mono text-xs text-[#A1A1AA];
+  }
+
+  .section-eyebrow {
+    @apply font-mono text-xs uppercase tracking-[0.18em] text-[#CFB991];
+  }
+}
+
+/* Scroll-reveal animations (IntersectionObserver adds .is-visible) */
+[data-reveal] {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 550ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 550ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+
+[data-reveal].is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Subtle animated scroll cue */
+@keyframes scrollLine {
+  0% {
+    transform: translateY(-100%);
+    opacity: 0;
+  }
+  30% {
+    opacity: 1;
+  }
+  80% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(100%);
+    opacity: 0;
+  }
+}
+
+.animate-scroll-line {
+  animation: scrollLine 2.1s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+}
+
+/* Hide scrollbars cleanly on horizontal carousel tracks */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Strictly honor reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+
+  .animate-scroll-line {
+    animation: none !important;
+  }
+
+  [data-parallax] {
+    transform: none !important;
+  }
+}

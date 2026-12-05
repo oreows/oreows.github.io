@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1350 840" fill="none">
+  <rect width="1350" height="840" fill="#151518"/>
+  <rect x="36" y="36" width="1278" height="768" stroke="#26262B" stroke-width="2"/>
+  <line x1="80" y1="490" x2="1270" y2="490" stroke="#CFB991" stroke-width="2.5"/>
+  <circle cx="920" cy="360" r="110" fill="#CFB991" fill-opacity="0.16"/>
+  <text x="72" y="760" font-family="monospace" font-size="22" fill="#CFB991">FRAME 04 // LANDSCAPE 16:10</text>
+</svg>

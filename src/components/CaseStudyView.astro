@@ -1,0 +1,147 @@
+---
+interface ResourceLink {
+  label: string;
+  url: string;
+  type: 'PDF' | 'GitHub' | 'Deck' | 'Dataset' | 'Link';
+}
+
+interface Props {
+  title: string;
+  subtitle: string;
+  date: string;
+  role: string;
+  tags: string[];
+  heroImage?: string;
+  heroAlt?: string;
+  resources?: ResourceLink[];
+  backLabel: string;
+  backHref: string;
+  breadcrumbs: { label: string; href?: string }[];
+}
+
+const {
+  title,
+  subtitle,
+  date,
+  role,
+  tags,
+  heroImage,
+  heroAlt,
+  resources,
+  backLabel,
+  backHref,
+  breadcrumbs,
+} = Astro.props;
+
+const hasResources = Array.isArray(resources) && resources.length > 0;
+---
+
+<article class="mx-auto max-w-4xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
+  <!-- Top Backlink & Breadcrumbs -->
+  <div class="mb-8 flex flex-wrap items-center justify-between gap-4 border-b border-[#26262B] pb-5">
+    <a
+      href={backHref}
+      class="inline-flex items-center gap-2 font-mono text-xs font-medium text-[#CFB991] transition-opacity hover:opacity-80"
+    >
+      <span>{backLabel}</span>
+    </a>
+
+    <nav aria-label="Breadcrumb" class="flex flex-wrap items-center gap-2 font-mono text-xs text-[#A1A1AA]">
+      {
+        breadcrumbs.map((crumb, idx) => (
+          <>
+            {idx > 0 && <span aria-hidden="true" class="text-[#26262B]">/</span>}
+            {crumb.href ? (
+              <a href={crumb.href} class="transition-colors hover:text-[#CFB991]">
+                {crumb.label}
+              </a>
+            ) : (
+              <span class="text-[#F4F4F5]">{crumb.label}</span>
+            )}
+          </>
+        ))
+      }
+    </nav>
+  </div>
+
+  <!-- Editorial Header -->
+  <header class="space-y-6">
+    <div class="flex flex-wrap items-center gap-3 font-mono text-xs text-[#A1A1AA]">
+      <span class="rounded border border-[#CFB991]/40 bg-[#CFB991]/10 px-2.5 py-0.5 text-[#CFB991]">
+        {date}
+      </span>
+      <span>·</span>
+      <span>{role}</span>
+    </div>
+
+    <h1 class="font-display text-3xl font-bold tracking-tight text-[#F4F4F5] sm:text-5xl sm:leading-[1.08]">
+      {title}
+    </h1>
+
+    <p class="max-w-3xl text-lg leading-relaxed text-[#A1A1AA]">
+      {subtitle}
+    </p>
+
+    <div class="flex flex-wrap gap-2">
+      {tags.map((tag) => <span class="pill-tag">{tag}</span>)}
+    </div>
+
+    {
+      heroImage && (
+        <figure class="overflow-hidden rounded-xl border border-[#26262B] bg-[#151518]">
+          <img
+            src={heroImage}
+            alt={heroAlt ?? title}
+            class="w-full object-cover"
+          />
+        </figure>
+      )
+    }
+  </header>
+
+  <!-- Markdown Body -->
+  <div class="prose prose-invert mt-12 border-t border-[#26262B] pt-10">
+    <slot />
+  </div>
+
+  <!-- Optional Resources & Downloads Box (Hidden when empty or omitted) -->
+  {
+    hasResources && (
+      <aside class="mt-14 rounded-xl border border-[#26262B] bg-[#151518] p-6 sm:p-8">
+        <p class="section-eyebrow">Resources &amp; Downloads</p>
+        <h2 class="mt-2 font-display text-xl font-bold text-[#F4F4F5]">
+          Artifacts, Repositories &amp; References
+        </h2>
+        <div class="mt-5 grid gap-3 sm:grid-cols-2">
+          {resources!.map((res) => (
+            <a
+              href={res.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="group flex items-center justify-between gap-3 rounded-lg border border-[#26262B] bg-[#0B0B0D] px-4 py-3 transition-colors hover:border-[#CFB991]"
+            >
+              <div class="flex items-center gap-3">
+                <span class="rounded border border-[#CFB991]/40 bg-[#CFB991]/10 px-2 py-0.5 font-mono text-[11px] font-medium text-[#CFB991]">
+                  {res.type}
+                </span>
+                <span class="text-sm font-medium text-[#F4F4F5] transition-colors group-hover:text-[#CFB991]">
+                  {res.label}
+                </span>
+              </div>
+              <span aria-hidden="true" class="font-mono text-xs text-[#A1A1AA] group-hover:text-[#CFB991]">
+                ↗
+              </span>
+            </a>
+          ))}
+        </div>
+      </aside>
+    )
+  }
+
+  <!-- Bottom Backlink -->
+  <div class="mt-12 border-t border-[#26262B] pt-8">
+    <a href={backHref} class="btn-outline font-mono text-xs">
+      <span>{backLabel}</span>
+    </a>
+  </div>
+</article>
