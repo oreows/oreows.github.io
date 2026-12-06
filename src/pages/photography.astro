@@ -1,12 +1,11 @@
 ---
-import { getCollection } from 'astro:content';
-import BaseLayout from '../../layouts/BaseLayout.astro';
-import { PHOTOS } from '../../data/photography';
-import { PHOTOGRAPHY_SOCIAL } from '../../data/site';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { PHOTOS } from '../data/photography';
+import { PHOTOGRAPHY_SOCIAL } from '../data/site';
 
-// Check which files exist under /public/images/photos/ so missing files render an intentional viewfinder fallback
+// Check which files exist under /public/images/photos/ so missing files show a clean fallback
 const existingPhotoFiles = new Set(
-  Object.keys(import.meta.glob('../../../public/images/photos/*')).map((p) =>
+  Object.keys(import.meta.glob('../../public/images/photos/*')).map((p) =>
     p.split('/').pop()
   )
 );
@@ -20,25 +19,21 @@ const photosWithStatus = PHOTOS.map((photo, index) => {
     exists: existingPhotoFiles.has(filename),
   };
 });
-
-const ctfEntries = await getCollection('ctf', ({ data }) => data.draft !== true);
 ---
 
 <BaseLayout
-  title="Misc & Photography"
-  description="Motorsport and automotive photography gallery with EXIF camera telemetry, plus collegiate CTF write-ups."
+  title="Photography"
+  description="Rolling automotive shots, coastal frames, and wildlife photography shot on a Canon EOS 80D."
 >
   <section class="border-b border-[#242429] py-14 sm:py-20">
     <div class="mx-auto max-w-[1440px] px-4 sm:px-8 lg:px-12">
       <div class="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between" data-reveal>
         <div class="max-w-3xl space-y-4">
-          <p class="section-kicker">Off The Clock · Visual Archive</p>
           <h1 class="font-display text-5xl font-bold uppercase leading-[0.95] tracking-tight text-[#F5F4F0] sm:text-7xl">
-            Photography <span class="font-editorial font-medium lowercase text-[#CFB991]">&amp;</span> CTF Notes
+            Photography
           </h1>
           <p class="max-w-2xl text-base leading-relaxed text-[#9D9DA6] sm:text-lg">
-            Rolling automotive shots, coastal twilight, and wildlife frames captured on Canon EOS 80D,
-            paired with published capture-the-flag write-ups.
+            Rolling car shots, coastal frames, and wildlife photography shot on a Canon EOS 80D.
           </p>
         </div>
 
@@ -55,19 +50,9 @@ const ctfEntries = await getCollection('ctf', ({ data }) => data.draft !== true)
     </div>
   </section>
 
-  <!-- Photography Grid (All 10 Frames) with EXIF Telemetry + Lightbox -->
-  <section class="border-b border-[#242429] py-16 sm:py-20">
+  <!-- Photography Masonry Grid -->
+  <section class="py-16 sm:py-24">
     <div class="mx-auto max-w-[1440px] px-4 sm:px-8 lg:px-12">
-      <div class="mb-10 flex flex-wrap items-end justify-between gap-4" data-reveal>
-        <div>
-          <p class="section-kicker">01. Photography Archive · 10 Frames</p>
-          <h2 class="mt-2 font-display text-3xl font-bold uppercase tracking-tight text-[#F5F4F0] sm:text-4xl">
-            Selected Frames
-          </h2>
-        </div>
-        <span class="font-mono text-xs text-[#9D9DA6]">Click any frame for EXIF lightbox</span>
-      </div>
-
       <div class="columns-1 gap-6 space-y-6 sm:columns-2 lg:columns-3">
         {
           photosWithStatus.map((photo) => (
@@ -98,7 +83,7 @@ const ctfEntries = await getCollection('ctf', ({ data }) => data.draft !== true)
                   />
                 ) : null}
 
-                <!-- Viewfinder Fallback for missing or failed photo assets -->
+                <!-- Fallback for un-uploaded photo files -->
                 <div
                   class:list={[
                     'flex-col justify-between bg-[#131316] p-6',
@@ -107,45 +92,30 @@ const ctfEntries = await getCollection('ctf', ({ data }) => data.draft !== true)
                   ]}
                 >
                   <div class="flex items-center justify-between font-mono text-[11px] text-[#9D9DA6]">
-                    <span class="text-[#CFB991]">FRAME {String(photo.index + 1).padStart(2, '0')} / 10</span>
+                    <span class="text-[#CFB991]">{photo.filename}</span>
                     <span>{photo.orientation === 'landscape' ? '4:3' : '3:4'}</span>
                   </div>
 
                   <div class="my-auto space-y-2 py-4">
-                    <p class="font-display text-2xl font-bold uppercase tracking-tight text-[#F5F4F0]">
-                      {photo.filename}
-                    </p>
-                    <p class="text-xs leading-relaxed text-[#9D9DA6]">
+                    <p class="text-sm leading-relaxed text-[#F5F4F0]">
                       {photo.alt}
                     </p>
                   </div>
 
                   <div class="border-t border-[#242429] pt-3 font-mono text-[11px] text-[#9D9DA6]">
-                    Drop file into /public/images/photos/{photo.filename}
+                    [TODO: upload /public/images/photos/{photo.filename}]
                   </div>
                 </div>
-
-                {photo.exists && (
-                  <div class="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 via-black/40 to-transparent p-4 opacity-0 transition-opacity duration-200 group-hover:opacity-100">
-                    <span class="font-mono text-[11px] uppercase tracking-wider text-[#CFB991]">
-                      Frame {String(photo.index + 1).padStart(2, '0')} · Open →
-                    </span>
-                  </div>
-                )}
               </div>
 
               {(photo.caption || photo.settings) && (
                 <div class="space-y-1.5 border-t border-[#242429] p-4">
-                  <div class="flex items-center justify-between gap-2 font-mono text-[11px] text-[#CFB991]">
-                    <span>{String(photo.index + 1).padStart(2, '0')} / 10</span>
-                    {photo.settings && <span class="text-[#9D9DA6]">{photo.settings}</span>}
-                  </div>
                   {photo.caption && (
                     <p class="text-sm leading-snug text-[#F5F4F0]">{photo.caption}</p>
                   )}
-                  {photo.camera && (
+                  {(photo.camera || photo.settings) && (
                     <p class="font-mono text-[11px] text-[#9D9DA6]">
-                      {photo.camera}
+                      {[photo.camera, photo.settings].filter(Boolean).join(' · ')}
                     </p>
                   )}
                 </div>
@@ -157,54 +127,7 @@ const ctfEntries = await getCollection('ctf', ({ data }) => data.draft !== true)
     </div>
   </section>
 
-  <!-- CTF Write-ups -->
-  <section class="py-16 sm:py-24">
-    <div class="mx-auto max-w-[1440px] px-4 sm:px-8 lg:px-12">
-      <div class="mb-10" data-reveal>
-        <p class="section-kicker">02. Security Write-Ups</p>
-        <h2 class="mt-2 font-display text-3xl font-bold uppercase tracking-tight text-[#F5F4F0] sm:text-4xl">
-          CTF Archive
-        </h2>
-      </div>
-
-      {
-        ctfEntries.length > 0 ? (
-          <div class="divide-y divide-[#242429] border-y border-[#242429]">
-            {ctfEntries.map((entry) => (
-              <a
-                href={`/misc/ctf/${entry.id}/`}
-                class="group grid gap-4 py-6 transition-colors hover:bg-[#131316] sm:px-4 lg:grid-cols-12 lg:items-center"
-              >
-                <div class="font-mono text-xs text-[#CFB991] lg:col-span-3">
-                  {[entry.data.event, entry.data.date].filter(Boolean).join(' · ')}
-                </div>
-                <div class="lg:col-span-5">
-                  <h3 class="font-display text-2xl font-bold uppercase text-[#F5F4F0] group-hover:text-[#CFB991]">
-                    {entry.data.title}
-                  </h3>
-                </div>
-                <div class="flex items-center justify-between gap-4 lg:col-span-4">
-                  <p class="text-sm text-[#9D9DA6]">{entry.data.subtitle}</p>
-                  <span aria-hidden="true" class="font-mono text-sm text-[#CFB991]">→</span>
-                </div>
-              </a>
-            ))}
-          </div>
-        ) : (
-          <div class="arch-panel p-8">
-            <p class="font-mono text-xs uppercase tracking-wider text-[#CFB991]">
-              Archive Ready
-            </p>
-            <p class="mt-2 text-sm leading-relaxed text-[#9D9DA6]">
-              Published CTF challenge walkthroughs and forensic notes will appear here as write-ups are finalized.
-            </p>
-          </div>
-        )
-      }
-    </div>
-  </section>
-
-  <!-- Fullscreen Lightbox Modal -->
+  <!-- Lightbox Modal -->
   <div
     id="photo-lightbox"
     role="dialog"
@@ -256,14 +179,14 @@ const ctfEntries = await getCollection('ctf', ({ data }) => data.draft !== true)
             type="button"
             class="btn-outline px-3.5 py-2 font-mono text-xs"
           >
-            ← Prev
+            Prev
           </button>
           <button
             id="lightbox-next"
             type="button"
             class="btn-gold px-3.5 py-2 font-mono text-xs"
           >
-            Next →
+            Next
           </button>
         </div>
       </div>

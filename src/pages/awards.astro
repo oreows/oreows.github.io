@@ -8,17 +8,16 @@ const otherAwards = AWARDS.filter((a) => !a.featured);
 
 <BaseLayout
   title="Awards"
-  description="Hall of Fame featuring AFA CyberPatriot Platinum, 1st Place at UCLA LA CTF, and FBLA state honors."
+  description="Competition placements and honors across UCLA LA CTF, AFA CyberPatriot, and FBLA."
 >
   <section class="border-b border-[#242429] py-14 sm:py-20">
     <div class="mx-auto max-w-[1440px] px-4 sm:px-8 lg:px-12">
       <div class="max-w-4xl space-y-4" data-reveal>
-        <p class="section-kicker">Hall of Fame · Honors</p>
         <h1 class="font-display text-5xl font-extrabold uppercase leading-[0.95] tracking-tight text-[#F5F4F0] sm:text-7xl">
-          Awards <span class="font-editorial font-medium lowercase text-[#CFB991]">&amp;</span> Distinctions
+          Awards
         </h1>
         <p class="max-w-2xl text-base leading-relaxed text-[#9D9DA6] sm:text-lg">
-          National cyber defense milestones, collegiate CTF placements, and state competition honors.
+          Collegiate CTF wins, national cyber defense competition results, and state honors.
         </p>
       </div>
     </div>
@@ -66,6 +65,7 @@ const otherAwards = AWARDS.filter((a) => !a.featured);
                   class="btn-gold px-4 py-2 text-xs"
                 >
                   <span>{featuredAward.link.label}</span>
+                  <span aria-hidden="true">↗</span>
                 </a>
               </div>
             )}
@@ -112,9 +112,10 @@ const otherAwards = AWARDS.filter((a) => !a.featured);
                     href={award.link.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    class="inline-flex items-center font-mono text-xs font-medium text-[#CFB991] transition-opacity hover:opacity-80"
+                    class="inline-flex items-center gap-1.5 font-mono text-xs font-medium text-[#CFB991] transition-opacity hover:opacity-80"
                   >
-                    {award.link.label}
+                    <span>{award.link.label}</span>
+                    <span aria-hidden="true">↗</span>
                   </a>
                 )}
               </div>

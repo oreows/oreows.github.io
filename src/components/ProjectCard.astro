@@ -28,7 +28,7 @@ const metaParts = [
   class="arch-panel-hover flex h-full flex-col justify-between p-6 sm:p-8"
 >
   <div class="space-y-5">
-    <!-- Unboxed Editorial Metadata Line -->
+    <!-- Metadata Line -->
     <div class="flex flex-wrap items-center gap-2 font-mono text-xs text-[#9D9DA6]">
       {metaParts.map((part, idx) => (
         <>
@@ -58,35 +58,32 @@ const metaParts = [
               class="h-44 w-full object-cover"
             />
           ) : (
-            <div class="flex items-center justify-between gap-3 px-4 py-3">
+            <div class="px-4 py-3">
               <span class="font-mono text-xs text-[#9D9DA6]">{project.diagramLabel}</span>
-              <span class="shrink-0 font-mono text-[11px] uppercase tracking-wider text-[#CFB991]">
-                Diagram
-              </span>
             </div>
           )}
         </div>
       )
     }
 
-    <!-- Problem -> Setup -> Outcome Breakdown -->
+    <!-- Problem / Approach / Outcome Breakdown -->
     <dl class="divide-y divide-[#242429] border-t border-[#242429] text-sm">
       <div class="py-3.5">
         <dt class="font-mono text-[11px] uppercase tracking-wider text-[#CFB991]">Problem</dt>
         <dd class="mt-1 leading-relaxed text-[#9D9DA6]">{project.problem}</dd>
       </div>
       <div class="py-3.5">
-        <dt class="font-mono text-[11px] uppercase tracking-wider text-[#CFB991]">Setup</dt>
+        <dt class="font-mono text-[11px] uppercase tracking-wider text-[#CFB991]">Approach</dt>
         <dd class="mt-1 leading-relaxed text-[#9D9DA6]">{project.setup}</dd>
       </div>
       <div class="pt-3.5">
-        <dt class="font-mono text-[11px] uppercase tracking-wider text-[#CFB991]">Outcome</dt>
+        <dt class="font-mono text-[11px] uppercase tracking-wider text-[#CFB991]">Result</dt>
         <dd class="mt-1 leading-relaxed text-[#F5F4F0]">{project.outcome}</dd>
       </div>
     </dl>
   </div>
 
-  <!-- Unboxed Tech Stack & Action Links -->
+  <!-- Tech Stack & Action Links -->
   <div class="mt-7 space-y-5 border-t border-[#242429] pt-5">
     <p class="font-mono text-xs leading-relaxed text-[#9D9DA6]">
       {project.techStack.join(' · ')}
@@ -99,8 +96,7 @@ const metaParts = [
             href={caseStudyHref}
             class="btn-gold px-4 py-2 text-xs"
           >
-            <span>Read Case Study</span>
-            <span aria-hidden="true">→</span>
+            Read Case Study
           </a>
         )
       }
@@ -125,7 +121,7 @@ const metaParts = [
             rel="noopener noreferrer"
             class="btn-outline px-4 py-2 font-mono text-xs"
           >
-            <span>View Artifact</span>
+            <span>Open PDF</span>
             <span aria-hidden="true">↗</span>
           </a>
         )

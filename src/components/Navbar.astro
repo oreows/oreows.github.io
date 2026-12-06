@@ -26,14 +26,14 @@ const projectSubLinks = [
 ];
 
 const overlayLinks = [
-  { label: 'About', italicTag: 'Overview', href: '/' },
-  { label: 'Projects', italicTag: 'Four Tracks', href: '/projects/', children: projectSubLinks },
-  { label: 'Experience', italicTag: 'Timeline', href: '/experience/' },
-  { label: 'Education', italicTag: 'Purdue', href: '/education/' },
-  { label: 'Certifications', italicTag: 'Credentials', href: '/certs/' },
-  { label: 'Awards', italicTag: 'Hall of Fame', href: '/awards/' },
-  { label: 'Research', italicTag: 'Papers', href: '/research/' },
-  { label: 'Misc & Photos', italicTag: 'Off Track', href: '/misc/' },
+  { label: 'About', href: '/' },
+  { label: 'Projects', href: '/projects/', children: projectSubLinks },
+  { label: 'Experience', href: '/experience/' },
+  { label: 'Education', href: '/education/' },
+  { label: 'Certifications', href: '/certs/' },
+  { label: 'Awards', href: '/awards/' },
+  { label: 'Research', href: '/research/' },
+  { label: 'Photography', href: '/photography/' },
 ];
 ---
 
@@ -42,7 +42,7 @@ const overlayLinks = [
     class="mx-auto flex h-16 max-w-[1440px] items-center justify-between gap-8 px-4 sm:px-8 lg:px-12"
     aria-label="Primary navigation"
   >
-    <!-- Zone 1: Single-line Brand Wordmark -->
+    <!-- Brand Wordmark -->
     <a
       href="/"
       class="whitespace-nowrap shrink-0 font-display text-2xl font-extrabold uppercase tracking-tight text-[#F5F4F0] transition-colors hover:text-[#CFB991]"
@@ -50,7 +50,7 @@ const overlayLinks = [
       {SITE.name}
     </a>
 
-    <!-- Zone 2: Concise single-line rolling-text nav links -->
+    <!-- Primary Nav Links with rolling text hover -->
     <div class="hidden items-center gap-7 md:flex">
       {
         navLinks.map((item) => {
@@ -82,7 +82,7 @@ const overlayLinks = [
       }
     </div>
 
-    <!-- Zone 3: Single Primary Action -->
+    <!-- Menu Button -->
     <div class="flex items-center shrink-0">
       <button
         id="menu-open-btn"
@@ -92,10 +92,9 @@ const overlayLinks = [
         aria-haspopup="dialog"
         aria-expanded="false"
         aria-controls="fullscreen-menu-overlay"
-        class="inline-flex h-10 items-center gap-2.5 rounded-[2px] bg-[#CFB991] px-4 text-xs font-bold uppercase tracking-wider text-[#0A0A0B] whitespace-nowrap shrink-0 transition-[background-color,transform] duration-150 hover:bg-[#DFCCA8] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#CFB991]"
+        class="inline-flex h-10 items-center rounded-[2px] bg-[#CFB991] px-4 text-xs font-bold uppercase tracking-wider text-[#0A0A0B] whitespace-nowrap shrink-0 transition-[background-color,transform] duration-150 hover:bg-[#DFCCA8] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#CFB991]"
       >
-        <span>Menu</span>
-        <span aria-hidden="true" class="font-mono text-sm leading-none">+</span>
+        Menu
       </button>
     </div>
   </nav>
@@ -110,7 +109,7 @@ const overlayLinks = [
   </div>
 </header>
 
-<!-- Full-Screen Lando-style Directory Overlay -->
+<!-- Full-Screen Directory Overlay -->
 <div
   id="fullscreen-menu-overlay"
   role="dialog"
@@ -119,7 +118,6 @@ const overlayLinks = [
   class="fixed inset-0 z-50 hidden overflow-y-auto bg-[#0A0A0B]"
 >
   <div class="mx-auto flex min-h-screen max-w-[1440px] flex-col justify-between px-4 py-4 sm:px-8 lg:px-12">
-    <!-- Top bar inside overlay -->
     <div class="flex h-12 items-center justify-between border-b border-[#242429] pb-4">
       <a
         href="/"
@@ -143,7 +141,7 @@ const overlayLinks = [
     <!-- Main Navigation Links -->
     <div class="grid gap-12 py-10 lg:grid-cols-12 lg:items-start">
       <div class="lg:col-span-8">
-        <p class="section-kicker mb-6">Navigation Index</p>
+        <p class="section-kicker mb-6">Pages</p>
         <ul class="divide-y divide-[#242429] border-y border-[#242429]">
           {
             overlayLinks.map((item, idx) => {
@@ -163,23 +161,17 @@ const overlayLinks = [
                         active ? 'text-[#CFB991]' : 'text-[#F5F4F0] hover:text-[#CFB991]',
                       ]}
                     >
-                      <span class="font-mono text-xs text-[#9D9DA6] group-hover:text-[#CFB991]">
-                        {String(idx + 1).padStart(2, '0')}
-                      </span>
                       <span class="kinetic-roll font-display text-3xl font-extrabold uppercase tracking-tight sm:text-5xl">
                         <span class="kinetic-roll-inner">
                           <span>{item.label}</span>
                           <span class="kinetic-roll-clone" aria-hidden="true">{item.label}</span>
                         </span>
                       </span>
-                      <span class="font-editorial text-xl text-[#9D9DA6] transition-colors group-hover:text-[#CFB991] sm:text-2xl">
-                        {item.italicTag}
-                      </span>
                     </a>
                   </div>
 
                   {item.children && (
-                    <div class="mt-3 flex flex-wrap gap-x-5 gap-y-2 pl-8">
+                    <div class="mt-3 flex flex-wrap gap-x-5 gap-y-2">
                       {item.children.map((sub) => {
                         const subActive = pathname === sub.href || pathname.startsWith(sub.href);
                         return (
@@ -206,19 +198,11 @@ const overlayLinks = [
         </ul>
       </div>
 
-      <!-- Direct Contact & Links Column -->
+      <!-- Contact & External Links Column -->
       <div class="arch-panel flex flex-col justify-between gap-8 p-7 lg:col-span-4">
         <div class="space-y-6">
           <div>
-            <p class="section-kicker">Base</p>
-            <p class="mt-2 font-display text-2xl font-bold uppercase tracking-tight text-[#F5F4F0]">
-              {SITE.university}
-            </p>
-            <p class="mt-1 text-sm text-[#9D9DA6]">{SITE.location}</p>
-          </div>
-
-          <div class="border-t border-[#242429] pt-5">
-            <p class="section-kicker">Direct Contact</p>
+            <p class="section-kicker">Contact</p>
             <div class="mt-3 flex flex-col gap-3">
               <a
                 href={`mailto:${SITE.email}`}
@@ -230,16 +214,15 @@ const overlayLinks = [
               <button
                 type="button"
                 data-copy-email={SITE.email}
-                class="btn-outline w-full justify-between px-4 py-2.5 font-mono text-xs"
+                class="btn-outline w-full justify-center px-4 py-2.5 font-mono text-xs"
               >
                 <span data-copy-label data-default-label="Copy Email">Copy Email</span>
-                <span aria-hidden="true" class="text-[#CFB991]">⧉</span>
               </button>
             </div>
           </div>
 
           <div class="border-t border-[#242429] pt-5">
-            <p class="section-kicker">External Links</p>
+            <p class="section-kicker">Links</p>
             <div class="mt-3 flex flex-col gap-2.5">
               <a
                 href={SITE.resumeUrl}
@@ -271,13 +254,11 @@ const overlayLinks = [
             </div>
           </div>
         </div>
-
-        <p class="font-mono text-xs text-[#9D9DA6]">Press ESC to close</p>
       </div>
     </div>
 
     <div class="border-t border-[#242429] pt-4 font-mono text-xs text-[#9D9DA6]">
-      © {SITE.copyrightYear} {SITE.name} · {SITE.university}
+      © {SITE.copyrightYear} {SITE.name}
     </div>
   </div>
 </div>

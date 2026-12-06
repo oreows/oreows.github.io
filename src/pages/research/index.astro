@@ -1,0 +1,162 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { RESEARCH } from '../../data/research';
+
+const ctfEntries = await getCollection('ctf', ({ data }) => data.draft !== true);
+---
+
+<BaseLayout
+  title="Research"
+  description="Technical papers, written reports, and CTF write-ups on cybersecurity and machine learning."
+>
+  <section class="border-b border-[#242429] py-14 sm:py-20">
+    <div class="mx-auto max-w-[1440px] px-4 sm:px-8 lg:px-12">
+      <div class="max-w-4xl space-y-4" data-reveal>
+        <h1 class="font-display text-5xl font-extrabold uppercase leading-[0.95] tracking-tight text-[#F5F4F0] sm:text-7xl">
+          Research
+        </h1>
+        <p class="max-w-2xl text-base leading-relaxed text-[#9D9DA6] sm:text-lg">
+          Technical papers, written reports, and capture-the-flag write-ups.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Papers & Reports -->
+  <section class="border-b border-[#242429] py-16 sm:py-20">
+    <div class="mx-auto max-w-[1440px] space-y-8 px-4 sm:px-8 lg:px-12">
+      <div data-reveal>
+        <h2 class="font-display text-3xl font-bold uppercase tracking-tight text-[#F5F4F0] sm:text-4xl">
+          Papers
+        </h2>
+      </div>
+
+      <div class="space-y-6">
+        {
+          RESEARCH.map((paper, idx) => (
+            <article
+              data-reveal
+              data-reveal-delay={idx * 50}
+              class="arch-panel-hover p-7 sm:p-10"
+            >
+              <div class="flex flex-wrap items-center justify-between gap-3 font-mono text-xs">
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="font-semibold text-[#CFB991]">{paper.year}</span>
+                  <span class="text-[#52525B]">·</span>
+                  <span class="text-[#9D9DA6]">{paper.status}</span>
+                </div>
+                <span class="text-[#9D9DA6]">{paper.venue}</span>
+              </div>
+
+              <h3 class="mt-4 max-w-4xl font-display text-3xl font-extrabold uppercase leading-[1.05] tracking-tight text-[#F5F4F0] sm:text-4xl">
+                {paper.title}
+              </h3>
+
+              <p class="mt-3 text-sm text-[#9D9DA6]">
+                {paper.authors.map((author, aIdx) => (
+                  <>
+                    {aIdx > 0 && ', '}
+                    <span class={author === 'Gautam Arunkumar' ? 'font-medium text-[#F5F4F0]' : ''}>
+                      {author}
+                    </span>
+                  </>
+                ))}
+              </p>
+
+              <p class="mt-3 font-mono text-xs text-[#9D9DA6]">
+                {paper.tags.join(' · ')}
+              </p>
+
+              <!-- Abstract -->
+              <details class="group mt-6 border border-[#242429] bg-[#0A0A0B]">
+                <summary class="flex cursor-pointer list-none items-center justify-between px-5 py-3.5 font-mono text-xs font-medium text-[#CFB991] select-none">
+                  <span>Abstract</span>
+                  <span class="transition-transform duration-200 group-open:rotate-180" aria-hidden="true">
+                    ▾
+                  </span>
+                </summary>
+                <div class="border-t border-[#242429] px-5 py-4 text-sm leading-relaxed text-[#9D9DA6]">
+                  {paper.abstract}
+                </div>
+              </details>
+
+              <!-- Action Links -->
+              <div class="mt-6 flex flex-wrap items-center gap-3 border-t border-[#242429] pt-5">
+                {paper.pdfUrl && (
+                  <a
+                    href={paper.pdfUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="btn-gold px-4 py-2 text-xs"
+                  >
+                    <span>Read PDF</span>
+                    <span aria-hidden="true">↗</span>
+                  </a>
+                )}
+
+                {paper.codeUrl && (
+                  <a
+                    href={paper.codeUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="btn-outline px-4 py-2 font-mono text-xs"
+                  >
+                    <span>View Code</span>
+                    <span aria-hidden="true">↗</span>
+                  </a>
+                )}
+              </div>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- CTF Write-Ups -->
+  <section class="py-16 sm:py-24">
+    <div class="mx-auto max-w-[1440px] px-4 sm:px-8 lg:px-12">
+      <div class="mb-10" data-reveal>
+        <h2 class="font-display text-3xl font-bold uppercase tracking-tight text-[#F5F4F0] sm:text-4xl">
+          CTF Write-Ups
+        </h2>
+      </div>
+
+      {
+        ctfEntries.length > 0 ? (
+          <div class="divide-y divide-[#242429] border-y border-[#242429]">
+            {ctfEntries.map((entry) => (
+              <a
+                href={`/research/ctf/${entry.id}/`}
+                class="group grid gap-4 py-6 transition-colors hover:bg-[#131316] sm:px-4 lg:grid-cols-12 lg:items-center"
+              >
+                <div class="font-mono text-xs text-[#CFB991] lg:col-span-3">
+                  {[entry.data.event, entry.data.date].filter(Boolean).join(' · ')}
+                </div>
+                <div class="lg:col-span-5">
+                  <h3 class="font-display text-2xl font-bold uppercase text-[#F5F4F0] group-hover:text-[#CFB991]">
+                    {entry.data.title}
+                  </h3>
+                </div>
+                <div class="flex items-center justify-between gap-4 lg:col-span-4">
+                  <p class="text-sm text-[#9D9DA6]">{entry.data.subtitle}</p>
+                  <span class="shrink-0 font-mono text-xs text-[#CFB991]">Read</span>
+                </div>
+              </a>
+            ))}
+          </div>
+        ) : (
+          <div class="arch-panel p-8">
+            <p class="font-mono text-xs uppercase tracking-wider text-[#CFB991]">
+              CTF Notes
+            </p>
+            <p class="mt-2 text-sm leading-relaxed text-[#9D9DA6]">
+              Published challenge walkthroughs and forensics notes will appear here as write-ups are finalized.
+            </p>
+          </div>
+        )
+      }
+    </div>
+  </section>
+</BaseLayout>

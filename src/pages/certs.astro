@@ -13,13 +13,11 @@ const inProgressCerts = CERTS.filter((c) => c.status === 'in-progress');
   <section class="border-b border-[#242429] py-14 sm:py-20">
     <div class="mx-auto max-w-[1440px] px-4 sm:px-8 lg:px-12">
       <div class="max-w-4xl space-y-4" data-reveal>
-        <p class="section-kicker">Credentials · Verified &amp; Active Track</p>
         <h1 class="font-display text-5xl font-extrabold uppercase leading-[0.95] tracking-tight text-[#F5F4F0] sm:text-7xl">
           Certifications
         </h1>
         <p class="max-w-2xl text-base leading-relaxed text-[#9D9DA6] sm:text-lg">
-          Completed credentials and active exam tracks spanning applied AI, cybersecurity operations,
-          cloud architecture, and enterprise networking.
+          Earned credentials and active exam prep across AI, cybersecurity, cloud, and networking.
         </p>
       </div>
     </div>
@@ -29,12 +27,9 @@ const inProgressCerts = CERTS.filter((c) => c.status === 'in-progress');
   <section class="border-b border-[#242429] py-16 sm:py-20">
     <div class="mx-auto max-w-[1440px] px-4 sm:px-8 lg:px-12">
       <div class="mb-10 flex items-end justify-between gap-4" data-reveal>
-        <div>
-          <p class="section-kicker">01. Verified</p>
-          <h2 class="mt-2 font-display text-3xl font-extrabold uppercase tracking-tight text-[#F5F4F0] sm:text-4xl">
-            Earned Credentials
-          </h2>
-        </div>
+        <h2 class="font-display text-3xl font-extrabold uppercase tracking-tight text-[#F5F4F0] sm:text-4xl">
+          Earned
+        </h2>
         <span class="font-mono text-xs text-[#CFB991]">
           {earnedCerts.length} Verified
         </span>
@@ -87,14 +82,11 @@ const inProgressCerts = CERTS.filter((c) => c.status === 'in-progress');
   <section class="py-16 sm:py-24">
     <div class="mx-auto max-w-[1440px] px-4 sm:px-8 lg:px-12">
       <div class="mb-10 flex items-end justify-between gap-4" data-reveal>
-        <div>
-          <p class="section-kicker">02. Active Pipeline</p>
-          <h2 class="mt-2 font-display text-3xl font-extrabold uppercase tracking-tight text-[#F5F4F0] sm:text-4xl">
-            In Progress / Expected
-          </h2>
-        </div>
+        <h2 class="font-display text-3xl font-extrabold uppercase tracking-tight text-[#F5F4F0] sm:text-4xl">
+          In Progress
+        </h2>
         <span class="font-mono text-xs text-[#9D9DA6]">
-          {inProgressCerts.length} Active Targets
+          {inProgressCerts.length} Upcoming
         </span>
       </div>
 

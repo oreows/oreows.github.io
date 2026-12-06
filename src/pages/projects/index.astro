@@ -11,33 +11,29 @@ const flagshipProjects = trackOrder
 
 <BaseLayout
   title="Projects"
-  description="Flagship engineering projects and track hubs spanning Security & Networking, Cloud Infrastructure, AI & ML, and Economics."
+  description="Engineering projects, models, and case studies across Security, Cloud, AI, and Economics."
 >
   <section class="border-b border-[#242429] py-14 sm:py-20">
     <div class="mx-auto max-w-[1440px] px-4 sm:px-8 lg:px-12">
       <div class="max-w-4xl space-y-4" data-reveal>
-        <p class="section-kicker">Projects · Index</p>
         <h1 class="font-display text-5xl font-extrabold uppercase leading-[0.95] tracking-tight text-[#F5F4F0] sm:text-7xl">
-          Selected Systems, <span class="font-editorial font-medium lowercase text-[#CFB991]">labs</span> &amp; Studies
+          Projects
         </h1>
         <p class="max-w-2xl text-base leading-relaxed text-[#9D9DA6] sm:text-lg">
-          One flagship build from each core track below, followed by dedicated gateways into
-          Security &amp; Networking, Cloud, AI, and Economics.
+          Security automation, serverless inference services, quantitative models, and economic
+          policy studies.
         </p>
       </div>
     </div>
   </section>
 
-  <!-- Flagship Showcase -->
+  <!-- Featured Projects -->
   <section class="border-b border-[#242429] py-16 sm:py-20">
     <div class="mx-auto max-w-[1440px] px-4 sm:px-8 lg:px-12">
-      <div class="mb-10 flex items-end justify-between gap-4" data-reveal>
-        <div>
-          <p class="section-kicker">01. Flagship Showcase</p>
-          <h2 class="mt-2 font-display text-3xl font-extrabold uppercase tracking-tight text-[#F5F4F0] sm:text-4xl">
-            Featured Across All Four Tracks
-          </h2>
-        </div>
+      <div class="mb-10" data-reveal>
+        <h2 class="font-display text-3xl font-extrabold uppercase tracking-tight text-[#F5F4F0] sm:text-4xl">
+          Featured Work
+        </h2>
       </div>
 
       <div class="grid gap-6 lg:grid-cols-2">
@@ -50,13 +46,12 @@ const flagshipProjects = trackOrder
     </div>
   </section>
 
-  <!-- Track Gateways -->
+  <!-- By Track -->
   <section class="py-16 sm:py-24">
     <div class="mx-auto max-w-[1440px] px-4 sm:px-8 lg:px-12">
       <div class="mb-10" data-reveal>
-        <p class="section-kicker">02. Disciplines</p>
-        <h2 class="mt-2 font-display text-3xl font-extrabold uppercase tracking-tight text-[#F5F4F0] sm:text-4xl">
-          Browse by Track
+        <h2 class="font-display text-3xl font-extrabold uppercase tracking-tight text-[#F5F4F0] sm:text-4xl">
+          By Track
         </h2>
       </div>
 
@@ -65,7 +60,6 @@ const flagshipProjects = trackOrder
           trackOrder.map((slug, idx) => {
             const track = TRACKS[slug];
             const count = PROJECTS.filter((p) => p.track === slug).length;
-            const cleanEyebrow = track.eyebrow.replace(/\s*\/\s*/, ' · ');
             return (
               <a
                 href={`/projects/${track.slug}/`}
@@ -75,7 +69,7 @@ const flagshipProjects = trackOrder
               >
                 <div>
                   <div class="flex items-center justify-between gap-3 font-mono text-xs">
-                    <span class="text-[#CFB991]">{cleanEyebrow}</span>
+                    <span class="text-[#CFB991]">{track.subtitle}</span>
                     <span class="text-[#9D9DA6]">
                       {count} {count === 1 ? 'Project' : 'Projects'}
                     </span>
@@ -94,7 +88,7 @@ const flagshipProjects = trackOrder
                     {track.previewTopics.join(' · ')}
                   </span>
                   <span class="font-mono text-xs font-medium text-[#CFB991] whitespace-nowrap">
-                    Enter Track →
+                    Open Track
                   </span>
                 </div>
               </a>

@@ -55,7 +55,7 @@ export const EXPERIENCE: ExperienceItem[] = [
     ],
     skills: ['Active Directory', 'Linux Hardening', 'Windows Server', 'Cisco', 'IAM'],
     relatedLink: {
-      label: 'View Award Details →',
+      label: 'View Award Details',
       href: '/awards/',
     },
   },
@@ -74,7 +74,7 @@ export const EXPERIENCE: ExperienceItem[] = [
     ],
     skills: ['MIS', 'Cybersecurity', 'Algorithms', 'Networking'],
     relatedLink: {
-      label: 'View Award Details →',
+      label: 'View Award Details',
       href: '/awards/',
     },
   },
@@ -94,8 +94,8 @@ export const EXPERIENCE: ExperienceItem[] = [
     ],
     skills: ['Photography', 'Content Strategy', 'Analytics', 'Client Management'],
     relatedLink: {
-      label: 'View Photography Gallery →',
-      href: '/misc/',
+      label: 'View Photography Gallery',
+      href: '/photography/',
     },
   },
   {
@@ -113,7 +113,7 @@ export const EXPERIENCE: ExperienceItem[] = [
     ],
     skills: ['CTF', 'Linux', 'Network Security', 'Leadership', 'Mentoring'],
     relatedLink: {
-      label: 'View Award Details →',
+      label: 'View Award Details',
       href: '/awards/',
     },
   },

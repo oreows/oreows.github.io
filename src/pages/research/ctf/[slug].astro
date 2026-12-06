@@ -29,11 +29,11 @@ const { Content } = await render(entry);
     heroImage={entry.data.heroImage}
     heroAlt={entry.data.heroAlt}
     resources={entry.data.resources}
-    backLabel="← Back to Misc"
-    backHref="/misc/"
+    backLabel="All Research"
+    backHref="/research/"
     breadcrumbs={[
-      { label: 'Misc', href: '/misc/' },
-      { label: entry.data.event ?? 'CTF Write-ups' },
+      { label: 'Research', href: '/research/' },
+      { label: entry.data.event ?? 'CTF Write-Ups' },
       { label: entry.data.title },
     ]}
   >

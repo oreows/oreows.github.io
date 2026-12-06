@@ -14,7 +14,6 @@ const trackProjects = PROJECTS.filter((p) => p.track === trackSlug);
 
 const securityFilters = ['All', 'Networking', 'Active Directory', 'Defense / SIEM', 'Offensive'] as const;
 const trackOrder: ProjectTrack[] = ['security', 'cloud', 'ai', 'economics'];
-const cleanEyebrow = track.eyebrow.replace(/\s*\/\s*/, ' · ');
 ---
 
 <BaseLayout title={track.title} description={track.description}>
@@ -25,7 +24,7 @@ const cleanEyebrow = track.eyebrow.replace(/\s*\/\s*/, ' · ');
           href="/projects/"
           class="font-mono text-xs text-[#CFB991] transition-opacity hover:opacity-80 whitespace-nowrap shrink-0"
         >
-          ← Back to Projects Hub
+          All Projects
         </a>
 
         <!-- Track Switcher -->
@@ -48,7 +47,7 @@ const cleanEyebrow = track.eyebrow.replace(/\s*\/\s*/, ' · ');
       </div>
 
       <div class="max-w-4xl space-y-4" data-reveal>
-        <p class="section-kicker">{cleanEyebrow}</p>
+        <p class="section-kicker">{track.subtitle}</p>
         <h1 class="font-display text-5xl font-extrabold uppercase leading-[0.95] tracking-tight text-[#F5F4F0] sm:text-7xl">
           {track.title}
         </h1>

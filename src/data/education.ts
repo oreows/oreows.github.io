@@ -33,7 +33,7 @@ export const EDUCATION_OVERVIEW: EducationOverview = {
   minors: 'Mathematical Economics',
   expectedGraduation: 'May 2030',
   focusSummary:
-    'Pursuing a double major in Cybersecurity and Network Engineering at Purdue Polytechnic Institute, paired with a Mathematical Economics minor.',
+    'Double major in Cybersecurity and Network Engineering at Purdue Polytechnic Institute, with a minor in Mathematical Economics.',
 };
 
 export const COURSE_PILLARS: readonly ('All' | CoursePillar)[] = [

@@ -1,5 +1,5 @@
 // Central identity, contact, and external link constants for Gautam Arunkumar.
-// Note: Photography Instagram is intentionally scoped for use ONLY inside `/misc/` Photography.
+// Note: Photography Instagram is intentionally scoped for use ONLY inside `/photography/` Photography.
 
 export const SITE = {
   name: 'Gautam Arunkumar',
@@ -11,12 +11,12 @@ export const SITE = {
   resumeUrl: '/resume.pdf',
   copyrightYear: 2026,
   tagline:
-    'Purdue University student bridging Cybersecurity, Cloud Infrastructure, AI, and Economics.',
+    'I study Cybersecurity and Network Engineering at Purdue, building security automation, cloud systems, and quantitative models.',
   location: 'West Lafayette, IN',
   university: 'Purdue University',
 } as const;
 
-// Strictly used inside the Photography section on /misc/ only.
+// Strictly used inside the Photography section on /photography/ only.
 export const PHOTOGRAPHY_SOCIAL = {
   instagramUrl: 'https://www.instagram.com/_ga.photography/',
   instagramHandle: '@_ga.photography',

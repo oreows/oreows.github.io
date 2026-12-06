@@ -2,78 +2,50 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { SITE } from '../data/site';
 import { SKILL_CATEGORIES, SKILLS } from '../data/skills';
-import { PROJECTS, TRACKS, type ProjectTrack } from '../data/projects';
 import { CERTS } from '../data/certs';
-import { AWARDS } from '../data/awards';
 import { EDUCATION_OVERVIEW } from '../data/education';
 
-const pillarOrder: ProjectTrack[] = ['security', 'cloud', 'ai', 'economics'];
 const topCerts = CERTS.filter((c) => c.featuredOnHome).slice(0, 4);
-const featuredAward = AWARDS.find((a) => a.featured) ?? AWARDS[0];
-const featuredProjects = pillarOrder
-  .map((slug) => PROJECTS.find((p) => p.track === slug && p.featured) ?? PROJECTS.find((p) => p.track === slug))
-  .filter((p): p is NonNullable<typeof p> => Boolean(p));
 
-// Split skills into 3 balanced stacked rotating rows for the "All" view
-const rowSize = Math.ceil(SKILLS.length / 3);
-const skillRows = [
-  { items: SKILLS.slice(0, rowSize), reverse: false },
-  { items: SKILLS.slice(rowSize, rowSize * 2), reverse: true },
-  { items: SKILLS.slice(rowSize * 2), reverse: false },
-];
-
-const gateways = [
+const secondaryWork = [
   {
-    index: '01',
-    subtitle: 'Career & Leadership',
-    title: 'Experience',
-    description:
-      'Split timeline covering SOC security engineering, cloud infrastructure internships, and leadership across competitive technical teams.',
-    href: '/experience/',
-    cta: 'Explore Timeline',
+    category: 'Quantitative Modeling',
+    title: '2024 Italian Grand Prix Pit Strategy Optimization',
+    summary:
+      'Modeled fuel burn via linear regression and tire degradation via 4th-degree polynomials, solving for the minimum 53-lap race time on Lap 15 (matching Leclerc’s actual pit stop).',
+    href: '/projects/ai/f1-2024-monza-strategy-optimization/',
+    cta: 'Read Case Study',
   },
   {
-    index: '02',
-    subtitle: 'Academic Writing',
-    title: 'Research',
-    description:
-      'Technical reports, empirical policy briefs, and applied security/AI studies with expandable abstracts and BibTeX citations.',
+    category: 'Equity Research',
+    title: 'NCLH Valuation & 100k-Path Monte Carlo Backtest',
+    summary:
+      'Built a 5-year three-scenario operating and debt covenant model for Norwegian Cruise Line ($18.94 target) and verified the distribution with a Python Monte Carlo and GBM options simulation.',
+    href: '/projects/economics/nclh-citadel-stock-pitch/',
+    cta: 'Read Case Study',
+  },
+  {
+    category: 'Research Paper',
+    title: 'Bayesian Networks vs. k-means for Anomaly Detection',
+    summary:
+      'Tested Gaussian Naive Bayes against k-means clustering across 30 CIC-IDS2017 generalization trials, recording 85.31% mean accuracy with fewer false positives.',
     href: '/research/',
-    cta: 'Read Papers',
-  },
-  {
-    index: '03',
-    subtitle: 'Honors & Competition',
-    title: 'Awards',
-    description:
-      'Hall of Fame featuring AFA CyberPatriot Platinum competition milestones, 1st Place at UCLA LA CTF, and state honors.',
-    href: '/awards/',
-    cta: 'View Hall of Fame',
-  },
-  {
-    index: '04',
-    subtitle: 'Off The Clock',
-    title: 'Misc & Photography',
-    description:
-      'Curated photography showcase with EXIF camera telemetry, automotive rolling shots, and collegiate CTF write-ups.',
-    href: '/misc/',
-    cta: 'Open Gallery',
+    cta: 'Read Paper',
   },
 ];
 ---
 
 <BaseLayout
   title="About"
-  description="Personal portfolio of Gautam Arunkumar — Purdue University student bridging Cybersecurity & Networking, Cloud Infrastructure, AI, and Economics."
+  description={SITE.tagline}
 >
-  <!-- 1. HERO SPLIT POSTER WITH MASKED CURTAIN REVEALS -->
+  <!-- 1. HERO -->
   <section class="relative overflow-hidden border-b border-[#242429] bg-[#0A0A0B]">
-    <div class="mx-auto max-w-[1440px] px-4 pb-12 pt-10 sm:px-8 sm:pb-16 sm:pt-14 lg:px-12 lg:pb-20 lg:pt-16">
+    <div class="mx-auto max-w-[1440px] px-4 pb-14 pt-10 sm:px-8 sm:pb-20 sm:pt-14 lg:px-12 lg:pb-24 lg:pt-16">
       <div class="grid items-stretch gap-10 lg:grid-cols-12 lg:gap-12">
-        <!-- Left: Oversized Display + Italic Serif Contrast -->
         <div class="flex flex-col justify-between gap-10 lg:col-span-7" data-parallax="0.03">
           <div class="space-y-6">
-            <p class="font-mono text-xs tracking-[0.14em] text-[#9D9DA6]">
+            <p class="font-mono text-xs tracking-[0.12em] text-[#9D9DA6]">
               {SITE.university} · {SITE.location}
             </p>
 
@@ -82,21 +54,22 @@ const gateways = [
                 <span class="hero-mask-line">Gautam</span>
               </span>
               <span class="block overflow-hidden">
-                <span class="hero-mask-line-delay font-editorial font-medium lowercase text-[#CFB991]">
-                  arunkumar
+                <span class="hero-mask-line-delay font-editorial font-medium text-[#CFB991]">
+                  Arunkumar
                 </span>
               </span>
             </h1>
 
             <p class="max-w-xl text-base leading-relaxed text-[#9D9DA6] sm:text-lg">
-              {SITE.tagline}
+              I study Cybersecurity and Network Engineering (Class of 2030) with a minor in
+              Mathematical Economics. Most of my time goes toward Linux hardening automation,
+              serverless security tools, race-strategy modeling, and automotive photography.
             </p>
           </div>
 
           <div class="flex flex-wrap items-center gap-4">
             <a href="/projects/" data-magnetic data-cursor="VIEW" class="btn-gold px-7 py-3.5 text-sm">
-              <span>Explore Projects</span>
-              <span aria-hidden="true">→</span>
+              Projects
             </a>
             <a
               href={SITE.resumeUrl}
@@ -112,10 +85,9 @@ const gateways = [
           </div>
         </div>
 
-        <!-- Right: Sharp Editorial Portrait Poster with Curtain Wipe & Viewfinder Crop Ticks -->
+        <!-- Portrait -->
         <div class="lg:col-span-5" data-parallax="-0.02">
           <div class="relative h-full min-h-[380px] overflow-hidden border border-[#242429] bg-[#131316] sm:min-h-[460px]">
-            <!-- Viewfinder Corner Crop Ticks -->
             <span aria-hidden="true" class="pointer-events-none absolute left-3 top-3 z-20 h-3 w-3 border-l-2 border-t-2 border-[#CFB991]"></span>
             <span aria-hidden="true" class="pointer-events-none absolute right-3 top-3 z-20 h-3 w-3 border-r-2 border-t-2 border-[#CFB991]"></span>
             <span aria-hidden="true" class="pointer-events-none absolute bottom-3 left-3 z-20 h-3 w-3 border-b-2 border-l-2 border-[#CFB991]"></span>
@@ -125,224 +97,321 @@ const gateways = [
               src="/images/portrait.jpg"
               alt="Portrait of Gautam Arunkumar"
               referrerpolicy="no-referrer"
-              class="hero-curtain-img h-full w-full object-cover object-center grayscale-[20%] contrast-110 transition-all duration-500 hover:scale-[1.03] hover:grayscale-0"
+              class="hero-curtain-img h-full w-full object-cover object-center grayscale-[15%] contrast-110 transition-all duration-500 hover:scale-[1.03] hover:grayscale-0"
               onerror="this.classList.add('hidden'); const fb = this.nextElementSibling; if (fb) { fb.classList.remove('hidden'); fb.classList.add('flex'); }"
             />
 
-            <!-- Stylized Fallback if /images/portrait.jpg fails to load -->
             <div class="hidden h-full w-full flex-col justify-between bg-[#131316] p-8">
-              <div class="flex items-center justify-between font-mono text-xs text-[#9D9DA6]">
-                <span class="text-[#CFB991]">GA · PORTRAIT</span>
-                <span>40.4237° N</span>
-              </div>
               <div class="my-auto text-center">
                 <p class="font-display text-7xl font-extrabold uppercase text-[#CFB991]">
                   {SITE.monogram}
                 </p>
-                <p class="mt-2 font-mono text-xs text-[#9D9DA6]">Purdue Polytechnic Institute</p>
-              </div>
-              <div class="border-t border-[#242429] pt-4 font-mono text-xs text-[#9D9DA6]">
-                Security · Cloud · AI · Economics
-              </div>
-            </div>
-
-            <!-- Contrast Scrim & Frame Caption -->
-            <div class="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 via-black/35 to-transparent p-5">
-              <div class="flex items-center justify-between font-mono text-[11px] uppercase tracking-wider text-[#F5F4F0]">
-                <span>Cybersecurity &amp; Network Engineering</span>
-                <span class="text-[#CFB991]">Purdue ’30</span>
+                <p class="mt-2 font-mono text-xs text-[#9D9DA6]">{SITE.name}</p>
               </div>
             </div>
           </div>
         </div>
       </div>
-
-      <!-- Full-Width 4-Pillar Strip Directly Below Hero Split -->
-      <div class="mt-12 grid border border-[#242429] sm:grid-cols-2 lg:grid-cols-4 lg:divide-x lg:divide-[#242429]">
-        {
-          pillarOrder.map((slug, idx) => {
-            const track = TRACKS[slug];
-            return (
-              <a
-                href={`/projects/${track.slug}/`}
-                data-cursor="OPEN"
-                class="group flex flex-col justify-between border-b border-[#242429] bg-[#0A0A0B] p-6 transition-colors duration-150 hover:bg-[#131316] lg:border-b-0"
-              >
-                <div class="flex items-center justify-between font-mono text-xs">
-                  <span class="text-[#CFB991]">{String(idx + 1).padStart(2, '0')}</span>
-                  <span class="text-[#9D9DA6] transition-transform duration-150 group-hover:translate-x-1 group-hover:text-[#CFB991]">
-                    →
-                  </span>
-                </div>
-                <div class="mt-5">
-                  <h2 class="kinetic-roll font-display text-2xl font-bold uppercase tracking-tight text-[#F5F4F0]">
-                    <span class="kinetic-roll-inner">
-                      <span>{track.shortTitle}</span>
-                      <span class="kinetic-roll-clone" aria-hidden="true">{track.shortTitle}</span>
-                    </span>
-                  </h2>
-                  <p class="mt-1.5 font-mono text-xs text-[#9D9DA6]">
-                    {track.previewTopics.slice(0, 2).join(' · ')}
-                  </p>
-                </div>
-              </a>
-            );
-          })
-        }
-      </div>
     </div>
   </section>
 
-  <!-- 2. EDITORIAL CONTRAST BAND (#F2F1EC WARM PAPER): ABOUT & SCROLL-SPY STORY -->
-  <section class="border-b border-[#D6D4CC] bg-[#F2F1EC] py-20 text-[#0A0A0B] sm:py-28">
+  <!-- 2. ABOUT (WARM PAPER CONTRAST BAND) -->
+  <section class="border-b border-[#D6D4CC] bg-[#F2F1EC] py-20 text-[#0A0A0B] sm:py-24">
     <div class="mx-auto max-w-[1440px] px-4 sm:px-8 lg:px-12">
       <div class="grid gap-12 lg:grid-cols-12 lg:items-start">
-        <!-- Sticky Left Manifesto + Live Chapter Counter -->
         <div class="space-y-8 lg:sticky lg:top-24 lg:col-span-5" data-reveal>
-          <div class="space-y-3">
-            <div class="flex items-center justify-between font-mono text-xs uppercase tracking-[0.14em] text-[#52525B]">
-              <span>01. Editorial Thesis</span>
-              <span id="chapter-counter" class="font-semibold text-[#0A0A0B]">01 / 03</span>
-            </div>
-            <h2 class="font-display text-4xl font-extrabold uppercase leading-[0.95] tracking-tight text-[#0A0A0B] sm:text-6xl">
-              Systems security <span class="font-editorial font-semibold lowercase">meets</span> cloud scale &amp; rigor.
+          <div class="space-y-4">
+            <h2 class="font-display text-4xl font-extrabold uppercase leading-[0.95] tracking-tight text-[#0A0A0B] sm:text-5xl">
+              About
             </h2>
+            <p class="text-base leading-relaxed text-[#3F3F46]">
+              I got into cybersecurity through live defense competitions before moving into SOC
+              triage, cloud deployments, and quantitative modeling.
+            </p>
           </div>
 
-          <!-- Clean Hairline Ledger -->
           <dl class="divide-y divide-[#D6D4CC] border-y border-[#D6D4CC] text-sm">
             <div class="flex items-baseline justify-between gap-4 py-3.5">
-              <dt class="font-mono text-xs uppercase text-[#52525B]">Campus</dt>
-              <dd class="text-right font-semibold text-[#0A0A0B]">Purdue University, West Lafayette</dd>
+              <dt class="font-mono text-xs uppercase text-[#52525B]">Degree</dt>
+              <dd class="text-right font-semibold text-[#0A0A0B]">
+                B.S. Cybersecurity &amp; Network Engineering
+              </dd>
             </div>
             <div class="flex items-baseline justify-between gap-4 py-3.5">
-              <dt class="font-mono text-xs uppercase text-[#52525B]">Pillars</dt>
-              <dd class="text-right font-semibold text-[#0A0A0B]">Security · Cloud · AI · Economics</dd>
+              <dt class="font-mono text-xs uppercase text-[#52525B]">Minor</dt>
+              <dd class="text-right font-semibold text-[#0A0A0B]">Mathematical Economics</dd>
             </div>
             <div class="flex items-baseline justify-between gap-4 py-3.5">
               <dt class="font-mono text-xs uppercase text-[#52525B]">Earned Certs</dt>
-              <dd class="text-right font-semibold text-[#0A0A0B]">Google AI &amp; Cybersecurity Pro</dd>
+              <dd class="text-right font-semibold text-[#0A0A0B]">Google AI &amp; Cybersecurity</dd>
             </div>
             <div class="flex items-baseline justify-between gap-4 py-3.5">
-              <dt class="font-mono text-xs uppercase text-[#52525B]">In Progress</dt>
+              <dt class="font-mono text-xs uppercase text-[#52525B]">Studying</dt>
               <dd class="text-right font-mono text-xs text-[#52525B]">AZ-900 · Security+ · Network+</dd>
             </div>
           </dl>
         </div>
 
-        <!-- Scrolling Right Narrative Chapters (Scroll-Spy Illuminated) -->
-        <div class="divide-y divide-[#D6D4CC] border-y border-[#D6D4CC] lg:col-span-7">
-          <div data-chapter-item class="space-y-4 py-8 sm:py-12">
-            <p class="font-mono text-xs uppercase tracking-wider text-[#52525B]">
-              01 · Defend &amp; Architect
-            </p>
-            <h3 class="font-display text-3xl font-bold uppercase tracking-tight text-[#0A0A0B]">
-              From competition hardening labs to production cloud foundations.
-            </h3>
-            <p class="max-w-2xl text-base leading-relaxed text-[#3F3F46]">
-              My engineering foundation started in high-pressure cyber defense environments—four years
-              as an AFA CyberPatriot Platinum competitor hardening Windows Server, Active Directory,
-              Ubuntu hosts, and Cisco topologies under strict time constraints. That hands-on instinct
-              naturally expanded into cloud infrastructure: codifying segmented AWS pipelines, least-privilege
-              IAM, and reproducible containerized telemetry with Docker and FastAPI.
-            </p>
-          </div>
+        <div class="space-y-6 text-base leading-relaxed text-[#27272A] sm:text-lg lg:col-span-7" data-reveal data-reveal-delay="60">
+          <p>
+            Over four years of AFA CyberPatriot rounds, I worked on hardening Windows Server,
+            Active Directory, and Ubuntu hosts under competition timers. Because manual checks took
+            roughly an hour per image, I led our team in building Python and Bash automation scripts
+            validated inside VMware sandboxes, bringing hardening time down to 10 minutes.
+          </p>
+          <p>
+            During my SOC Analyst internship at Avid Bioservices, I handled around 50 security
+            alerts a week across corporate and manufacturing endpoints. Investigating endpoint and
+            identity events and filtering out false positives freed up senior staff to stay on
+            backups and core infrastructure maintenance.
+          </p>
+          <p>
+            Outside systems and security, I build regression and simulation models for problems I
+            care about, from calculating Charles Leclerc’s winning pit lap at the 2024 Italian
+            Grand Prix to stress-testing equity valuations with Monte Carlo paths. I also captain
+            our CTF team and spend weekends shooting slow-shutter car photography.
+          </p>
 
-          <div data-chapter-item class="space-y-4 py-8 sm:py-12">
-            <p class="font-mono text-xs uppercase tracking-wider text-[#52525B]">
-              02 · Model &amp; Measure
-            </p>
-            <h3 class="font-display text-3xl font-bold uppercase tracking-tight text-[#0A0A0B]">
-              Pairing applied machine learning with economic incentives.
-            </h3>
-            <p class="max-w-2xl text-base leading-relaxed text-[#3F3F46]">
-              Technical systems never operate in a vacuum. At Purdue University, I bridge applied AI—such
-              as intrusion anomaly detection and integral race-strategy modeling—with quantitative economics.
-              Whether stress-testing Monte Carlo equity valuations or evaluating central-bank and tariff
-              equilibria, I focus on systems that are resilient both technically and economically.
-            </p>
-          </div>
-
-          <div data-chapter-item class="space-y-4 py-8 sm:py-12">
-            <p class="font-mono text-xs uppercase tracking-wider text-[#52525B]">
-              03 · Discipline &amp; Craft
-            </p>
-            <h3 class="font-display text-3xl font-bold uppercase tracking-tight text-[#0A0A0B]">
-              Clean execution across code, labs, and motorsport photography.
-            </h3>
-            <p class="max-w-2xl text-base leading-relaxed text-[#3F3F46]">
-              Outside classes and terminal sessions, I lead CTF competition prep, build detection labs,
-              and shoot slow-shutter rolling automotive photography across California and the Midwest.
-              Everything on this site is built to reflect clarity, reproducibility, and deliberate craft.
-            </p>
+          <div class="flex flex-wrap gap-4 border-t border-[#D6D4CC] pt-6">
+            <a href="/experience/" class="btn-paper">
+              Experience
+            </a>
+            <a
+              href="/research/"
+              class="inline-flex items-center justify-center rounded-[2px] border border-[#0A0A0B]/30 px-5 py-2.5 text-sm font-medium text-[#0A0A0B] transition-colors hover:border-[#0A0A0B] hover:bg-[#0A0A0B] hover:text-[#F5F4F0]"
+            >
+              Research
+            </a>
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- 3. SELECTED FLAGSHIP WORK PREVIEW (DARK ASPHALT WITH SWEEP HOVER) -->
+  <!-- 3. PROJECTS & COMPETITION HIGHLIGHTS (ASYMMETRIC SHOWCASE + COMPACT LEDGER) -->
   <section class="border-b border-[#242429] bg-[#0A0A0B] py-20 sm:py-24">
     <div class="mx-auto max-w-[1440px] px-4 sm:px-8 lg:px-12">
       <div class="flex flex-wrap items-end justify-between gap-6" data-reveal>
         <div>
-          <p class="section-kicker">02. Flagship Builds</p>
-          <h2 class="mt-2 font-display text-4xl font-extrabold uppercase tracking-tight text-[#F5F4F0] sm:text-5xl">
-            Featured <span class="font-editorial font-medium lowercase text-[#CFB991]">across</span> Four Tracks
+          <h2 class="font-display text-4xl font-extrabold uppercase tracking-tight text-[#F5F4F0] sm:text-5xl">
+            Selected Work
           </h2>
+          <p class="mt-2 max-w-xl text-sm text-[#9D9DA6] sm:text-base">
+            Recent engineering, modeling, and competition projects.
+          </p>
         </div>
         <a href="/projects/" data-magnetic class="btn-outline px-5 py-2.5 font-mono text-xs">
-          <span>All Projects</span>
-          <span aria-hidden="true">→</span>
+          All Projects
         </a>
       </div>
 
+      <!-- Asymmetric Top Feature Row -->
+      <div class="mt-10 grid gap-6 lg:grid-cols-12">
+        <!-- Primary Large Feature: Cloud-Native ML IDS -->
+        <article
+          data-reveal
+          class="arch-panel-hover flex flex-col justify-between p-7 sm:p-10 lg:col-span-7"
+        >
+          <div class="space-y-5">
+            <div class="flex flex-wrap items-center justify-between gap-2 font-mono text-xs">
+              <span class="text-[#CFB991]">Cloud &amp; Security · Jun 2025 – Dec 2025</span>
+              <span class="text-[#9D9DA6]">Serverless IDS</span>
+            </div>
+
+            <h3 class="font-display text-3xl font-extrabold uppercase leading-[1.02] tracking-tight text-[#F5F4F0] sm:text-4xl">
+              Cloud-Native ML Intrusion Detection System
+            </h3>
+
+            <p class="text-sm leading-relaxed text-[#9D9DA6] sm:text-base">
+              Built a serverless network anomaly detection API using FastAPI, Mangum, and AWS Lambda
+              running a Scikit-Learn classifier trained on 80+ CIC-IDS2017 traffic features.
+              Packaged the service with Docker (disabling BuildKit OCI provenance for AWS ECR v2
+              Schema 2 compatibility) and validated throughput against a custom Python traffic
+              simulator generating synthetic DDoS streams.
+            </p>
+
+            <div class="border-l-2 border-[#CFB991] pl-4">
+              <p class="font-mono text-xs uppercase tracking-wider text-[#CFB991]">Result</p>
+              <p class="mt-1 text-sm text-[#F5F4F0]">
+                Achieved 95%+ classification accuracy with verified round-trip cloud API latency
+                under 120ms without maintaining dedicated always-on servers.
+              </p>
+            </div>
+          </div>
+
+          <div class="mt-8 flex flex-wrap items-center gap-3 border-t border-[#242429] pt-6">
+            <a
+              href="/projects/cloud/"
+              data-cursor="VIEW"
+              class="btn-gold px-5 py-2.5 text-xs"
+            >
+              Cloud Projects
+            </a>
+            <a
+              href={SITE.githubUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn-outline px-4 py-2.5 font-mono text-xs"
+            >
+              <span>GitHub</span>
+              <span aria-hidden="true">↗</span>
+            </a>
+          </div>
+        </article>
+
+        <!-- Right Stacked Pair: UCLA LA CTF 1st Place + CyberPatriot 83% Automation -->
+        <div class="flex flex-col gap-6 lg:col-span-5">
+          <article
+            data-reveal
+            data-reveal-delay="60"
+            class="flex flex-1 flex-col justify-between rounded-[2px] border border-[#CFB991]/70 bg-[#131316] p-7 transition-colors hover:border-[#CFB991]"
+          >
+            <div class="space-y-3">
+              <div class="flex items-center justify-between gap-2 font-mono text-xs">
+                <span class="font-semibold text-[#CFB991]">1st Place · Mar 2025</span>
+                <span class="text-[#9D9DA6]">Team Captain</span>
+              </div>
+
+              <h3 class="font-display text-2xl font-extrabold uppercase tracking-tight text-[#F5F4F0]">
+                LA CTF at UCLA
+              </h3>
+
+              <p class="text-sm leading-relaxed text-[#9D9DA6]">
+                Led our Cybersecurity Club team to 1st place at ACM Cyber’s LA CTF across binary
+                exploitation, reverse engineering, web security, cryptography, OSINT, and digital
+                forensics.
+              </p>
+            </div>
+
+            <div class="mt-6 flex flex-wrap items-center gap-4 border-t border-[#242429] pt-4 font-mono text-xs">
+              <a href="/awards/" class="text-[#CFB991] transition-opacity hover:opacity-80">
+                Awards
+              </a>
+              <a
+                href="https://samueli.ucla.edu/ucla-hosts-hybrid-cybersecurity-competition-la-ctf/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="text-[#9D9DA6] transition-colors hover:text-[#F5F4F0]"
+              >
+                UCLA Samueli Article ↗
+              </a>
+            </div>
+          </article>
+
+          <article
+            data-reveal
+            data-reveal-delay="100"
+            class="arch-panel-hover flex flex-1 flex-col justify-between p-7"
+          >
+            <div class="space-y-3">
+              <div class="flex items-center justify-between gap-2 font-mono text-xs">
+                <span class="text-[#CFB991]">Security Automation</span>
+                <span class="text-[#9D9DA6]">83% Faster</span>
+              </div>
+
+              <h3 class="font-display text-2xl font-extrabold uppercase tracking-tight text-[#F5F4F0]">
+                CyberPatriot Hardening Automation
+              </h3>
+
+              <p class="text-sm leading-relaxed text-[#9D9DA6]">
+                Built Python and Bash Linux hardening scripts from five years of checklists and
+                validated baselines inside VMware VMs, cutting live round setup from 60 minutes down
+                to 10 minutes.
+              </p>
+            </div>
+
+            <div class="mt-6 flex flex-wrap items-center gap-4 border-t border-[#242429] pt-4 font-mono text-xs">
+              <a href="/projects/security/" class="text-[#CFB991] transition-opacity hover:opacity-80">
+                Security Projects
+              </a>
+              <a
+                href={SITE.githubUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="text-[#9D9DA6] transition-colors hover:text-[#F5F4F0]"
+              >
+                GitHub ↗
+              </a>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <!-- Tighter Structured List for Secondary Work -->
       <div class="mt-10 divide-y divide-[#242429] border-y border-[#242429]">
         {
-          featuredProjects.map((project, idx) => {
-            const track = TRACKS[project.track];
-            const href = project.caseStudySlug
-              ? `/projects/${project.track}/${project.caseStudySlug}/`
-              : `/projects/${project.track}/`;
+          secondaryWork.map((item, idx) => (
+            <a
+              href={item.href}
+              data-cursor="READ"
+              data-reveal
+              data-reveal-delay={idx * 40}
+              class="group relative grid gap-3 overflow-hidden py-5 transition-colors duration-150 sm:px-4 lg:grid-cols-12 lg:items-center lg:gap-6"
+            >
+              <span
+                aria-hidden="true"
+                class="pointer-events-none absolute inset-0 -z-0 origin-left scale-x-0 bg-[#131316] transition-transform duration-300 ease-out group-hover:scale-x-100"
+              />
+              <div class="relative z-10 font-mono text-xs text-[#CFB991] lg:col-span-2">
+                {item.category}
+              </div>
+              <div class="relative z-10 lg:col-span-4">
+                <h3 class="font-display text-lg font-bold uppercase tracking-tight text-[#F5F4F0] transition-colors group-hover:text-[#CFB991]">
+                  {item.title}
+                </h3>
+              </div>
+              <div class="relative z-10 lg:col-span-5">
+                <p class="text-sm leading-relaxed text-[#9D9DA6]">{item.summary}</p>
+              </div>
+              <div class="relative z-10 font-mono text-xs text-[#9D9DA6] transition-colors group-hover:text-[#CFB991] lg:col-span-1 lg:text-right">
+                {item.cta}
+              </div>
+            </a>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. CORE SKILLS (STATIC SCANNABLE 3-GROUP BREAKDOWN) -->
+  <section class="border-b border-[#242429] bg-[#0A0A0B] py-20 sm:py-24">
+    <div class="mx-auto max-w-[1440px] px-4 sm:px-8 lg:px-12">
+      <div class="mb-10" data-reveal>
+        <h2 class="font-display text-4xl font-extrabold uppercase tracking-tight text-[#F5F4F0] sm:text-5xl">
+          Skills
+        </h2>
+        <p class="mt-2 max-w-xl text-sm text-[#9D9DA6] sm:text-base">
+          Tools and systems I have used across internships, competitions, and coursework.
+        </p>
+      </div>
+
+      <div class="grid gap-8 lg:grid-cols-3">
+        {
+          SKILL_CATEGORIES.map((category, catIdx) => {
+            const groupSkills = SKILLS.filter((s) => s.category === category);
             return (
-              <a
-                href={href}
-                data-cursor="READ"
+              <div
                 data-reveal
-                data-reveal-delay={idx * 50}
-                class="group relative grid gap-4 overflow-hidden py-6 transition-colors duration-150 sm:px-4 lg:grid-cols-12 lg:items-center lg:gap-8"
+                data-reveal-delay={catIdx * 50}
+                class="arch-panel flex flex-col p-6 sm:p-7"
               >
-                {/* Animated Gold Sweep Background Layer */}
-                <span
-                  aria-hidden="true"
-                  class="pointer-events-none absolute inset-0 -z-0 origin-left scale-x-0 bg-[#131316] transition-transform duration-300 ease-out group-hover:scale-x-100"
-                />
+                <h3 class="border-b border-[#242429] pb-4 font-mono text-xs font-semibold uppercase tracking-wider text-[#CFB991]">
+                  {category}
+                </h3>
 
-                <div class="relative z-10 flex items-center gap-4 font-mono text-xs lg:col-span-3">
-                  <span class="text-[#CFB991]">{String(idx + 1).padStart(2, '0')}</span>
-                  <span class="text-[#9D9DA6]">{track.shortTitle}</span>
-                  <span class="text-[#52525B]">·</span>
-                  <span class="text-[#9D9DA6]">{project.date}</span>
-                </div>
-
-                <div class="relative z-10 lg:col-span-5">
-                  <h3 class="font-display text-2xl font-bold uppercase tracking-tight text-[#F5F4F0] transition-transform duration-200 group-hover:translate-x-1.5 group-hover:text-[#CFB991] sm:text-3xl">
-                    {project.title}
-                  </h3>
-                </div>
-
-                <div class="relative z-10 flex items-center justify-between gap-6 lg:col-span-4">
-                  <p class="line-clamp-2 text-sm text-[#9D9DA6]">
-                    {project.outcome}
-                  </p>
-                  <span
-                    aria-hidden="true"
-                    class="shrink-0 font-mono text-sm text-[#9D9DA6] transition-transform duration-200 group-hover:translate-x-1.5 group-hover:text-[#CFB991]"
-                  >
-                    →
-                  </span>
-                </div>
-              </a>
+                <dl class="divide-y divide-[#242429]">
+                  {groupSkills.map((skill) => (
+                    <div class="py-4 last:pb-0">
+                      <dt class="font-display text-lg font-bold uppercase tracking-tight text-[#F5F4F0]">
+                        {skill.name}
+                      </dt>
+                      <dd class="mt-1 text-xs leading-relaxed text-[#9D9DA6]">
+                        {skill.note}
+                      </dd>
+                    </div>
+                  ))}
+                </dl>
+              </div>
             );
           })
         }
@@ -350,132 +419,28 @@ const gateways = [
     </div>
   </section>
 
-  <!-- 4. INTERACTIVE CAPABILITIES & VELOCITY-REACTIVE STACKED ROTATING SKILLS -->
-  <section class="border-b border-[#242429] bg-[#0A0A0B] py-20 sm:py-24">
-    <div class="mx-auto max-w-[1440px] px-4 sm:px-8 lg:px-12">
-      <div class="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between" data-reveal>
-        <div>
-          <p class="section-kicker">03. Capabilities</p>
-          <h2 class="mt-2 font-display text-4xl font-extrabold uppercase tracking-tight text-[#F5F4F0] sm:text-5xl">
-            Tools &amp; <span class="font-editorial font-medium lowercase text-[#CFB991]">technical</span> Stack
-          </h2>
-        </div>
-        <p class="font-mono text-xs text-[#9D9DA6]">
-          Hover any row to pause · Filter by focus area
-        </p>
-      </div>
-
-      <!-- Segmented Filter Buttons -->
-      <div
-        id="skills-filter-bar"
-        class="mt-8 flex flex-wrap gap-2"
-        role="tablist"
-        aria-label="Filter skills by category"
-        data-reveal
-      >
-        {
-          SKILL_CATEGORIES.map((category, idx) => (
-            <button
-              type="button"
-              role="tab"
-              aria-selected={idx === 0 ? 'true' : 'false'}
-              data-skill-filter={category}
-              class={idx === 0 ? 'tab-btn-active' : 'tab-btn-idle'}
-            >
-              {category}
-            </button>
-          ))
-        }
-      </div>
-    </div>
-
-    <!-- Stacked Rotating Lanes ("All" View: 3 bidirectional velocity-reactive stacked rows) -->
-    <div id="skills-marquee-view" class="mt-10 space-y-3">
-      {
-        skillRows.map((row) => (
-          <div class="marquee-wrapper overflow-hidden border-y border-[#242429] bg-[#0A0A0B] py-3">
-            <div data-velocity-track class="transition-transform duration-150 will-change-transform">
-              <div class={row.reverse ? 'animate-marquee-reverse gap-3' : 'animate-marquee gap-3'}>
-                {
-                  [...row.items, ...row.items].map((skill, dupIdx) => (
-                    <div
-                      title={skill.note}
-                      aria-hidden={dupIdx >= row.items.length ? 'true' : undefined}
-                      class="arch-panel-hover group flex w-64 shrink-0 flex-col justify-between px-5 py-4"
-                    >
-                      <span class="truncate font-mono text-[11px] text-[#9D9DA6]">
-                        {skill.category}
-                      </span>
-                      <p class="mt-2 font-display text-2xl font-bold uppercase tracking-tight text-[#F5F4F0] transition-colors group-hover:text-[#CFB991]">
-                        {skill.name}
-                      </p>
-                      {skill.note && (
-                        <p class="mt-1 truncate text-xs text-[#9D9DA6]">
-                          {skill.note}
-                        </p>
-                      )}
-                    </div>
-                  ))
-                }
-              </div>
-            </div>
-          </div>
-        ))
-      }
-    </div>
-
-    <!-- Stacked Multi-Row Grid (Displayed when a specific category filter is selected) -->
-    <div
-      id="skills-filtered-grid"
-      class="mx-auto mt-10 hidden max-w-[1440px] grid-cols-1 gap-3 px-4 sm:grid-cols-2 sm:px-8 lg:grid-cols-4 lg:px-12"
-    >
-      {
-        SKILLS.map((skill) => (
-          <div
-            data-skill-item
-            data-skill-category={skill.category}
-            class="arch-panel-hover group flex flex-col justify-between p-5"
-          >
-            <span class="font-mono text-[11px] text-[#CFB991]">
-              {skill.category}
-            </span>
-            <p class="mt-3 font-display text-2xl font-bold uppercase tracking-tight text-[#F5F4F0] transition-colors group-hover:text-[#CFB991]">
-              {skill.name}
-            </p>
-            {skill.note && (
-              <p class="mt-1.5 text-xs leading-relaxed text-[#9D9DA6]">
-                {skill.note}
-              </p>
-            )}
-          </div>
-        ))
-      }
-    </div>
-  </section>
-
-  <!-- 5. CREDENTIALS & PURDUE SNAPSHOT -->
-  <section class="border-b border-[#242429] bg-[#0A0A0B] py-20 sm:py-24">
+  <!-- 6. CREDENTIALS & EDUCATION -->
+  <section class="bg-[#0A0A0B] py-20 sm:py-24">
     <div class="mx-auto max-w-[1440px] px-4 sm:px-8 lg:px-12">
       <div class="mb-10" data-reveal>
-        <p class="section-kicker">04. Credentials &amp; Academics</p>
-        <h2 class="mt-2 font-display text-4xl font-extrabold uppercase tracking-tight text-[#F5F4F0] sm:text-5xl">
-          Verified <span class="font-editorial font-medium lowercase text-[#CFB991]">foundations</span>
+        <h2 class="font-display text-4xl font-extrabold uppercase tracking-tight text-[#F5F4F0] sm:text-5xl">
+          Credentials
         </h2>
       </div>
 
       <div class="grid gap-6 lg:grid-cols-12">
-        <!-- Certifications Ledger -->
-        <div class="arch-panel flex flex-col justify-between p-7 lg:col-span-6" data-reveal data-reveal-delay="0">
+        <!-- Certifications -->
+        <div class="arch-panel flex flex-col justify-between p-7 lg:col-span-7" data-reveal>
           <div>
             <div class="flex items-center justify-between gap-4 border-b border-[#242429] pb-4">
               <span class="font-mono text-xs uppercase tracking-wider text-[#CFB991]">
-                Certifications Stack
+                Certifications
               </span>
               <a
                 href="/certs/"
                 class="font-mono text-xs text-[#9D9DA6] transition-colors hover:text-[#CFB991]"
               >
-                View All →
+                View All
               </a>
             </div>
 
@@ -502,152 +467,52 @@ const gateways = [
           </div>
         </div>
 
-        <!-- Featured Award + Purdue Education -->
-        <div class="flex flex-col gap-6 lg:col-span-6">
-          <a
-            href="/awards/"
-            data-cursor="OPEN"
-            data-reveal
-            data-reveal-delay="60"
-            class="arch-panel-hover group flex flex-1 flex-col justify-between p-7"
-          >
-            <div>
-              <div class="flex items-center justify-between gap-4 font-mono text-xs">
-                <span class="text-[#CFB991]">{featuredAward.tier}</span>
-                <span class="text-[#9D9DA6]">{featuredAward.timeframe}</span>
-              </div>
-              <h3 class="mt-4 font-display text-2xl font-bold uppercase tracking-tight text-[#F5F4F0] transition-colors group-hover:text-[#CFB991]">
-                {featuredAward.title}
-              </h3>
-            </div>
-            <p class="mt-4 text-sm leading-relaxed text-[#9D9DA6]">
-              {featuredAward.description}
-            </p>
-          </a>
-
+        <!-- Education & Competition Record -->
+        <div class="flex flex-col gap-6 lg:col-span-5">
           <a
             href="/education/"
             data-cursor="OPEN"
             data-reveal
-            data-reveal-delay="120"
+            data-reveal-delay="50"
             class="arch-panel-hover group flex flex-1 flex-col justify-between p-7"
           >
             <div>
               <div class="flex items-center justify-between gap-4 font-mono text-xs">
-                <span class="text-[#CFB991]">University &amp; Coursework</span>
+                <span class="text-[#CFB991]">Coursework</span>
                 <span class="text-[#9D9DA6]">{EDUCATION_OVERVIEW.expectedGraduation}</span>
               </div>
-              <h3 class="mt-4 font-display text-2xl font-bold uppercase tracking-tight text-[#F5F4F0] transition-colors group-hover:text-[#CFB991]">
-                {EDUCATION_OVERVIEW.institution}
+              <h3 class="mt-3 font-display text-2xl font-bold uppercase tracking-tight text-[#F5F4F0] transition-colors group-hover:text-[#CFB991]">
+                Purdue Polytechnic Institute
               </h3>
             </div>
-            <p class="mt-4 text-sm leading-relaxed text-[#9D9DA6]">
-              {EDUCATION_OVERVIEW.focusSummary}
+            <p class="mt-3 text-sm leading-relaxed text-[#9D9DA6]">
+              {EDUCATION_OVERVIEW.majors} with a minor in {EDUCATION_OVERVIEW.minors}.
+            </p>
+          </a>
+
+          <a
+            href="/awards/"
+            data-cursor="OPEN"
+            data-reveal
+            data-reveal-delay="100"
+            class="arch-panel-hover group flex flex-1 flex-col justify-between p-7"
+          >
+            <div>
+              <div class="flex items-center justify-between gap-4 font-mono text-xs">
+                <span class="text-[#CFB991]">Competitions</span>
+                <span class="text-[#9D9DA6]">2022 – 2026</span>
+              </div>
+              <h3 class="mt-3 font-display text-2xl font-bold uppercase tracking-tight text-[#F5F4F0] transition-colors group-hover:text-[#CFB991]">
+                Awards
+              </h3>
+            </div>
+            <p class="mt-3 text-sm leading-relaxed text-[#9D9DA6]">
+              1st Place at UCLA LA CTF, AFA CyberPatriot Platinum Division, and 1st Place at FBLA
+              SLC in Management Information Systems.
             </p>
           </a>
         </div>
       </div>
     </div>
   </section>
-
-  <!-- 6. GATEWAY DIRECTORY -->
-  <section class="bg-[#0A0A0B] py-20 sm:py-24">
-    <div class="mx-auto max-w-[1440px] px-4 sm:px-8 lg:px-12">
-      <div class="mb-10" data-reveal>
-        <p class="section-kicker">05. Continue Exploring</p>
-        <h2 class="mt-2 font-display text-4xl font-extrabold uppercase tracking-tight text-[#F5F4F0] sm:text-5xl">
-          Selected <span class="font-editorial font-medium lowercase text-[#CFB991]">destinations</span>
-        </h2>
-      </div>
-
-      <div class="grid border border-[#242429] md:grid-cols-2">
-        {
-          gateways.map((card, idx) => (
-            <a
-              href={card.href}
-              data-cursor="OPEN"
-              data-reveal
-              data-reveal-delay={idx * 50}
-              class="group flex flex-col justify-between border-b border-[#242429] bg-[#0A0A0B] p-8 transition-colors duration-150 hover:bg-[#131316] md:odd:border-r md:[&:nth-last-child(-n+2)]:border-b-0"
-            >
-              <div>
-                <div class="flex items-center justify-between font-mono text-xs">
-                  <span class="text-[#CFB991]">{card.index} · {card.subtitle}</span>
-                  <span class="text-[#9D9DA6] transition-transform duration-150 group-hover:translate-x-1 group-hover:text-[#CFB991]">
-                    →
-                  </span>
-                </div>
-                <h3 class="kinetic-roll mt-5 font-display text-3xl font-extrabold uppercase tracking-tight text-[#F5F4F0] sm:text-4xl">
-                  <span class="kinetic-roll-inner">
-                    <span>{card.title}</span>
-                    <span class="kinetic-roll-clone" aria-hidden="true">{card.title}</span>
-                  </span>
-                </h3>
-                <p class="mt-3 max-w-lg text-sm leading-relaxed text-[#9D9DA6] sm:text-base">
-                  {card.description}
-                </p>
-              </div>
-              <div class="mt-8 font-mono text-xs font-medium text-[#F5F4F0] group-hover:text-[#CFB991]">
-                {card.cta} →
-              </div>
-            </a>
-          ))
-        }
-      </div>
-    </div>
-  </section>
-
-  <script>
-    function initSkillsCarousel() {
-      const filterBar = document.getElementById('skills-filter-bar');
-      const filterButtons = document.querySelectorAll<HTMLButtonElement>('[data-skill-filter]');
-      const marqueeView = document.getElementById('skills-marquee-view');
-      const filteredGrid = document.getElementById('skills-filtered-grid');
-      const skillItems = document.querySelectorAll<HTMLElement>('[data-skill-item]');
-
-      if (!filterBar || !marqueeView || !filteredGrid || filterButtons.length === 0) return;
-      if (filterBar.dataset.carouselBound === 'true') return;
-      filterBar.dataset.carouselBound = 'true';
-
-      const setActiveFilter = (category: string) => {
-        filterButtons.forEach((btn) => {
-          const isMatch = btn.dataset.skillFilter === category;
-          btn.setAttribute('aria-selected', isMatch ? 'true' : 'false');
-          btn.className = isMatch ? 'tab-btn-active' : 'tab-btn-idle';
-        });
-
-        if (category === 'All') {
-          marqueeView.classList.remove('hidden');
-          filteredGrid.classList.add('hidden');
-          filteredGrid.classList.remove('grid');
-        } else {
-          marqueeView.classList.add('hidden');
-          filteredGrid.classList.remove('hidden');
-          filteredGrid.classList.add('grid');
-
-          skillItems.forEach((item) => {
-            const itemCategory = item.dataset.skillCategory;
-            if (itemCategory === category) {
-              item.classList.remove('hidden');
-            } else {
-              item.classList.add('hidden');
-            }
-          });
-        }
-      };
-
-      filterButtons.forEach((btn) => {
-        btn.addEventListener('click', () => {
-          setActiveFilter(btn.dataset.skillFilter || 'All');
-        });
-      });
-    }
-
-    if (document.readyState === 'loading') {
-      document.addEventListener('DOMContentLoaded', initSkillsCarousel);
-    } else {
-      initSkillsCarousel();
-    }
-    document.addEventListener('astro:page-load', initSkillsCarousel);
-  </script>
 </BaseLayout>

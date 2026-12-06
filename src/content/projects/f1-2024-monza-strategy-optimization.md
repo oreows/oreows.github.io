@@ -25,7 +25,7 @@ This study applies **regression modeling** and **integral calculus optimization*
 
 ## Methodology
 
-### 1. Modeling Fuel-Load Pace Gain — `F(x)`
+### 1. Modeling Fuel-Load Pace Gain: `F(x)`
 
 As an F1 car burns fuel over a race, it becomes lighter and faster. Because engine fuel-flow rates are strictly regulated across teams, Lando Norris’s consecutive hard-tire stints (Laps 16–32 and Laps 34–53) provided a controlled benchmark on the same compound.
 
@@ -37,7 +37,7 @@ F(x) = -0.0585x
 
 On average, decreasing fuel load improved lap time by **0.0585 seconds per lap**.
 
-### 2. Medium Tire Degradation — `M(x)`
+### 2. Medium Tire Degradation: `M(x)`
 
 Using Charles Leclerc’s Free Practice 1 (FP1) and Free Practice 2 (FP2) medium-compound runs (C4), two 4th-degree polynomial regression models were fitted to capture tire warm-up and degradation over tire age `x`:
 
@@ -50,9 +50,9 @@ Averaging both sessions produced the generalized medium-tire pace model:
 M(x) = 96.55 - 6.315x + 0.997x² - 0.0583x³ + 0.00111x⁴
 ```
 
-### 3. Hard Tire Degradation — `H(x)`
+### 3. Hard Tire Degradation: `H(x)`
 
-Because Ferrari did not run the hard compound (C3) during practice, `H(x)` was derived from `M(x)` using Pirelli’s compound benchmarks—approximately **2× the durability** and **+1.5 seconds/lap slower**:
+Because Ferrari did not run the hard compound (C3) during practice, `H(x)` was derived from `M(x)` using Pirelli’s compound benchmarks (approximately **2× the durability** and **+1.5 seconds/lap slower**):
 
 ```text
 H(x) = M(0.5x) + 1.5
@@ -86,10 +86,10 @@ p ≈ 15
 
 | Strategy Tested | Modeled Optimal Pit Lap | Actual Race Execution |
 |---|---|---|
-| Medium → Hard (1-Stop) | **Lap 15** | **Lap 15** (Leclerc P1 — 1:14:40) |
-| Hard → Medium (1-Stop) | **Lap 15** | — |
+| Medium → Hard (1-Stop) | **Lap 15** | **Lap 15** (Leclerc P1, 1:14:40) |
+| Hard → Medium (1-Stop) | **Lap 15** | N/A |
 
-Both compound orders converged on **Lap 15**—the exact lap Charles Leclerc pitted from Medium to Hard tires to win the 2024 Italian Grand Prix.
+Both compound orders converged on **Lap 15**, the exact lap Charles Leclerc pitted from Medium to Hard tires to win the 2024 Italian Grand Prix.
 
 ---
 
