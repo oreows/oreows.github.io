@@ -7,9 +7,6 @@ import { CERTS } from '../data/certs';
 import { AWARDS } from '../data/awards';
 import { EDUCATION_OVERVIEW } from '../data/education';
 
-const portraitFiles = import.meta.glob('../../public/images/portrait.jpg');
-const hasPortraitFile = Object.keys(portraitFiles).length > 0;
-
 const pillarOrder: ProjectTrack[] = ['security', 'cloud', 'ai', 'economics'];
 const topCerts = CERTS.filter((c) => c.featuredOnHome).slice(0, 4);
 const featuredAward = AWARDS.find((a) => a.featured) ?? AWARDS[0];
@@ -112,23 +109,16 @@ const gateways = [
             </div>
 
             <div class="relative aspect-[4/5] overflow-hidden rounded-2xl border border-[#26262B] bg-[#151518]">
-              {
-                hasPortraitFile ? (
-                  <img
-                    src="/images/portrait.jpg"
-                    alt="Portrait of Gautam Arunkumar"
-                    class="h-full w-full object-cover contrast-110 grayscale-[15%]"
-                    onerror="this.classList.add('hidden'); this.nextElementSibling?.classList.remove('hidden');"
-                  />
-                ) : null
-              }
+              <img
+                src="/images/portrait.jpg"
+                alt="Portrait of Gautam Arunkumar"
+                class="h-full w-full object-cover object-center contrast-110 grayscale-[15%]"
+                onerror="this.classList.add('hidden'); const fb = this.nextElementSibling; if (fb) { fb.classList.remove('hidden'); fb.classList.add('flex'); }"
+              />
 
-              <!-- Stylized Editorial Fallback when /images/portrait.jpg is not present yet -->
+              <!-- Stylized Editorial Fallback if /images/portrait.jpg fails to load -->
               <div
-                class:list={[
-                  'flex h-full w-full flex-col justify-between bg-[#151518] p-7',
-                  hasPortraitFile ? 'hidden' : '',
-                ]}
+                class="hidden h-full w-full flex-col justify-between bg-[#151518] p-7"
               >
                 <div class="flex items-center justify-between">
                   <span class="font-mono text-xs uppercase tracking-widest text-[#CFB991]">
