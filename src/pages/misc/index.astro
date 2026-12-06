@@ -1,6 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import { AWARDS } from '../data/awards';
+import { AWARDS } from '../../data/awards';
 
 const featuredAward = AWARDS.find((a) => a.featured);
 const otherAwards = AWARDS.filter((a) => !a.featured);
