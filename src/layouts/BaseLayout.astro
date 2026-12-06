@@ -42,18 +42,18 @@ const canonicalUrl = new URL(Astro.url.pathname, Astro.site ?? 'https://oreows.g
     <meta name="twitter:title" content={fullTitle} />
     <meta name="twitter:description" content={description} />
 
-    <!-- Google Fonts: Space Grotesk, Inter, JetBrains Mono -->
+    <!-- Google Fonts: Space Mono, Cormorant Garamond, Plus Jakarta Sans, IBM Plex Mono -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=IBM+Plex+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap"
       rel="stylesheet"
     />
   </head>
-  <body class="flex min-h-screen flex-col bg-[#0B0B0D] text-[#F4F4F5] antialiased">
+  <body class="flex min-h-screen flex-col bg-[#0A0A0B] text-[#F5F4F0] antialiased tracking-[0.005em]">
     <a
       href="#main-content"
-      class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-lg focus:bg-[#CFB991] focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-[#0B0B0D]"
+      class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-[2px] focus:bg-[#CFB991] focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-[#0A0A0B]"
     >
       Skip to main content
     </a>
@@ -66,13 +66,19 @@ const canonicalUrl = new URL(Astro.url.pathname, Astro.site ?? 'https://oreows.g
 
     <Footer />
 
+    <!-- Precision Reticle Cursor (Desktop fine-pointer only) -->
+    <div id="lando-cursor" class="hidden opacity-0 md:flex" aria-hidden="true">
+      <span id="lando-cursor-label"></span>
+    </div>
+
     <script>
       import { copyTextToClipboard } from '../utils/clipboard';
+      import { initMotionEngine } from '../utils/motion';
 
       function initGlobalInteractions() {
         const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-        // 1. Scroll Reveal via IntersectionObserver (~60ms stagger)
+        // 1. Fast Scroll Reveal
         const revealEls = Array.from(document.querySelectorAll<HTMLElement>('[data-reveal]'));
         if (reducedMotion || !('IntersectionObserver' in window)) {
           revealEls.forEach((el) => el.classList.add('is-visible'));
@@ -84,14 +90,14 @@ const canonicalUrl = new URL(Astro.url.pathname, Astro.site ?? 'https://oreows.g
                   const el = entry.target as HTMLElement;
                   const delayMs = Number(el.dataset.revealDelay || '0');
                   if (delayMs > 0) {
-                    el.style.transitionDelay = `${delayMs}ms`;
+                    el.style.transitionDelay = `${Math.min(delayMs, 180)}ms`;
                   }
                   el.classList.add('is-visible');
                   observer.unobserve(el);
                 }
               });
             },
-            { threshold: 0.08, rootMargin: '0px 0px -30px 0px' }
+            { threshold: 0.05, rootMargin: '0px 0px -20px 0px' }
           );
 
           revealEls.forEach((el) => {
@@ -109,7 +115,7 @@ const canonicalUrl = new URL(Astro.url.pathname, Astro.site ?? 'https://oreows.g
             const y = window.scrollY;
             if (y <= window.innerHeight * 1.2) {
               parallaxEls.forEach((el) => {
-                const speed = Number(el.dataset.parallax || '0.06');
+                const speed = Number(el.dataset.parallax || '0.04');
                 el.style.transform = `translate3d(0, ${(y * speed).toFixed(1)}px, 0)`;
               });
             }
@@ -151,6 +157,9 @@ const canonicalUrl = new URL(Astro.url.pathname, Astro.site ?? 'https://oreows.g
             }
           });
         });
+
+        // 4. Lando-inspired motion engine
+        initMotionEngine();
       }
 
       if (document.readyState === 'loading') {

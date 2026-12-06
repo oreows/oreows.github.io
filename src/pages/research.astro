@@ -7,14 +7,14 @@ import { RESEARCH } from '../data/research';
   title="Research"
   description="Technical papers, whitepapers, and working briefs across cybersecurity telemetry, cloud economics, and applied AI."
 >
-  <section class="border-b border-[#26262B] py-14 sm:py-20">
-    <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-      <div class="max-w-3xl space-y-4" data-reveal>
-        <p class="section-eyebrow">Research &amp; Technical Writing</p>
-        <h1 class="font-display text-4xl font-bold tracking-tight text-[#F4F4F5] sm:text-5xl">
-          Papers, Reports &amp; Policy Briefs
+  <section class="border-b border-[#242429] py-14 sm:py-20">
+    <div class="mx-auto max-w-[1440px] px-4 sm:px-8 lg:px-12">
+      <div class="max-w-4xl space-y-4" data-reveal>
+        <p class="section-kicker">Research &amp; Technical Writing</p>
+        <h1 class="font-display text-5xl font-extrabold uppercase leading-[0.95] tracking-tight text-[#F5F4F0] sm:text-7xl">
+          Papers, Reports <span class="font-editorial font-medium lowercase text-[#CFB991]">&amp;</span> Briefs
         </h1>
-        <p class="text-base leading-relaxed text-[#A1A1AA] sm:text-lg">
+        <p class="max-w-2xl text-base leading-relaxed text-[#9D9DA6] sm:text-lg">
           Academic-style technical reports and working papers with expandable abstracts and
           one-click BibTeX citations.
         </p>
@@ -23,60 +23,57 @@ import { RESEARCH } from '../data/research';
   </section>
 
   <section class="py-16 sm:py-24">
-    <div class="mx-auto max-w-5xl space-y-6 px-4 sm:px-6 lg:px-8">
+    <div class="mx-auto max-w-[1440px] space-y-6 px-4 sm:px-8 lg:px-12">
       {
         RESEARCH.map((paper, idx) => (
           <article
             data-reveal
-            data-reveal-delay={idx * 60}
-            class="editorial-card-hover p-6 sm:p-8"
+            data-reveal-delay={idx * 50}
+            class="arch-panel-hover p-7 sm:p-10"
           >
-            <div class="flex flex-wrap items-center justify-between gap-3">
+            <div class="flex flex-wrap items-center justify-between gap-3 font-mono text-xs">
               <div class="flex flex-wrap items-center gap-2">
-                <span class="rounded border border-[#CFB991]/50 bg-[#CFB991]/10 px-2.5 py-0.5 font-mono text-[11px] text-[#CFB991]">
-                  {paper.year}
-                </span>
-                <span class="font-mono text-xs text-[#A1A1AA]">{paper.status}</span>
+                <span class="font-semibold text-[#CFB991]">{paper.year}</span>
+                <span class="text-[#52525B]">·</span>
+                <span class="text-[#9D9DA6]">{paper.status}</span>
               </div>
-              <span class="font-mono text-xs text-[#A1A1AA]">{paper.venue}</span>
+              <span class="text-[#9D9DA6]">{paper.venue}</span>
             </div>
 
-            <h2 class="mt-4 font-display text-2xl font-bold leading-snug text-[#F4F4F5]">
+            <h2 class="mt-4 max-w-4xl font-display text-3xl font-extrabold uppercase leading-[1.05] tracking-tight text-[#F5F4F0] sm:text-4xl">
               {paper.title}
             </h2>
 
-            <p class="mt-2 text-sm text-[#A1A1AA]">
+            <p class="mt-3 text-sm text-[#9D9DA6]">
               {paper.authors.map((author, aIdx) => (
                 <>
                   {aIdx > 0 && ', '}
-                  <span class={author === 'Gautam Arunkumar' ? 'font-medium text-[#F4F4F5]' : ''}>
+                  <span class={author === 'Gautam Arunkumar' ? 'font-medium text-[#F5F4F0]' : ''}>
                     {author}
                   </span>
                 </>
               ))}
             </p>
 
-            <div class="mt-4 flex flex-wrap gap-1.5">
-              {paper.tags.map((tag) => (
-                <span class="pill-tag">{tag}</span>
-              ))}
-            </div>
+            <p class="mt-3 font-mono text-xs text-[#9D9DA6]">
+              {paper.tags.join(' · ')}
+            </p>
 
             <!-- Expandable Abstract -->
-            <details class="group mt-6 rounded-lg border border-[#26262B] bg-[#0B0B0D]">
-              <summary class="flex cursor-pointer list-none items-center justify-between px-4 py-3 font-mono text-xs font-medium text-[#CFB991] select-none">
+            <details class="group mt-6 border border-[#242429] bg-[#0A0A0B]">
+              <summary class="flex cursor-pointer list-none items-center justify-between px-5 py-3.5 font-mono text-xs font-medium text-[#CFB991] select-none">
                 <span>Abstract</span>
                 <span class="transition-transform duration-200 group-open:rotate-180" aria-hidden="true">
                   ▾
                 </span>
               </summary>
-              <div class="border-t border-[#26262B] px-4 py-4 text-sm leading-relaxed text-[#A1A1AA]">
+              <div class="border-t border-[#242429] px-5 py-4 text-sm leading-relaxed text-[#9D9DA6]">
                 {paper.abstract}
               </div>
             </details>
 
-            <!-- Action Buttons: Read PDF, View Code, Cite (1-click BibTeX copy) -->
-            <div class="mt-6 flex flex-wrap items-center gap-3 border-t border-[#26262B] pt-5">
+            <!-- Action Buttons -->
+            <div class="mt-6 flex flex-wrap items-center gap-3 border-t border-[#242429] pt-5">
               {paper.pdfUrl && (
                 <a
                   href={paper.pdfUrl}

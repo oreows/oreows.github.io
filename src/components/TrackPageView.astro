@@ -14,20 +14,21 @@ const trackProjects = PROJECTS.filter((p) => p.track === trackSlug);
 
 const securityFilters = ['All', 'Networking', 'Active Directory', 'Defense / SIEM', 'Offensive'] as const;
 const trackOrder: ProjectTrack[] = ['security', 'cloud', 'ai', 'economics'];
+const cleanEyebrow = track.eyebrow.replace(/\s*\/\s*/, ' · ');
 ---
 
 <BaseLayout title={track.title} description={track.description}>
-  <section class="border-b border-[#26262B] py-14 sm:py-20">
-    <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-      <div class="mb-6 flex flex-wrap items-center justify-between gap-4">
+  <section class="border-b border-[#242429] py-14 sm:py-20">
+    <div class="mx-auto max-w-[1440px] px-4 sm:px-8 lg:px-12">
+      <div class="mb-8 flex flex-wrap items-center justify-between gap-4 border-b border-[#242429] pb-5">
         <a
           href="/projects/"
-          class="font-mono text-xs text-[#CFB991] transition-opacity hover:opacity-80"
+          class="font-mono text-xs text-[#CFB991] transition-opacity hover:opacity-80 whitespace-nowrap shrink-0"
         >
           ← Back to Projects Hub
         </a>
 
-        <!-- Quick Track Switcher -->
+        <!-- Track Switcher -->
         <div class="flex flex-wrap gap-2">
           {
             trackOrder.map((slug) => {
@@ -36,12 +37,7 @@ const trackOrder: ProjectTrack[] = ['security', 'cloud', 'ai', 'economics'];
               return (
                 <a
                   href={`/projects/${slug}/`}
-                  class:list={[
-                    'rounded-md border px-3 py-1 font-mono text-xs transition-colors',
-                    active
-                      ? 'border-[#CFB991] bg-[#CFB991]/10 text-[#CFB991]'
-                      : 'border-[#26262B] bg-[#151518] text-[#A1A1AA] hover:border-[#CFB991] hover:text-[#F4F4F5]',
-                  ]}
+                  class={active ? 'tab-btn-active' : 'tab-btn-idle'}
                 >
                   {item.shortTitle}
                 </a>
@@ -51,12 +47,12 @@ const trackOrder: ProjectTrack[] = ['security', 'cloud', 'ai', 'economics'];
         </div>
       </div>
 
-      <div class="max-w-3xl space-y-4" data-reveal>
-        <p class="section-eyebrow">{track.eyebrow}</p>
-        <h1 class="font-display text-4xl font-bold tracking-tight text-[#F4F4F5] sm:text-5xl">
+      <div class="max-w-4xl space-y-4" data-reveal>
+        <p class="section-kicker">{cleanEyebrow}</p>
+        <h1 class="font-display text-5xl font-extrabold uppercase leading-[0.95] tracking-tight text-[#F5F4F0] sm:text-7xl">
           {track.title}
         </h1>
-        <p class="text-base leading-relaxed text-[#A1A1AA] sm:text-lg">
+        <p class="max-w-2xl text-base leading-relaxed text-[#9D9DA6] sm:text-lg">
           {track.description}
         </p>
       </div>
@@ -65,7 +61,7 @@ const trackOrder: ProjectTrack[] = ['security', 'cloud', 'ai', 'economics'];
         enableSecurityFilters && (
           <div
             id="security-filter-bar"
-            class="mt-8 flex flex-wrap gap-2"
+            class="mt-10 flex flex-wrap gap-2"
             role="tablist"
             aria-label="Filter security projects"
           >
@@ -75,12 +71,7 @@ const trackOrder: ProjectTrack[] = ['security', 'cloud', 'ai', 'economics'];
                 role="tab"
                 aria-selected={idx === 0 ? 'true' : 'false'}
                 data-sec-filter={filter}
-                class:list={[
-                  'rounded-full border px-4 py-1.5 font-mono text-xs transition-all duration-150',
-                  idx === 0
-                    ? 'border-[#CFB991] bg-[#CFB991] font-semibold text-[#0B0B0D]'
-                    : 'border-[#26262B] bg-[#151518] text-[#A1A1AA] hover:border-[#CFB991] hover:text-[#F4F4F5]',
-                ]}
+                class={idx === 0 ? 'tab-btn-active' : 'tab-btn-idle'}
               >
                 {filter}
               </button>
@@ -92,7 +83,7 @@ const trackOrder: ProjectTrack[] = ['security', 'cloud', 'ai', 'economics'];
   </section>
 
   <section class="py-14 sm:py-20">
-    <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+    <div class="mx-auto max-w-[1440px] px-4 sm:px-8 lg:px-12">
       <div id="track-project-grid" class="grid gap-6 lg:grid-cols-2">
         {
           trackProjects.map((project, idx) => (
@@ -123,13 +114,7 @@ const trackOrder: ProjectTrack[] = ['security', 'cloud', 'ai', 'economics'];
               buttons.forEach((b) => {
                 const active = b.dataset.secFilter === target;
                 b.setAttribute('aria-selected', active ? 'true' : 'false');
-                if (active) {
-                  b.className =
-                    'rounded-full border border-[#CFB991] bg-[#CFB991] px-4 py-1.5 font-mono text-xs font-semibold text-[#0B0B0D] transition-all duration-150';
-                } else {
-                  b.className =
-                    'rounded-full border border-[#26262B] bg-[#151518] px-4 py-1.5 font-mono text-xs text-[#A1A1AA] transition-all duration-150 hover:border-[#CFB991] hover:text-[#F4F4F5]';
-                }
+                b.className = active ? 'tab-btn-active' : 'tab-btn-idle';
               });
 
               cards.forEach((card) => {

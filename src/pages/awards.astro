@@ -10,14 +10,14 @@ const otherAwards = AWARDS.filter((a) => !a.featured);
   title="Awards"
   description="Hall of Fame featuring AFA CyberPatriot Platinum, 1st Place at UCLA LA CTF, and FBLA state honors."
 >
-  <section class="border-b border-[#26262B] py-14 sm:py-20">
-    <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-      <div class="max-w-3xl space-y-4" data-reveal>
-        <p class="section-eyebrow">Hall of Fame // Honors</p>
-        <h1 class="font-display text-4xl font-bold tracking-tight text-[#F4F4F5] sm:text-5xl">
-          Awards &amp; Distinctions
+  <section class="border-b border-[#242429] py-14 sm:py-20">
+    <div class="mx-auto max-w-[1440px] px-4 sm:px-8 lg:px-12">
+      <div class="max-w-4xl space-y-4" data-reveal>
+        <p class="section-kicker">Hall of Fame · Honors</p>
+        <h1 class="font-display text-5xl font-extrabold uppercase leading-[0.95] tracking-tight text-[#F5F4F0] sm:text-7xl">
+          Awards <span class="font-editorial font-medium lowercase text-[#CFB991]">&amp;</span> Distinctions
         </h1>
-        <p class="text-base leading-relaxed text-[#A1A1AA] sm:text-lg">
+        <p class="max-w-2xl text-base leading-relaxed text-[#9D9DA6] sm:text-lg">
           National cyber defense milestones, collegiate CTF placements, and state competition honors.
         </p>
       </div>
@@ -25,40 +25,33 @@ const otherAwards = AWARDS.filter((a) => !a.featured);
   </section>
 
   <section class="py-16 sm:py-24">
-    <div class="mx-auto max-w-6xl space-y-8 px-4 sm:px-6 lg:px-8">
-      {/* Featured Award */}
+    <div class="mx-auto max-w-[1440px] space-y-10 px-4 sm:px-8 lg:px-12">
       {
         featuredAward && (
           <article
             data-reveal
-            class="relative overflow-hidden rounded-2xl border border-[#CFB991]/70 bg-[#151518] p-8 sm:p-10"
+            class="border border-[#CFB991] bg-[#131316] p-8 sm:p-10"
           >
-            <div class="flex flex-wrap items-center justify-between gap-4">
-              <div class="flex flex-wrap items-center gap-3">
-                <span class="rounded bg-[#CFB991] px-3 py-1 font-mono text-xs font-semibold uppercase tracking-wider text-[#0B0B0D]">
-                  Featured Honor
-                </span>
-                <span class="rounded border border-[#CFB991]/50 bg-[#CFB991]/10 px-3 py-1 font-mono text-xs text-[#CFB991]">
-                  {featuredAward.tier}
-                </span>
-              </div>
-              <span class="font-mono text-sm text-[#CFB991]">{featuredAward.timeframe}</span>
+            <div class="flex flex-wrap items-center justify-between gap-4 font-mono text-xs">
+              <span class="font-semibold uppercase tracking-wider text-[#CFB991]">
+                Featured Honor · {featuredAward.tier}
+              </span>
+              <span class="text-[#F5F4F0]">{featuredAward.timeframe}</span>
             </div>
 
-            <h2 class="mt-6 font-display text-3xl font-bold tracking-tight text-[#F4F4F5] sm:text-4xl">
+            <h2 class="mt-5 font-display text-4xl font-extrabold uppercase tracking-tight text-[#F5F4F0] sm:text-5xl">
               {featuredAward.title}
             </h2>
-            <p class="mt-2 font-mono text-xs uppercase tracking-wider text-[#A1A1AA]">
+            <p class="mt-2 font-mono text-xs uppercase tracking-wider text-[#9D9DA6]">
               {featuredAward.organization}
             </p>
-            <p class="mt-5 max-w-3xl text-base leading-relaxed text-[#A1A1AA]">
+            <p class="mt-5 max-w-3xl text-base leading-relaxed text-[#9D9DA6]">
               {featuredAward.description}
             </p>
 
-            <div class="mt-7 grid gap-3 border-t border-[#26262B] pt-6 sm:grid-cols-3">
+            <div class="mt-8 grid divide-y divide-[#242429] border-y border-[#242429] sm:grid-cols-3 sm:divide-x sm:divide-y-0">
               {featuredAward.highlights.map((item) => (
-                <div class="rounded-lg border border-[#26262B] bg-[#0B0B0D] px-4 py-3 font-mono text-xs text-[#F4F4F5]">
-                  <span class="mr-2 text-[#CFB991]">◆</span>
+                <div class="py-4 font-mono text-xs text-[#F5F4F0] sm:px-5 sm:first:pl-0">
                   {item}
                 </div>
               ))}
@@ -70,9 +63,9 @@ const otherAwards = AWARDS.filter((a) => !a.featured);
                   href={featuredAward.link.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  class="inline-flex items-center font-mono text-xs font-medium text-[#CFB991] transition-opacity hover:opacity-80"
+                  class="btn-gold px-4 py-2 text-xs"
                 >
-                  {featuredAward.link.label}
+                  <span>{featuredAward.link.label}</span>
                 </a>
               </div>
             )}
@@ -80,42 +73,39 @@ const otherAwards = AWARDS.filter((a) => !a.featured);
         )
       }
 
-      {/* Additional Awards Grid (Balanced 2x2 on Desktop) */}
       <div class="grid gap-6 md:grid-cols-2">
         {
           otherAwards.map((award, idx) => (
             <article
               data-reveal
-              data-reveal-delay={idx * 60}
+              data-reveal-delay={idx * 50}
               class:list={[
-                'flex flex-col justify-between rounded-xl p-6',
+                'flex flex-col justify-between p-7',
                 award.isPlaceholder
-                  ? 'border border-dashed border-[#26262B] bg-[#151518]/60'
-                  : 'editorial-card-hover',
+                  ? 'border border-dashed border-[#242429] bg-[#131316]/60'
+                  : 'arch-panel-hover',
               ]}
             >
               <div>
-                <div class="flex items-center justify-between gap-2">
-                  <span class="font-mono text-[11px] uppercase tracking-wider text-[#CFB991]">
+                <div class="flex items-center justify-between gap-2 font-mono text-xs">
+                  <span class="uppercase tracking-wider text-[#CFB991]">
                     {award.tier}
                   </span>
-                  <span class="font-mono text-xs text-[#A1A1AA]">{award.timeframe}</span>
+                  <span class="text-[#9D9DA6]">{award.timeframe}</span>
                 </div>
-                <h3 class="mt-4 font-display text-xl font-bold text-[#F4F4F5]">
+                <h3 class="mt-4 font-display text-2xl font-extrabold uppercase tracking-tight text-[#F5F4F0]">
                   {award.title}
                 </h3>
-                <p class="mt-1 font-mono text-xs text-[#A1A1AA]">{award.organization}</p>
-                <p class="mt-4 text-sm leading-relaxed text-[#A1A1AA]">
+                <p class="mt-1 font-mono text-xs text-[#9D9DA6]">{award.organization}</p>
+                <p class="mt-4 text-sm leading-relaxed text-[#9D9DA6]">
                   {award.description}
                 </p>
               </div>
 
-              <div class="mt-6 space-y-4 border-t border-[#26262B] pt-4">
-                <div class="flex flex-wrap gap-1.5">
-                  {award.highlights.map((h) => (
-                    <span class="pill-tag">{h}</span>
-                  ))}
-                </div>
+              <div class="mt-6 space-y-4 border-t border-[#242429] pt-4">
+                <p class="font-mono text-xs text-[#9D9DA6]">
+                  {award.highlights.join(' · ')}
+                </p>
 
                 {award.link && (
                   <a

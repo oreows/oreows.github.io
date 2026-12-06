@@ -4,99 +4,270 @@
 
 @layer base {
   html {
-    background-color: #0B0B0D;
-    color: #F4F4F5;
-    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    background-color: #0A0A0B;
+    color: #F5F4F0;
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
     scroll-behavior: smooth;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
 
   body {
-    background-color: #0B0B0D;
-    color: #F4F4F5;
+    background-color: #0A0A0B;
+    color: #F5F4F0;
     min-height: 100vh;
     overflow-x: clip;
   }
 
   ::selection {
     background-color: #CFB991;
-    color: #0B0B0D;
+    color: #0A0A0B;
   }
 
   h1, h2, h3, h4, .font-display {
-    font-family: 'Space Grotesk', system-ui, sans-serif;
+    font-family: 'Space Mono', ui-monospace, SFMono-Regular, monospace;
     letter-spacing: -0.025em;
+    text-wrap: balance;
+  }
+
+  .font-editorial {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-style: italic;
+    font-weight: 500;
+    letter-spacing: -0.01em;
   }
 
   code, pre, .font-mono {
-    font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+    font-family: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
+    font-variant-numeric: tabular-nums;
   }
 }
 
 @layer components {
-  .editorial-card {
-    @apply bg-[#151518] border border-[#26262B] rounded-xl transition-colors duration-200;
+  .arch-panel {
+    @apply border border-[#242429] bg-[#131316] rounded-[2px] transition-colors duration-200;
   }
 
-  .editorial-card-hover {
-    @apply bg-[#151518] border border-[#26262B] rounded-xl transition-all duration-200 hover:border-[#CFB991]/70;
+  .arch-panel-hover {
+    @apply border border-[#242429] bg-[#131316] rounded-[2px] transition-colors duration-200 hover:border-[#CFB991];
+  }
+
+  .paper-panel {
+    @apply border border-[#D6D4CC] bg-[#FAF9F5] text-[#0A0A0B] rounded-[2px];
   }
 
   .btn-gold {
-    @apply inline-flex items-center justify-center gap-2 rounded-lg bg-[#CFB991] px-5 py-2.5 text-sm font-semibold text-[#0B0B0D] transition-all duration-200 hover:bg-[#CFB991]/90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#CFB991];
+    @apply inline-flex items-center justify-center gap-2 rounded-[2px] bg-[#CFB991] px-5 py-2.5 text-sm font-semibold text-[#0A0A0B] whitespace-nowrap shrink-0 transition-[background-color,transform] duration-150 hover:bg-[#DFCCA8] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#CFB991];
   }
 
   .btn-outline {
-    @apply inline-flex items-center justify-center gap-2 rounded-lg border border-[#26262B] bg-[#151518] px-5 py-2.5 text-sm font-medium text-[#F4F4F5] transition-all duration-200 hover:border-[#CFB991] hover:text-[#CFB991] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#CFB991];
+    @apply inline-flex items-center justify-center gap-2 rounded-[2px] border border-[#242429] bg-transparent px-5 py-2.5 text-sm font-medium text-[#F5F4F0] whitespace-nowrap shrink-0 transition-[border-color,color,transform] duration-150 hover:border-[#CFB991] hover:text-[#CFB991] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#CFB991];
   }
 
-  .pill-tag {
-    @apply inline-flex items-center rounded-md border border-[#26262B] bg-[#0B0B0D] px-2.5 py-1 font-mono text-xs text-[#A1A1AA];
+  .btn-paper {
+    @apply inline-flex items-center justify-center gap-2 rounded-[2px] bg-[#0A0A0B] px-5 py-2.5 text-sm font-semibold text-[#F5F4F0] whitespace-nowrap shrink-0 transition-colors duration-150 hover:bg-[#CFB991] hover:text-[#0A0A0B] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0A0A0B];
   }
 
-  .section-eyebrow {
-    @apply font-mono text-xs uppercase tracking-[0.18em] text-[#CFB991];
+  .section-kicker {
+    @apply font-mono text-xs tracking-[0.14em] text-[#9D9DA6];
+  }
+
+  .tab-btn-active {
+    @apply border border-[#CFB991] bg-[#CFB991] px-4 py-2 font-mono text-xs font-semibold text-[#0A0A0B] whitespace-nowrap shrink-0 rounded-[2px] transition-colors duration-150;
+  }
+
+  .tab-btn-idle {
+    @apply border border-[#242429] bg-[#131316] px-4 py-2 font-mono text-xs text-[#9D9DA6] whitespace-nowrap shrink-0 rounded-[2px] transition-colors duration-150 hover:border-[#CFB991] hover:text-[#F5F4F0];
   }
 }
 
-/* Scroll-reveal animations (IntersectionObserver adds .is-visible) */
+/* Lando-style Masked Hero Curtain Entrance */
+@keyframes heroMaskUp {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 108%, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes heroCurtainWipe {
+  0% {
+    opacity: 0.2;
+    clip-path: inset(10% 0 0 0);
+    transform: scale(1.06);
+  }
+  100% {
+    opacity: 1;
+    clip-path: inset(0 0 0 0);
+    transform: scale(1);
+  }
+}
+
+.hero-mask-line {
+  display: inline-block;
+  animation: heroMaskUp 640ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.hero-mask-line-delay {
+  display: inline-block;
+  animation: heroMaskUp 680ms cubic-bezier(0.16, 1, 0.3, 1) 110ms both;
+}
+
+.hero-curtain-img {
+  animation: heroCurtainWipe 760ms cubic-bezier(0.16, 1, 0.3, 1) 80ms both;
+}
+
+/* Lando-style Split-Flap Rolling Text Hover */
+.kinetic-roll {
+  position: relative;
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: top;
+}
+
+.kinetic-roll-inner {
+  display: block;
+  transition: transform 220ms cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: transform;
+}
+
+.kinetic-roll-clone {
+  position: absolute;
+  left: 0;
+  top: 100%;
+  color: #CFB991;
+  width: 100%;
+}
+
+.group:hover .kinetic-roll-inner,
+a:hover .kinetic-roll-inner,
+button:hover .kinetic-roll-inner {
+  transform: translate3d(0, -100%, 0);
+}
+
+/* Editorial Chapter Scroll-Spy Transition */
+[data-chapter-item] {
+  transition: opacity 320ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Custom Precision Reticle Cursor (Desktop fine pointer only) */
+#lando-cursor {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 90;
+  pointer-events: none;
+  margin-left: -14px;
+  margin-top: -14px;
+  height: 28px;
+  width: 28px;
+  border: 1.5px solid #CFB991;
+  border-radius: 2px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: width 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    height 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    margin 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 180ms ease,
+    opacity 180ms ease;
+  will-change: transform;
+}
+
+#lando-cursor.cursor-active {
+  width: 40px;
+  height: 40px;
+  margin-left: -20px;
+  margin-top: -20px;
+  background-color: rgba(207, 185, 145, 0.12);
+}
+
+#lando-cursor.cursor-expanded {
+  width: 68px;
+  height: 28px;
+  margin-left: -34px;
+  margin-top: -14px;
+  background-color: #CFB991;
+}
+
+#lando-cursor-label {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: #0A0A0B;
+}
+
+/* Overlay Menu Curtain Reveal */
+@keyframes menuOverlayIn {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, -16px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.menu-overlay-animate {
+  animation: menuOverlayIn 280ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Scroll-reveal animations (compositor-only, fast settle) */
 [data-reveal] {
   opacity: 0;
-  transform: translateY(20px);
-  transition: opacity 550ms cubic-bezier(0.22, 1, 0.36, 1),
-    transform 550ms cubic-bezier(0.22, 1, 0.36, 1);
+  transform: translate3d(0, 18px, 0);
+  transition: opacity 460ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 460ms cubic-bezier(0.16, 1, 0.3, 1);
   will-change: opacity, transform;
 }
 
 [data-reveal].is-visible {
   opacity: 1;
-  transform: translateY(0);
+  transform: translate3d(0, 0, 0);
 }
 
-/* Subtle animated scroll cue */
-@keyframes scrollLine {
+/* Continuous rotating skill rows */
+@keyframes marqueeTrack {
   0% {
-    transform: translateY(-100%);
-    opacity: 0;
-  }
-  30% {
-    opacity: 1;
-  }
-  80% {
-    opacity: 1;
+    transform: translate3d(0, 0, 0);
   }
   100% {
-    transform: translateY(100%);
-    opacity: 0;
+    transform: translate3d(-50%, 0, 0);
   }
 }
 
-.animate-scroll-line {
-  animation: scrollLine 2.1s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+@keyframes marqueeTrackReverse {
+  0% {
+    transform: translate3d(-50%, 0, 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
 }
 
-/* Hide scrollbars cleanly on horizontal carousel tracks */
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marqueeTrack 42s linear infinite;
+}
+
+.animate-marquee-reverse {
+  display: flex;
+  width: max-content;
+  animation: marqueeTrackReverse 46s linear infinite;
+}
+
+.marquee-wrapper:hover .animate-marquee,
+.marquee-wrapper:hover .animate-marquee-reverse {
+  animation-play-state: paused;
+}
+
+/* Hide scrollbars cleanly */
 .no-scrollbar::-webkit-scrollbar {
   display: none;
 }
@@ -111,17 +282,44 @@
     scroll-behavior: auto;
   }
 
+  .hero-mask-line,
+  .hero-mask-line-delay,
+  .hero-curtain-img,
+  .menu-overlay-animate {
+    animation: none !important;
+    clip-path: none !important;
+  }
+
+  .kinetic-roll-inner {
+    transition: none !important;
+  }
+
+  .group:hover .kinetic-roll-inner,
+  a:hover .kinetic-roll-inner,
+  button:hover .kinetic-roll-inner {
+    transform: none !important;
+  }
+
+  #lando-cursor {
+    display: none !important;
+  }
+
   [data-reveal] {
     opacity: 1 !important;
     transform: none !important;
     transition: none !important;
   }
 
-  .animate-scroll-line {
+  .animate-marquee,
+  .animate-marquee-reverse {
     animation: none !important;
+    width: auto !important;
+    flex-wrap: wrap !important;
   }
 
-  [data-parallax] {
+  [data-parallax],
+  [data-magnetic],
+  [data-velocity-track] {
     transform: none !important;
   }
 }

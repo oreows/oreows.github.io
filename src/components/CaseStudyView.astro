@@ -38,7 +38,7 @@ const hasResources = Array.isArray(resources) && resources.length > 0;
 
 <article class="mx-auto max-w-4xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
   <!-- Top Backlink & Breadcrumbs -->
-  <div class="mb-8 flex flex-wrap items-center justify-between gap-4 border-b border-[#26262B] pb-5">
+  <div class="mb-10 flex flex-wrap items-center justify-between gap-4 border-b border-[#242429] pb-5">
     <a
       href={backHref}
       class="inline-flex items-center gap-2 font-mono text-xs font-medium text-[#CFB991] transition-opacity hover:opacity-80"
@@ -46,17 +46,17 @@ const hasResources = Array.isArray(resources) && resources.length > 0;
       <span>{backLabel}</span>
     </a>
 
-    <nav aria-label="Breadcrumb" class="flex flex-wrap items-center gap-2 font-mono text-xs text-[#A1A1AA]">
+    <nav aria-label="Breadcrumb" class="flex flex-wrap items-center gap-2 font-mono text-xs text-[#9D9DA6]">
       {
         breadcrumbs.map((crumb, idx) => (
           <>
-            {idx > 0 && <span aria-hidden="true" class="text-[#26262B]">/</span>}
+            {idx > 0 && <span aria-hidden="true" class="text-[#52525B]">/</span>}
             {crumb.href ? (
               <a href={crumb.href} class="transition-colors hover:text-[#CFB991]">
                 {crumb.label}
               </a>
             ) : (
-              <span class="text-[#F4F4F5]">{crumb.label}</span>
+              <span class="text-[#F5F4F0]">{crumb.label}</span>
             )}
           </>
         ))
@@ -66,32 +66,31 @@ const hasResources = Array.isArray(resources) && resources.length > 0;
 
   <!-- Editorial Header -->
   <header class="space-y-6">
-    <div class="flex flex-wrap items-center gap-3 font-mono text-xs text-[#A1A1AA]">
-      <span class="rounded border border-[#CFB991]/40 bg-[#CFB991]/10 px-2.5 py-0.5 text-[#CFB991]">
-        {date}
-      </span>
-      <span>·</span>
+    <div class="flex flex-wrap items-center gap-2 font-mono text-xs text-[#9D9DA6]">
+      <span class="text-[#CFB991] font-medium">{date}</span>
+      <span aria-hidden="true">·</span>
       <span>{role}</span>
     </div>
 
-    <h1 class="font-display text-3xl font-bold tracking-tight text-[#F4F4F5] sm:text-5xl sm:leading-[1.08]">
+    <h1 class="font-display text-4xl font-extrabold uppercase leading-[0.98] tracking-tight text-[#F5F4F0] sm:text-6xl">
       {title}
     </h1>
 
-    <p class="max-w-3xl text-lg leading-relaxed text-[#A1A1AA]">
+    <p class="max-w-3xl text-lg leading-relaxed text-[#9D9DA6]">
       {subtitle}
     </p>
 
-    <div class="flex flex-wrap gap-2">
-      {tags.map((tag) => <span class="pill-tag">{tag}</span>)}
-    </div>
+    <p class="font-mono text-xs text-[#9D9DA6]">
+      {tags.join(' · ')}
+    </p>
 
     {
       heroImage && (
-        <figure class="overflow-hidden rounded-xl border border-[#26262B] bg-[#151518]">
+        <figure class="overflow-hidden rounded-[2px] border border-[#242429] bg-[#131316]">
           <img
             src={heroImage}
             alt={heroAlt ?? title}
+            referrerpolicy="no-referrer"
             class="w-full object-cover"
           />
         </figure>
@@ -100,35 +99,35 @@ const hasResources = Array.isArray(resources) && resources.length > 0;
   </header>
 
   <!-- Markdown Body -->
-  <div class="prose prose-invert mt-12 border-t border-[#26262B] pt-10">
+  <div class="prose prose-invert mt-12 border-t border-[#242429] pt-10">
     <slot />
   </div>
 
-  <!-- Optional Resources & Downloads Box (Hidden when empty or omitted) -->
+  <!-- Resources & Downloads -->
   {
     hasResources && (
-      <aside class="mt-14 rounded-xl border border-[#26262B] bg-[#151518] p-6 sm:p-8">
-        <p class="section-eyebrow">Resources &amp; Downloads</p>
-        <h2 class="mt-2 font-display text-xl font-bold text-[#F4F4F5]">
+      <aside class="arch-panel mt-14 p-6 sm:p-8">
+        <p class="section-kicker">Resources &amp; Downloads</p>
+        <h2 class="mt-2 font-display text-2xl font-bold uppercase tracking-tight text-[#F5F4F0]">
           Artifacts, Repositories &amp; References
         </h2>
-        <div class="mt-5 grid gap-3 sm:grid-cols-2">
+        <div class="mt-6 divide-y divide-[#242429] border-t border-[#242429]">
           {resources!.map((res) => (
             <a
               href={res.url}
               target="_blank"
               rel="noopener noreferrer"
-              class="group flex items-center justify-between gap-3 rounded-lg border border-[#26262B] bg-[#0B0B0D] px-4 py-3 transition-colors hover:border-[#CFB991]"
+              class="group flex items-center justify-between gap-4 py-4 transition-colors hover:text-[#CFB991]"
             >
-              <div class="flex items-center gap-3">
-                <span class="rounded border border-[#CFB991]/40 bg-[#CFB991]/10 px-2 py-0.5 font-mono text-[11px] font-medium text-[#CFB991]">
+              <div class="flex items-center gap-4">
+                <span class="font-mono text-xs font-medium uppercase text-[#CFB991]">
                   {res.type}
                 </span>
-                <span class="text-sm font-medium text-[#F4F4F5] transition-colors group-hover:text-[#CFB991]">
+                <span class="text-sm font-medium text-[#F5F4F0] transition-colors group-hover:text-[#CFB991]">
                   {res.label}
                 </span>
               </div>
-              <span aria-hidden="true" class="font-mono text-xs text-[#A1A1AA] group-hover:text-[#CFB991]">
+              <span aria-hidden="true" class="font-mono text-xs text-[#9D9DA6] group-hover:text-[#CFB991]">
                 ↗
               </span>
             </a>
@@ -139,7 +138,7 @@ const hasResources = Array.isArray(resources) && resources.length > 0;
   }
 
   <!-- Bottom Backlink -->
-  <div class="mt-12 border-t border-[#26262B] pt-8">
+  <div class="mt-12 border-t border-[#242429] pt-8">
     <a href={backHref} class="btn-outline font-mono text-xs">
       <span>{backLabel}</span>
     </a>

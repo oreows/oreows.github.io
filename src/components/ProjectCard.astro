@@ -13,52 +13,54 @@ const trackMeta = TRACKS[project.track];
 const caseStudyHref = project.caseStudySlug
   ? `/projects/${project.track}/${project.caseStudySlug}/`
   : null;
+
+const metaParts = [
+  showTrackBadge ? trackMeta.shortTitle : null,
+  project.securityCategory ?? null,
+  project.date,
+].filter(Boolean);
 ---
 
 <article
   data-reveal
   data-reveal-delay={delayMs}
   data-security-category={project.securityCategory ?? ''}
-  class="editorial-card-hover flex h-full flex-col justify-between p-6 sm:p-7"
+  class="arch-panel-hover flex h-full flex-col justify-between p-6 sm:p-8"
 >
   <div class="space-y-5">
-    <!-- Top Meta Row -->
-    <div class="flex flex-wrap items-center justify-between gap-2">
-      <div class="flex flex-wrap items-center gap-2">
-        {showTrackBadge && (
-          <span class="rounded border border-[#CFB991]/40 bg-[#CFB991]/10 px-2.5 py-0.5 font-mono text-[11px] uppercase tracking-wider text-[#CFB991]">
-            {trackMeta.shortTitle}
+    <!-- Unboxed Editorial Metadata Line -->
+    <div class="flex flex-wrap items-center gap-2 font-mono text-xs text-[#9D9DA6]">
+      {metaParts.map((part, idx) => (
+        <>
+          {idx > 0 && <span aria-hidden="true" class="text-[#52525B]">·</span>}
+          <span class={idx === 0 && showTrackBadge ? 'text-[#CFB991] font-medium' : ''}>
+            {part}
           </span>
-        )}
-        {project.securityCategory && (
-          <span class="rounded border border-[#26262B] bg-[#0B0B0D] px-2.5 py-0.5 font-mono text-[11px] text-[#CFB991]">
-            {project.securityCategory}
-          </span>
-        )}
-      </div>
-      <span class="font-mono text-xs text-[#A1A1AA]">{project.date}</span>
+        </>
+      ))}
     </div>
 
     <!-- Title -->
-    <h3 class="font-display text-xl font-bold leading-snug text-[#F4F4F5] sm:text-2xl">
+    <h3 class="font-display text-2xl font-bold uppercase leading-[1.05] tracking-tight text-[#F5F4F0] sm:text-3xl">
       {project.title}
     </h3>
 
     <!-- Optional Diagram / Image Slot -->
     {
       (project.diagramImage || project.diagramLabel) && (
-        <div class="overflow-hidden rounded-lg border border-[#26262B] bg-[#0B0B0D]">
+        <div class="overflow-hidden rounded-[2px] border border-[#242429] bg-[#0A0A0B]">
           {project.diagramImage ? (
             <img
               src={project.diagramImage}
               alt={project.diagramAlt ?? project.title}
               loading="lazy"
+              referrerpolicy="no-referrer"
               class="h-44 w-full object-cover"
             />
           ) : (
             <div class="flex items-center justify-between gap-3 px-4 py-3">
-              <span class="font-mono text-xs text-[#A1A1AA]">{project.diagramLabel}</span>
-              <span class="shrink-0 font-mono text-[10px] uppercase tracking-widest text-[#CFB991]">
+              <span class="font-mono text-xs text-[#9D9DA6]">{project.diagramLabel}</span>
+              <span class="shrink-0 font-mono text-[11px] uppercase tracking-wider text-[#CFB991]">
                 Diagram
               </span>
             </div>
@@ -68,27 +70,27 @@ const caseStudyHref = project.caseStudySlug
     }
 
     <!-- Problem -> Setup -> Outcome Breakdown -->
-    <dl class="space-y-3 border-t border-[#26262B] pt-4 text-sm">
-      <div>
+    <dl class="divide-y divide-[#242429] border-t border-[#242429] text-sm">
+      <div class="py-3.5">
         <dt class="font-mono text-[11px] uppercase tracking-wider text-[#CFB991]">Problem</dt>
-        <dd class="mt-1 leading-relaxed text-[#A1A1AA]">{project.problem}</dd>
+        <dd class="mt-1 leading-relaxed text-[#9D9DA6]">{project.problem}</dd>
       </div>
-      <div>
+      <div class="py-3.5">
         <dt class="font-mono text-[11px] uppercase tracking-wider text-[#CFB991]">Setup</dt>
-        <dd class="mt-1 leading-relaxed text-[#A1A1AA]">{project.setup}</dd>
+        <dd class="mt-1 leading-relaxed text-[#9D9DA6]">{project.setup}</dd>
       </div>
-      <div>
+      <div class="pt-3.5">
         <dt class="font-mono text-[11px] uppercase tracking-wider text-[#CFB991]">Outcome</dt>
-        <dd class="mt-1 leading-relaxed text-[#F4F4F5]">{project.outcome}</dd>
+        <dd class="mt-1 leading-relaxed text-[#F5F4F0]">{project.outcome}</dd>
       </div>
     </dl>
   </div>
 
-  <!-- Tech Stack & Action Links -->
-  <div class="mt-6 space-y-5 border-t border-[#26262B] pt-5">
-    <div class="flex flex-wrap gap-1.5">
-      {project.techStack.map((tech) => <span class="pill-tag">{tech}</span>)}
-    </div>
+  <!-- Unboxed Tech Stack & Action Links -->
+  <div class="mt-7 space-y-5 border-t border-[#242429] pt-5">
+    <p class="font-mono text-xs leading-relaxed text-[#9D9DA6]">
+      {project.techStack.join(' · ')}
+    </p>
 
     <div class="flex flex-wrap items-center gap-3">
       {
@@ -97,7 +99,8 @@ const caseStudyHref = project.caseStudySlug
             href={caseStudyHref}
             class="btn-gold px-4 py-2 text-xs"
           >
-            <span>Read Case Study →</span>
+            <span>Read Case Study</span>
+            <span aria-hidden="true">→</span>
           </a>
         )
       }
@@ -107,7 +110,7 @@ const caseStudyHref = project.caseStudySlug
             href={project.githubUrl}
             target="_blank"
             rel="noopener noreferrer"
-            class="btn-outline px-3.5 py-2 font-mono text-xs"
+            class="btn-outline px-4 py-2 font-mono text-xs"
           >
             <span>GitHub</span>
             <span aria-hidden="true">↗</span>
@@ -120,9 +123,9 @@ const caseStudyHref = project.caseStudySlug
             href={project.demoUrl}
             target="_blank"
             rel="noopener noreferrer"
-            class="btn-outline px-3.5 py-2 font-mono text-xs"
+            class="btn-outline px-4 py-2 font-mono text-xs"
           >
-            <span>Live Demo</span>
+            <span>View Artifact</span>
             <span aria-hidden="true">↗</span>
           </a>
         )

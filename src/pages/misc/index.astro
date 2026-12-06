@@ -1,137 +1,368 @@
 ---
+import { getCollection } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import { AWARDS } from '../../data/awards';
+import { PHOTOS } from '../../data/photography';
+import { PHOTOGRAPHY_SOCIAL } from '../../data/site';
 
-const featuredAward = AWARDS.find((a) => a.featured);
-const otherAwards = AWARDS.filter((a) => !a.featured);
+// Check which files exist under /public/images/photos/ so missing files render an intentional viewfinder fallback
+const existingPhotoFiles = new Set(
+  Object.keys(import.meta.glob('../../../public/images/photos/*')).map((p) =>
+    p.split('/').pop()
+  )
+);
+
+const photosWithStatus = PHOTOS.map((photo, index) => {
+  const filename = photo.src.split('/').pop() ?? '';
+  return {
+    ...photo,
+    index,
+    filename,
+    exists: existingPhotoFiles.has(filename),
+  };
+});
+
+const ctfEntries = await getCollection('ctf', ({ data }) => data.draft !== true);
 ---
 
 <BaseLayout
-  title="Awards"
-  description="Hall of Fame featuring AFA CyberPatriot Platinum, 1st Place at UCLA LA CTF, and FBLA state honors."
+  title="Misc & Photography"
+  description="Motorsport and automotive photography gallery with EXIF camera telemetry, plus collegiate CTF write-ups."
 >
-  <section class="border-b border-[#26262B] py-14 sm:py-20">
-    <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-      <div class="max-w-3xl space-y-4" data-reveal>
-        <p class="section-eyebrow">Hall of Fame // Honors</p>
-        <h1 class="font-display text-4xl font-bold tracking-tight text-[#F4F4F5] sm:text-5xl">
-          Awards &amp; Distinctions
-        </h1>
-        <p class="text-base leading-relaxed text-[#A1A1AA] sm:text-lg">
-          National cyber defense milestones, collegiate CTF placements, and state competition honors.
-        </p>
+  <section class="border-b border-[#242429] py-14 sm:py-20">
+    <div class="mx-auto max-w-[1440px] px-4 sm:px-8 lg:px-12">
+      <div class="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between" data-reveal>
+        <div class="max-w-3xl space-y-4">
+          <p class="section-kicker">Off The Clock · Visual Archive</p>
+          <h1 class="font-display text-5xl font-bold uppercase leading-[0.95] tracking-tight text-[#F5F4F0] sm:text-7xl">
+            Photography <span class="font-editorial font-medium lowercase text-[#CFB991]">&amp;</span> CTF Notes
+          </h1>
+          <p class="max-w-2xl text-base leading-relaxed text-[#9D9DA6] sm:text-lg">
+            Rolling automotive shots, coastal twilight, and wildlife frames captured on Canon EOS 80D,
+            paired with published capture-the-flag write-ups.
+          </p>
+        </div>
+
+        <a
+          href={PHOTOGRAPHY_SOCIAL.instagramUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn-gold px-5 py-3 text-xs self-start lg:self-auto"
+        >
+          <span>Instagram ({PHOTOGRAPHY_SOCIAL.instagramHandle})</span>
+          <span aria-hidden="true">↗</span>
+        </a>
       </div>
     </div>
   </section>
 
-  <section class="py-16 sm:py-24">
-    <div class="mx-auto max-w-6xl space-y-8 px-4 sm:px-6 lg:px-8">
-      {/* Featured Award */}
-      {
-        featuredAward && (
-          <article
-            data-reveal
-            class="relative overflow-hidden rounded-2xl border border-[#CFB991]/70 bg-[#151518] p-8 sm:p-10"
-          >
-            <div class="flex flex-wrap items-center justify-between gap-4">
-              <div class="flex flex-wrap items-center gap-3">
-                <span class="rounded bg-[#CFB991] px-3 py-1 font-mono text-xs font-semibold uppercase tracking-wider text-[#0B0B0D]">
-                  Featured Honor
-                </span>
-                <span class="rounded border border-[#CFB991]/50 bg-[#CFB991]/10 px-3 py-1 font-mono text-xs text-[#CFB991]">
-                  {featuredAward.tier}
-                </span>
-              </div>
-              <span class="font-mono text-sm text-[#CFB991]">{featuredAward.timeframe}</span>
-            </div>
+  <!-- Photography Grid (All 10 Frames) with EXIF Telemetry + Lightbox -->
+  <section class="border-b border-[#242429] py-16 sm:py-20">
+    <div class="mx-auto max-w-[1440px] px-4 sm:px-8 lg:px-12">
+      <div class="mb-10 flex flex-wrap items-end justify-between gap-4" data-reveal>
+        <div>
+          <p class="section-kicker">01. Photography Archive · 10 Frames</p>
+          <h2 class="mt-2 font-display text-3xl font-bold uppercase tracking-tight text-[#F5F4F0] sm:text-4xl">
+            Selected Frames
+          </h2>
+        </div>
+        <span class="font-mono text-xs text-[#9D9DA6]">Click any frame for EXIF lightbox</span>
+      </div>
 
-            <h2 class="mt-6 font-display text-3xl font-bold tracking-tight text-[#F4F4F5] sm:text-4xl">
-              {featuredAward.title}
-            </h2>
-            <p class="mt-2 font-mono text-xs uppercase tracking-wider text-[#A1A1AA]">
-              {featuredAward.organization}
-            </p>
-            <p class="mt-5 max-w-3xl text-base leading-relaxed text-[#A1A1AA]">
-              {featuredAward.description}
-            </p>
-
-            <div class="mt-7 grid gap-3 border-t border-[#26262B] pt-6 sm:grid-cols-3">
-              {featuredAward.highlights.map((item) => (
-                <div class="rounded-lg border border-[#26262B] bg-[#0B0B0D] px-4 py-3 font-mono text-xs text-[#F4F4F5]">
-                  <span class="mr-2 text-[#CFB991]">◆</span>
-                  {item}
-                </div>
-              ))}
-            </div>
-
-            {featuredAward.link && (
-              <div class="mt-6">
-                <a
-                  href={featuredAward.link.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="inline-flex items-center font-mono text-xs font-medium text-[#CFB991] transition-opacity hover:opacity-80"
-                >
-                  {featuredAward.link.label}
-                </a>
-              </div>
-            )}
-          </article>
-        )
-      }
-
-      {/* Additional Awards Grid (Balanced 2x2 on Desktop) */}
-      <div class="grid gap-6 md:grid-cols-2">
+      <div class="columns-1 gap-6 space-y-6 sm:columns-2 lg:columns-3">
         {
-          otherAwards.map((award, idx) => (
-            <article
+          photosWithStatus.map((photo) => (
+            <button
+              type="button"
+              data-photo-trigger
+              data-photo-index={photo.index}
+              data-photo-src={photo.src}
+              data-photo-exists={photo.exists ? 'true' : 'false'}
+              data-photo-filename={photo.filename}
+              data-photo-alt={photo.alt}
+              data-photo-caption={photo.caption ?? ''}
+              data-photo-camera={photo.camera ?? ''}
+              data-photo-settings={photo.settings ?? ''}
               data-reveal
-              data-reveal-delay={idx * 60}
-              class:list={[
-                'flex flex-col justify-between rounded-xl p-6',
-                award.isPlaceholder
-                  ? 'border border-dashed border-[#26262B] bg-[#151518]/60'
-                  : 'editorial-card-hover',
-              ]}
+              data-reveal-delay={(photo.index % 3) * 50}
+              class="arch-panel-hover group relative block w-full break-inside-avoid overflow-hidden text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#CFB991]"
             >
-              <div>
-                <div class="flex items-center justify-between gap-2">
-                  <span class="font-mono text-[11px] uppercase tracking-wider text-[#CFB991]">
-                    {award.tier}
-                  </span>
-                  <span class="font-mono text-xs text-[#A1A1AA]">{award.timeframe}</span>
-                </div>
-                <h3 class="mt-4 font-display text-xl font-bold text-[#F4F4F5]">
-                  {award.title}
-                </h3>
-                <p class="mt-1 font-mono text-xs text-[#A1A1AA]">{award.organization}</p>
-                <p class="mt-4 text-sm leading-relaxed text-[#A1A1AA]">
-                  {award.description}
-                </p>
-              </div>
+              <div class="relative overflow-hidden bg-[#131316]">
+                {photo.exists ? (
+                  <img
+                    src={photo.src}
+                    alt={photo.alt}
+                    loading="lazy"
+                    referrerpolicy="no-referrer"
+                    class="w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                    onerror="this.classList.add('hidden'); const fb = this.nextElementSibling; if (fb) { fb.classList.remove('hidden'); fb.classList.add('flex'); }"
+                  />
+                ) : null}
 
-              <div class="mt-6 space-y-4 border-t border-[#26262B] pt-4">
-                <div class="flex flex-wrap gap-1.5">
-                  {award.highlights.map((h) => (
-                    <span class="pill-tag">{h}</span>
-                  ))}
+                <!-- Viewfinder Fallback for missing or failed photo assets -->
+                <div
+                  class:list={[
+                    'flex-col justify-between bg-[#131316] p-6',
+                    photo.orientation === 'landscape' ? 'aspect-[4/3]' : 'aspect-[3/4]',
+                    photo.exists ? 'hidden' : 'flex',
+                  ]}
+                >
+                  <div class="flex items-center justify-between font-mono text-[11px] text-[#9D9DA6]">
+                    <span class="text-[#CFB991]">FRAME {String(photo.index + 1).padStart(2, '0')} / 10</span>
+                    <span>{photo.orientation === 'landscape' ? '4:3' : '3:4'}</span>
+                  </div>
+
+                  <div class="my-auto space-y-2 py-4">
+                    <p class="font-display text-2xl font-bold uppercase tracking-tight text-[#F5F4F0]">
+                      {photo.filename}
+                    </p>
+                    <p class="text-xs leading-relaxed text-[#9D9DA6]">
+                      {photo.alt}
+                    </p>
+                  </div>
+
+                  <div class="border-t border-[#242429] pt-3 font-mono text-[11px] text-[#9D9DA6]">
+                    Drop file into /public/images/photos/{photo.filename}
+                  </div>
                 </div>
 
-                {award.link && (
-                  <a
-                    href={award.link.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class="inline-flex items-center font-mono text-xs font-medium text-[#CFB991] transition-opacity hover:opacity-80"
-                  >
-                    {award.link.label}
-                  </a>
+                {photo.exists && (
+                  <div class="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 via-black/40 to-transparent p-4 opacity-0 transition-opacity duration-200 group-hover:opacity-100">
+                    <span class="font-mono text-[11px] uppercase tracking-wider text-[#CFB991]">
+                      Frame {String(photo.index + 1).padStart(2, '0')} · Open →
+                    </span>
+                  </div>
                 )}
               </div>
-            </article>
+
+              {(photo.caption || photo.settings) && (
+                <div class="space-y-1.5 border-t border-[#242429] p-4">
+                  <div class="flex items-center justify-between gap-2 font-mono text-[11px] text-[#CFB991]">
+                    <span>{String(photo.index + 1).padStart(2, '0')} / 10</span>
+                    {photo.settings && <span class="text-[#9D9DA6]">{photo.settings}</span>}
+                  </div>
+                  {photo.caption && (
+                    <p class="text-sm leading-snug text-[#F5F4F0]">{photo.caption}</p>
+                  )}
+                  {photo.camera && (
+                    <p class="font-mono text-[11px] text-[#9D9DA6]">
+                      {photo.camera}
+                    </p>
+                  )}
+                </div>
+              )}
+            </button>
           ))
         }
       </div>
     </div>
   </section>
+
+  <!-- CTF Write-ups -->
+  <section class="py-16 sm:py-24">
+    <div class="mx-auto max-w-[1440px] px-4 sm:px-8 lg:px-12">
+      <div class="mb-10" data-reveal>
+        <p class="section-kicker">02. Security Write-Ups</p>
+        <h2 class="mt-2 font-display text-3xl font-bold uppercase tracking-tight text-[#F5F4F0] sm:text-4xl">
+          CTF Archive
+        </h2>
+      </div>
+
+      {
+        ctfEntries.length > 0 ? (
+          <div class="divide-y divide-[#242429] border-y border-[#242429]">
+            {ctfEntries.map((entry) => (
+              <a
+                href={`/misc/ctf/${entry.id}/`}
+                class="group grid gap-4 py-6 transition-colors hover:bg-[#131316] sm:px-4 lg:grid-cols-12 lg:items-center"
+              >
+                <div class="font-mono text-xs text-[#CFB991] lg:col-span-3">
+                  {[entry.data.event, entry.data.date].filter(Boolean).join(' · ')}
+                </div>
+                <div class="lg:col-span-5">
+                  <h3 class="font-display text-2xl font-bold uppercase text-[#F5F4F0] group-hover:text-[#CFB991]">
+                    {entry.data.title}
+                  </h3>
+                </div>
+                <div class="flex items-center justify-between gap-4 lg:col-span-4">
+                  <p class="text-sm text-[#9D9DA6]">{entry.data.subtitle}</p>
+                  <span aria-hidden="true" class="font-mono text-sm text-[#CFB991]">→</span>
+                </div>
+              </a>
+            ))}
+          </div>
+        ) : (
+          <div class="arch-panel p-8">
+            <p class="font-mono text-xs uppercase tracking-wider text-[#CFB991]">
+              Archive Ready
+            </p>
+            <p class="mt-2 text-sm leading-relaxed text-[#9D9DA6]">
+              Published CTF challenge walkthroughs and forensic notes will appear here as write-ups are finalized.
+            </p>
+          </div>
+        )
+      }
+    </div>
+  </section>
+
+  <!-- Fullscreen Lightbox Modal -->
+  <div
+    id="photo-lightbox"
+    role="dialog"
+    aria-modal="true"
+    aria-label="Photo lightbox viewer"
+    class="fixed inset-0 z-50 hidden items-center justify-center bg-[#0A0A0B]/95 p-4 sm:p-8"
+  >
+    <div class="relative flex max-h-[92vh] w-full max-w-5xl flex-col border border-[#242429] bg-[#131316]">
+      <div class="flex items-center justify-between border-b border-[#242429] px-5 py-3.5">
+        <span id="lightbox-counter" class="font-mono text-xs text-[#CFB991]">01 / 10</span>
+        <button
+          id="lightbox-close"
+          type="button"
+          aria-label="Close photo viewer"
+          class="inline-flex items-center gap-2 rounded-[2px] border border-[#242429] bg-[#0A0A0B] px-3 py-1.5 font-mono text-xs text-[#F5F4F0] transition-colors hover:border-[#CFB991] hover:text-[#CFB991]"
+        >
+          <span>Close</span>
+          <span aria-hidden="true">✕</span>
+        </button>
+      </div>
+
+      <div class="flex min-h-0 flex-1 items-center justify-center overflow-hidden bg-[#0A0A0B] p-4">
+        <img
+          id="lightbox-img"
+          src=""
+          alt=""
+          referrerpolicy="no-referrer"
+          class="max-h-[68vh] w-auto max-w-full object-contain"
+        />
+        <div
+          id="lightbox-fallback"
+          class="hidden max-w-md flex-col items-center justify-center space-y-3 border border-[#242429] bg-[#131316] p-10 text-center"
+        >
+          <p id="lightbox-fallback-file" class="font-display text-3xl font-bold uppercase text-[#CFB991]"></p>
+          <p id="lightbox-fallback-alt" class="text-sm leading-relaxed text-[#9D9DA6]"></p>
+          <p class="font-mono text-xs text-[#9D9DA6]">Image file not yet uploaded to /public/images/photos/</p>
+        </div>
+      </div>
+
+      <div class="flex flex-col gap-3 border-t border-[#242429] p-5 sm:flex-row sm:items-center sm:justify-between">
+        <div>
+          <p id="lightbox-caption" class="text-sm font-medium text-[#F5F4F0]"></p>
+          <p id="lightbox-exif" class="mt-1 font-mono text-xs text-[#9D9DA6]"></p>
+        </div>
+
+        <div class="flex items-center gap-2 shrink-0">
+          <button
+            id="lightbox-prev"
+            type="button"
+            class="btn-outline px-3.5 py-2 font-mono text-xs"
+          >
+            ← Prev
+          </button>
+          <button
+            id="lightbox-next"
+            type="button"
+            class="btn-gold px-3.5 py-2 font-mono text-xs"
+          >
+            Next →
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function initPhotoLightbox() {
+      const triggers = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-photo-trigger]'));
+      const modal = document.getElementById('photo-lightbox');
+      const img = document.getElementById('lightbox-img') as HTMLImageElement | null;
+      const fallback = document.getElementById('lightbox-fallback');
+      const fallbackFile = document.getElementById('lightbox-fallback-file');
+      const fallbackAlt = document.getElementById('lightbox-fallback-alt');
+      const caption = document.getElementById('lightbox-caption');
+      const exif = document.getElementById('lightbox-exif');
+      const counter = document.getElementById('lightbox-counter');
+      const closeBtn = document.getElementById('lightbox-close');
+      const prevBtn = document.getElementById('lightbox-prev');
+      const nextBtn = document.getElementById('lightbox-next');
+
+      if (!modal || !img || !closeBtn || triggers.length === 0) return;
+      if (modal.dataset.lbBound === 'true') return;
+      modal.dataset.lbBound = 'true';
+
+      let currentIdx = 0;
+
+      const renderFrame = (idx: number) => {
+        currentIdx = (idx + triggers.length) % triggers.length;
+        const btn = triggers[currentIdx];
+        const exists = btn.dataset.photoExists === 'true';
+
+        if (exists) {
+          img.src = btn.dataset.photoSrc || '';
+          img.alt = btn.dataset.photoAlt || '';
+          img.classList.remove('hidden');
+          fallback?.classList.add('hidden');
+          fallback?.classList.remove('flex');
+        } else {
+          img.src = '';
+          img.classList.add('hidden');
+          if (fallback) {
+            fallback.classList.remove('hidden');
+            fallback.classList.add('flex');
+          }
+          if (fallbackFile) fallbackFile.textContent = btn.dataset.photoFilename || '';
+          if (fallbackAlt) fallbackAlt.textContent = btn.dataset.photoAlt || '';
+        }
+
+        if (caption) caption.textContent = btn.dataset.photoCaption || btn.dataset.photoAlt || '';
+        if (exif) {
+          const parts = [btn.dataset.photoCamera, btn.dataset.photoSettings].filter(Boolean);
+          exif.textContent = parts.join(' · ');
+        }
+        if (counter) {
+          counter.textContent = `${String(currentIdx + 1).padStart(2, '0')} / ${String(triggers.length).padStart(2, '0')}`;
+        }
+      };
+
+      const openModal = (idx: number) => {
+        renderFrame(idx);
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+        document.body.style.overflow = 'hidden';
+        closeBtn.focus();
+      };
+
+      const closeModal = () => {
+        if (modal.classList.contains('hidden')) return;
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+        document.body.style.overflow = '';
+      };
+
+      triggers.forEach((btn, idx) => {
+        btn.addEventListener('click', () => openModal(idx));
+      });
+
+      closeBtn.addEventListener('click', closeModal);
+      prevBtn?.addEventListener('click', () => renderFrame(currentIdx - 1));
+      nextBtn?.addEventListener('click', () => renderFrame(currentIdx + 1));
+
+      modal.addEventListener('click', (e) => {
+        if (e.target === modal) closeModal();
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (modal.classList.contains('hidden')) return;
+        if (e.key === 'Escape') closeModal();
+        if (e.key === 'ArrowLeft') renderFrame(currentIdx - 1);
+        if (e.key === 'ArrowRight') renderFrame(currentIdx + 1);
+      });
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initPhotoLightbox);
+    } else {
+      initPhotoLightbox();
+    }
+    document.addEventListener('astro:page-load', initPhotoLightbox);
+  </script>
 </BaseLayout>

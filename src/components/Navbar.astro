@@ -15,152 +15,171 @@ const navLinks = [
   { label: 'Projects', href: '/projects/' },
   { label: 'Experience', href: '/experience/' },
   { label: 'Certs', href: '/certs/' },
+  { label: 'Research', href: '/research/' },
 ];
 
 const projectSubLinks = [
   { label: 'Security & Networking', href: '/projects/security/' },
   { label: 'Cloud', href: '/projects/cloud/' },
-  { label: 'AI', href: '/projects/ai/' },
+  { label: 'AI & ML', href: '/projects/ai/' },
   { label: 'Economics', href: '/projects/economics/' },
 ];
 
 const overlayLinks = [
-  { label: 'About', href: '/' },
-  { label: 'Projects', href: '/projects/', children: projectSubLinks },
-  { label: 'Experience', href: '/experience/' },
-  { label: 'Education', href: '/education/' },
-  { label: 'Certifications', href: '/certs/' },
-  { label: 'Awards', href: '/awards/' },
-  { label: 'Research', href: '/research/' },
-  { label: 'Misc', href: '/misc/' },
+  { label: 'About', italicTag: 'Overview', href: '/' },
+  { label: 'Projects', italicTag: 'Four Tracks', href: '/projects/', children: projectSubLinks },
+  { label: 'Experience', italicTag: 'Timeline', href: '/experience/' },
+  { label: 'Education', italicTag: 'Purdue', href: '/education/' },
+  { label: 'Certifications', italicTag: 'Credentials', href: '/certs/' },
+  { label: 'Awards', italicTag: 'Hall of Fame', href: '/awards/' },
+  { label: 'Research', italicTag: 'Papers', href: '/research/' },
+  { label: 'Misc & Photos', italicTag: 'Off Track', href: '/misc/' },
 ];
 ---
 
-<header class="sticky top-0 z-40 border-b border-[#26262B] bg-[#0B0B0D]/85 backdrop-blur-md">
+<header class="sticky top-0 z-40 border-b border-[#242429] bg-[#0A0A0B]/90 backdrop-blur-md">
   <nav
-    class="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6 lg:px-8"
+    class="mx-auto flex h-16 max-w-[1440px] items-center justify-between gap-8 px-4 sm:px-8 lg:px-12"
     aria-label="Primary navigation"
   >
-    <!-- Left: GA Monogram + Name -->
+    <!-- Zone 1: Single-line Brand Wordmark -->
     <a
       href="/"
-      class="group flex items-center gap-3 text-sm font-semibold tracking-tight text-[#F4F4F5] transition-colors hover:text-[#CFB991]"
+      class="whitespace-nowrap shrink-0 font-display text-2xl font-extrabold uppercase tracking-tight text-[#F5F4F0] transition-colors hover:text-[#CFB991]"
     >
-      <span
-        class="flex h-9 w-9 items-center justify-center rounded-lg border border-[#26262B] bg-[#151518] font-display text-sm font-bold tracking-tight text-[#CFB991] transition-colors group-hover:border-[#CFB991]"
-      >
-        {SITE.monogram}
-      </span>
-      <span class="font-display text-base font-semibold tracking-tight">{SITE.name}</span>
+      {SITE.name}
     </a>
 
-    <!-- Right: Links + Menu Button -->
-    <div class="flex items-center gap-2 sm:gap-6">
-      <div class="hidden items-center gap-6 md:flex">
-        {
-          navLinks.map((item) => {
-            const active = isRouteActive(item.href);
-            return (
-              <a
-                href={item.href}
-                aria-current={active ? 'page' : undefined}
-                class:list={[
-                  'relative py-1 text-sm font-medium transition-colors duration-150',
-                  active
-                    ? 'text-[#CFB991]'
-                    : 'text-[#A1A1AA] hover:text-[#F4F4F5]',
-                ]}
-              >
-                {item.label}
-                {active && (
-                  <span
-                    class="absolute inset-x-0 -bottom-[21px] h-[2px] bg-[#CFB991]"
-                    aria-hidden="true"
-                  />
-                )}
-              </a>
-            );
-          })
-        }
-      </div>
+    <!-- Zone 2: Concise single-line rolling-text nav links -->
+    <div class="hidden items-center gap-7 md:flex">
+      {
+        navLinks.map((item) => {
+          const active = isRouteActive(item.href);
+          return (
+            <a
+              href={item.href}
+              aria-current={active ? 'page' : undefined}
+              class:list={[
+                'relative whitespace-nowrap shrink-0 py-1 text-sm font-medium transition-colors duration-150',
+                active ? 'text-[#CFB991]' : 'text-[#9D9DA6]',
+              ]}
+            >
+              <span class="kinetic-roll">
+                <span class="kinetic-roll-inner">
+                  <span>{item.label}</span>
+                  <span class="kinetic-roll-clone" aria-hidden="true">{item.label}</span>
+                </span>
+              </span>
+              {active && (
+                <span
+                  class="absolute inset-x-0 -bottom-[21px] h-[2px] bg-[#CFB991]"
+                  aria-hidden="true"
+                />
+              )}
+            </a>
+          );
+        })
+      }
+    </div>
 
+    <!-- Zone 3: Single Primary Action -->
+    <div class="flex items-center shrink-0">
       <button
         id="menu-open-btn"
         type="button"
+        data-magnetic
+        data-cursor="MENU"
         aria-haspopup="dialog"
         aria-expanded="false"
         aria-controls="fullscreen-menu-overlay"
-        class="inline-flex items-center gap-2 rounded-lg border border-[#26262B] bg-[#151518] px-3.5 py-2 text-sm font-medium text-[#F4F4F5] transition-colors hover:border-[#CFB991] hover:text-[#CFB991] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#CFB991]"
+        class="inline-flex h-10 items-center gap-2.5 rounded-[2px] bg-[#CFB991] px-4 text-xs font-bold uppercase tracking-wider text-[#0A0A0B] whitespace-nowrap shrink-0 transition-[background-color,transform] duration-150 hover:bg-[#DFCCA8] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#CFB991]"
       >
         <span>Menu</span>
-        <span aria-hidden="true" class="font-mono text-[#CFB991]">☰</span>
+        <span aria-hidden="true" class="font-mono text-sm leading-none">+</span>
       </button>
     </div>
   </nav>
+
+  <!-- Scroll Progress Hairline -->
+  <div
+    id="scroll-progress-bar"
+    aria-hidden="true"
+    class="pointer-events-none absolute bottom-0 left-0 h-[2px] w-full origin-left bg-[#CFB991]"
+    style="transform: scaleX(0);"
+  >
+  </div>
 </header>
 
-<!-- Full-Screen Lando-style Menu Overlay (NO Instagram link anywhere here) -->
+<!-- Full-Screen Lando-style Directory Overlay -->
 <div
   id="fullscreen-menu-overlay"
   role="dialog"
   aria-modal="true"
   aria-label="Site navigation menu"
-  class="fixed inset-0 z-50 hidden overflow-y-auto bg-[#0B0B0D]"
+  class="fixed inset-0 z-50 hidden overflow-y-auto bg-[#0A0A0B]"
 >
-  <div class="mx-auto flex min-h-screen max-w-6xl flex-col justify-between px-4 py-5 sm:px-6 lg:px-8">
+  <div class="mx-auto flex min-h-screen max-w-[1440px] flex-col justify-between px-4 py-4 sm:px-8 lg:px-12">
     <!-- Top bar inside overlay -->
-    <div class="flex items-center justify-between border-b border-[#26262B] pb-4">
+    <div class="flex h-12 items-center justify-between border-b border-[#242429] pb-4">
       <a
         href="/"
         data-menu-close-link
-        class="flex items-center gap-3 text-base font-semibold text-[#F4F4F5]"
+        class="font-display text-2xl font-extrabold uppercase tracking-tight text-[#F5F4F0] transition-colors hover:text-[#CFB991]"
       >
-        <span
-          class="flex h-9 w-9 items-center justify-center rounded-lg border border-[#CFB991]/50 bg-[#151518] font-display text-sm font-bold text-[#CFB991]"
-        >
-          {SITE.monogram}
-        </span>
-        <span class="font-display">{SITE.name}</span>
+        {SITE.name}
       </a>
 
       <button
         id="menu-close-btn"
         type="button"
         aria-label="Close navigation menu"
-        class="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-[#26262B] bg-[#151518] font-mono text-base text-[#F4F4F5] transition-colors hover:border-[#CFB991] hover:text-[#CFB991]"
+        class="inline-flex h-10 items-center gap-2 rounded-[2px] border border-[#242429] bg-[#131316] px-4 font-mono text-xs font-medium uppercase tracking-wider text-[#F5F4F0] transition-colors hover:border-[#CFB991] hover:text-[#CFB991]"
       >
-        ✕
+        <span>Close</span>
+        <span aria-hidden="true">✕</span>
       </button>
     </div>
 
     <!-- Main Navigation Links -->
-    <div class="grid gap-10 py-10 lg:grid-cols-12 lg:items-start">
+    <div class="grid gap-12 py-10 lg:grid-cols-12 lg:items-start">
       <div class="lg:col-span-8">
-        <p class="section-eyebrow mb-6">Directory</p>
-        <ul class="space-y-3 sm:space-y-4">
+        <p class="section-kicker mb-6">Navigation Index</p>
+        <ul class="divide-y divide-[#242429] border-y border-[#242429]">
           {
             overlayLinks.map((item, idx) => {
               const active = isRouteActive(item.href);
               return (
-                <li class="border-b border-[#26262B]/60 pb-3 sm:pb-4">
-                  <div class="flex flex-wrap items-baseline justify-between gap-2">
+                <li
+                  data-menu-item
+                  class="py-3.5 sm:py-4 transition-[opacity,transform] duration-300"
+                  style={`transition-delay: ${idx * 35}ms;`}
+                >
+                  <div class="flex flex-wrap items-baseline justify-between gap-4">
                     <a
                       href={item.href}
                       data-menu-close-link
                       class:list={[
-                        'group inline-flex items-baseline gap-4 font-display text-2xl font-bold tracking-tight transition-colors sm:text-4xl',
-                        active ? 'text-[#CFB991]' : 'text-[#F4F4F5] hover:text-[#CFB991]',
+                        'group inline-flex items-baseline gap-4 transition-colors',
+                        active ? 'text-[#CFB991]' : 'text-[#F5F4F0] hover:text-[#CFB991]',
                       ]}
                     >
-                      <span class="font-mono text-xs font-normal text-[#A1A1AA] group-hover:text-[#CFB991]">
+                      <span class="font-mono text-xs text-[#9D9DA6] group-hover:text-[#CFB991]">
                         {String(idx + 1).padStart(2, '0')}
                       </span>
-                      <span>{item.label}</span>
+                      <span class="kinetic-roll font-display text-3xl font-extrabold uppercase tracking-tight sm:text-5xl">
+                        <span class="kinetic-roll-inner">
+                          <span>{item.label}</span>
+                          <span class="kinetic-roll-clone" aria-hidden="true">{item.label}</span>
+                        </span>
+                      </span>
+                      <span class="font-editorial text-xl text-[#9D9DA6] transition-colors group-hover:text-[#CFB991] sm:text-2xl">
+                        {item.italicTag}
+                      </span>
                     </a>
                   </div>
 
                   {item.children && (
-                    <div class="mt-3 flex flex-wrap gap-2 pl-8">
+                    <div class="mt-3 flex flex-wrap gap-x-5 gap-y-2 pl-8">
                       {item.children.map((sub) => {
                         const subActive = pathname === sub.href || pathname.startsWith(sub.href);
                         return (
@@ -168,10 +187,10 @@ const overlayLinks = [
                             href={sub.href}
                             data-menu-close-link
                             class:list={[
-                              'rounded-md border px-3 py-1.5 font-mono text-xs transition-colors',
+                              'font-mono text-xs transition-colors whitespace-nowrap shrink-0',
                               subActive
-                                ? 'border-[#CFB991] bg-[#CFB991]/10 text-[#CFB991]'
-                                : 'border-[#26262B] bg-[#151518] text-[#A1A1AA] hover:border-[#CFB991] hover:text-[#F4F4F5]',
+                                ? 'text-[#CFB991] underline underline-offset-4'
+                                : 'text-[#9D9DA6] hover:text-[#CFB991]',
                             ]}
                           >
                             {sub.label}
@@ -187,21 +206,23 @@ const overlayLinks = [
         </ul>
       </div>
 
-      <!-- Direct Contact & Resume Column (NO Instagram) -->
-      <div class="flex flex-col justify-between gap-6 rounded-xl border border-[#26262B] bg-[#151518] p-6 lg:col-span-4">
-        <div class="space-y-5">
+      <!-- Direct Contact & Links Column -->
+      <div class="arch-panel flex flex-col justify-between gap-8 p-7 lg:col-span-4">
+        <div class="space-y-6">
           <div>
-            <p class="section-eyebrow">Profile</p>
-            <p class="mt-2 font-display text-lg font-semibold text-[#F4F4F5]">{SITE.university}</p>
-            <p class="mt-1 text-sm text-[#A1A1AA]">{SITE.location}</p>
+            <p class="section-kicker">Base</p>
+            <p class="mt-2 font-display text-2xl font-bold uppercase tracking-tight text-[#F5F4F0]">
+              {SITE.university}
+            </p>
+            <p class="mt-1 text-sm text-[#9D9DA6]">{SITE.location}</p>
           </div>
 
-          <div class="border-t border-[#26262B] pt-5">
-            <p class="section-eyebrow">Direct Contact</p>
-            <div class="mt-3 flex flex-col gap-2.5">
+          <div class="border-t border-[#242429] pt-5">
+            <p class="section-kicker">Direct Contact</p>
+            <div class="mt-3 flex flex-col gap-3">
               <a
                 href={`mailto:${SITE.email}`}
-                class="font-mono text-sm text-[#F4F4F5] underline decoration-[#26262B] underline-offset-4 transition-colors hover:text-[#CFB991] hover:decoration-[#CFB991]"
+                class="font-mono text-sm text-[#F5F4F0] underline decoration-[#242429] underline-offset-4 transition-colors hover:text-[#CFB991] hover:decoration-[#CFB991]"
               >
                 {SITE.email}
               </a>
@@ -209,7 +230,7 @@ const overlayLinks = [
               <button
                 type="button"
                 data-copy-email={SITE.email}
-                class="btn-outline w-full justify-between px-3.5 py-2 font-mono text-xs"
+                class="btn-outline w-full justify-between px-4 py-2.5 font-mono text-xs"
               >
                 <span data-copy-label data-default-label="Copy Email">Copy Email</span>
                 <span aria-hidden="true" class="text-[#CFB991]">⧉</span>
@@ -217,8 +238,8 @@ const overlayLinks = [
             </div>
           </div>
 
-          <div class="border-t border-[#26262B] pt-5">
-            <p class="section-eyebrow">Links</p>
+          <div class="border-t border-[#242429] pt-5">
+            <p class="section-kicker">External Links</p>
             <div class="mt-3 flex flex-col gap-2.5">
               <a
                 href={SITE.resumeUrl}
@@ -251,12 +272,12 @@ const overlayLinks = [
           </div>
         </div>
 
-        <p class="font-mono text-xs text-[#A1A1AA]">Press ESC to close</p>
+        <p class="font-mono text-xs text-[#9D9DA6]">Press ESC to close</p>
       </div>
     </div>
 
-    <div class="border-t border-[#26262B] pt-4 font-mono text-xs text-[#A1A1AA]">
-      © {SITE.copyrightYear} {SITE.name} · Purdue University
+    <div class="border-t border-[#242429] pt-4 font-mono text-xs text-[#9D9DA6]">
+      © {SITE.copyrightYear} {SITE.name} · {SITE.university}
     </div>
   </div>
 </div>
@@ -270,16 +291,32 @@ const overlayLinks = [
     if (openBtn.dataset.menuBound === 'true') return;
     openBtn.dataset.menuBound = 'true';
 
+    const menuItems = Array.from(overlay.querySelectorAll<HTMLElement>('[data-menu-item]'));
+
     const openMenu = () => {
       overlay.classList.remove('hidden');
+      overlay.classList.add('menu-overlay-animate');
       document.body.style.overflow = 'hidden';
       openBtn.setAttribute('aria-expanded', 'true');
+
+      menuItems.forEach((item) => {
+        item.style.opacity = '0';
+        item.style.transform = 'translate3d(0, 14px, 0)';
+      });
+      window.requestAnimationFrame(() => {
+        menuItems.forEach((item) => {
+          item.style.opacity = '1';
+          item.style.transform = 'translate3d(0, 0, 0)';
+        });
+      });
+
       closeBtn.focus();
     };
 
     const closeMenu = () => {
       if (overlay.classList.contains('hidden')) return;
       overlay.classList.add('hidden');
+      overlay.classList.remove('menu-overlay-animate');
       document.body.style.overflow = '';
       openBtn.setAttribute('aria-expanded', 'false');
       openBtn.focus();
@@ -291,6 +328,7 @@ const overlayLinks = [
     overlay.querySelectorAll('[data-menu-close-link]').forEach((link) => {
       link.addEventListener('click', () => {
         overlay.classList.add('hidden');
+        overlay.classList.remove('menu-overlay-animate');
         document.body.style.overflow = '';
         openBtn.setAttribute('aria-expanded', 'false');
       });
