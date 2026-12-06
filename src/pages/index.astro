@@ -7,7 +7,7 @@ import { CERTS } from '../data/certs';
 import { AWARDS } from '../data/awards';
 import { EDUCATION_OVERVIEW } from '../data/education';
 
-const portraitFiles = import.meta.glob('/public/images/portrait.jpg');
+const portraitFiles = import.meta.glob('../../public/images/portrait.jpg');
 const hasPortraitFile = Object.keys(portraitFiles).length > 0;
 
 const pillarOrder: ProjectTrack[] = ['security', 'cloud', 'ai', 'economics'];
