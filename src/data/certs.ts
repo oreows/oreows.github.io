@@ -27,7 +27,8 @@ export const CERTS: CertItem[] = [
     domain: 'AI',
     summary:
       'Applied generative AI workflows, prompt engineering, model evaluation, and responsible deployment practices.',
-    verifyUrl: 'https://www.coursera.org/',
+    verifyUrl:
+      'https://www.coursera.org/account/accomplishments/professional-cert/certificate/1OQ9TJTGOK4J',
     featuredOnHome: true,
   },
   {
@@ -39,7 +40,8 @@ export const CERTS: CertItem[] = [
     domain: 'Security',
     summary:
       'Network security, Linux & SQL security operations, SIEM alert triage, incident response, and Python automation.',
-    verifyUrl: 'https://www.coursera.org/',
+    verifyUrl:
+      'https://www.coursera.org/account/accomplishments/specialization/SGE8D2GK56CF',
     featuredOnHome: true,
   },
 
@@ -49,7 +51,7 @@ export const CERTS: CertItem[] = [
     name: 'Microsoft Azure Fundamentals (AZ-900)',
     issuer: 'Microsoft',
     status: 'in-progress',
-    dateLabel: 'Expected Nov 2026',
+    dateLabel: 'Expected Dec 2026',
     domain: 'Cloud',
     summary:
       'Core cloud concepts, Azure compute/networking/storage architecture, Entra ID governance, and cost management.',
@@ -60,7 +62,7 @@ export const CERTS: CertItem[] = [
     name: 'CompTIA Security+',
     issuer: 'CompTIA',
     status: 'in-progress',
-    dateLabel: 'Expected Nov 2026',
+    dateLabel: 'Expected Dec 2026',
     domain: 'Security',
     summary:
       'Threats and vulnerabilities, security architecture, zero-trust operations, cryptography, and GRC alignment.',

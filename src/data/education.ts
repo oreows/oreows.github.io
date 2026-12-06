@@ -1,7 +1,7 @@
 // Strictly Purdue University education & coursework data powering `/education/`.
 // Flip `status: 'current'` to `'past'` when a semester concludes.
 
-export type CoursePillar = 'Security' | 'Cloud' | 'AI' | 'Economics' | 'Core';
+export type CoursePillar = 'Security' | 'Cloud' | 'AI' | 'Core';
 export type CourseStatus = 'current' | 'past';
 
 export interface CourseItem {
@@ -28,14 +28,12 @@ export interface EducationOverview {
 export const EDUCATION_OVERVIEW: EducationOverview = {
   institution: 'Purdue University',
   location: 'West Lafayette, IN',
-  degree: 'Bachelor of Science (Placeholder — Update Degree Title)',
-  majors: 'Cybersecurity / Computer Science & Economics (Placeholder — Update Major)',
-  minors: 'Cloud Computing / Mathematics (Optional Placeholder)',
-  expectedGraduation: 'May 2030 (Placeholder)',
-  gpa: '— / 4.00 (Optional Slot)',
-  honors: 'Dean’s List / Honors Slot (Optional)',
+  degree: 'Bachelor of Science',
+  majors: 'Cybersecurity & Network Engineering (Double Major)',
+  minors: 'Mathematical Economics',
+  expectedGraduation: 'May 2030',
   focusSummary:
-    'Combining systems-level security and cloud infrastructure engineering with applied machine learning and empirical economic analysis.',
+    'Pursuing a double major in Cybersecurity and Network Engineering at Purdue Polytechnic Institute, paired with a Mathematical Economics minor.',
 };
 
 export const COURSE_PILLARS: readonly ('All' | CoursePillar)[] = [
@@ -43,92 +41,107 @@ export const COURSE_PILLARS: readonly ('All' | CoursePillar)[] = [
   'Security',
   'Cloud',
   'AI',
-  'Economics',
   'Core',
 ] as const;
 
 export const COURSES: CourseItem[] = [
-  // Current Semester Classes
+  // Current Semester Classes (Fall 2026)
   {
-    code: 'CNIT 17600',
-    title: 'Information Technology Architectures (Placeholder)',
-    pillar: 'Core',
-    status: 'current',
-    semester: 'Fall 2026',
-    topics: ['Computer Organization', 'Operating Systems', 'Memory', 'Instruction Sets'],
-  },
-  {
-    code: 'CNIT 24200',
-    title: 'System & Network Administration (Placeholder)',
+    code: 'CNIT 18200',
+    title: 'Systems Development & Organizational Security',
     pillar: 'Security',
     status: 'current',
     semester: 'Fall 2026',
-    topics: ['Active Directory', 'DNS', 'DHCP', 'Linux Administration', 'Group Policy'],
+    topics: ['Organizational Security', 'Systems Development', 'Risk & Governance'],
+  },
+  {
+    code: 'CNIT 17600',
+    title: 'Information Technology Architectures',
+    pillar: 'Core',
+    status: 'current',
+    semester: 'Fall 2026',
+    topics: ['Computer Organization', 'Operating Systems', 'Hardware Architecture'],
+  },
+  {
+    code: 'CNIT 11000',
+    title: 'AI Fundamentals',
+    pillar: 'AI',
+    status: 'current',
+    semester: 'Fall 2026',
+    topics: ['Artificial Intelligence', 'Applied AI Concepts', 'Foundations'],
+  },
+  {
+    code: 'TECH 12000',
+    title: 'Design Thinking in Technology',
+    pillar: 'Core',
+    status: 'current',
+    semester: 'Fall 2026',
+    topics: ['User-Centered Design', 'Prototyping', 'Engineering Problem Solving'],
+  },
+  {
+    code: 'COM 11400',
+    title: 'Fundamentals of Speech Communication',
+    pillar: 'Core',
+    status: 'current',
+    semester: 'Fall 2026',
+    topics: ['Technical Communication', 'Persuasive Speaking', 'Presentations'],
+  },
+  {
+    code: 'EAPS 10500',
+    title: 'The Planets',
+    pillar: 'Core',
+    status: 'current',
+    semester: 'Fall 2026',
+    topics: ['Planetary Science', 'Data & Scientific Reasoning'],
+  },
+
+  // Completed / Purdue-Equivalent Transfer Credit (Technical & Quantitative)
+  {
+    code: 'CS 17700',
+    title: 'Programming with Multimedia Objects',
+    pillar: 'Core',
+    status: 'past',
+    semester: 'Transfer Credit',
+    topics: ['Python', 'Programming Fundamentals', 'Problem Solving'],
+  },
+  {
+    code: 'STAT 30100',
+    title: 'Elementary Statistical Methods',
+    pillar: 'Core',
+    status: 'past',
+    semester: 'Transfer Credit',
+    topics: ['Statistical Inference', 'Probability', 'Hypothesis Testing'],
+  },
+  {
+    code: 'MA 16600',
+    title: 'Analytic Geometry and Calculus II',
+    pillar: 'Core',
+    status: 'past',
+    semester: 'Transfer Credit',
+    topics: ['Integration', 'Series', 'Multivariable Foundations'],
+  },
+  {
+    code: 'MA 16500',
+    title: 'Analytic Geometry and Calculus I',
+    pillar: 'Core',
+    status: 'past',
+    semester: 'Transfer Credit',
+    topics: ['Limits', 'Derivatives', 'Optimization'],
   },
   {
     code: 'ECON 25100',
     title: 'Microeconomics',
-    pillar: 'Economics',
-    status: 'current',
-    semester: 'Fall 2026',
-    topics: ['Consumer Choice', 'Market Equilibrium', 'Game Theory', 'Incentives'],
-  },
-  {
-    code: 'CS 18000',
-    title: 'Problem Solving & Object-Oriented Programming (Placeholder)',
-    pillar: 'Core',
-    status: 'current',
-    semester: 'Fall 2026',
-    topics: ['Java', 'Algorithms', 'Concurrency', 'Data Structures'],
-  },
-
-  // Past Purdue Classes (Demonstrating Search + Pillar Filter)
-  {
-    code: 'CNIT 27000',
-    title: 'Cybersecurity Fundamentals I (Placeholder)',
-    pillar: 'Security',
-    status: 'past',
-    semester: 'Prior Term',
-    topics: ['Risk Management', 'CIA Triad', 'IAM', 'Network Defense', 'Cryptography'],
-  },
-  {
-    code: 'CNIT 34400',
-    title: 'Network Engineering Fundamentals (Placeholder)',
-    pillar: 'Cloud',
-    status: 'past',
-    semester: 'Prior Term',
-    topics: ['TCP/IP', 'VLANs', 'OSPF', 'Subnetting', 'Cloud VPC Routing'],
-  },
-  {
-    code: 'CS 37300',
-    title: 'Data Mining & Machine Learning (Placeholder)',
-    pillar: 'AI',
-    status: 'past',
-    semester: 'Prior Term',
-    topics: ['PyTorch', 'Supervised Learning', 'Clustering', 'Model Evaluation'],
-  },
-  {
-    code: 'ECON 36000',
-    title: 'Econometrics (Placeholder)',
-    pillar: 'Economics',
-    status: 'past',
-    semester: 'Prior Term',
-    topics: ['OLS', 'Panel Data', 'Instrumental Variables', 'R', 'Stata'],
-  },
-  {
-    code: 'MA 26500',
-    title: 'Linear Algebra',
     pillar: 'Core',
     status: 'past',
-    semester: 'Prior Term',
-    topics: ['Eigenvalues', 'Vector Spaces', 'Matrix Factorization', 'SVD'],
+    semester: 'Transfer Credit',
+    topics: ['Market Equilibrium', 'Incentives', 'Mathematical Economics Minor'],
   },
   {
-    code: 'STAT 35000',
-    title: 'Introduction to Statistics',
-    pillar: 'Economics',
+    code: 'ECON 25200',
+    title: 'Macroeconomics',
+    pillar: 'Core',
     status: 'past',
-    semester: 'Prior Term',
-    topics: ['Hypothesis Testing', 'Inference', 'Regression', 'R'],
+    semester: 'Transfer Credit',
+    topics: ['Macroeconomic Policy', 'Growth', 'Mathematical Economics Minor'],
   },
 ];

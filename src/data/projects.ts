@@ -49,17 +49,17 @@ export const TRACKS: Record<ProjectTrack, TrackMeta> = {
     shortTitle: 'Security & Networking',
     eyebrow: 'Track 01 / Defensive & Offensive Systems',
     description:
-      'Enterprise Active Directory hardening, packet telemetry, SIEM detection engineering, and segmented network architectures.',
-    previewTopics: ['Active Directory', 'Wireshark', 'SIEM / Sysmon', 'Cisco IOS'],
+      'OS hardening automation, Active Directory security, packet telemetry, and defensive systems engineering.',
+    previewTopics: ['Linux Hardening', 'Active Directory', 'IAM / PAM', 'Wireshark'],
   },
   cloud: {
     slug: 'cloud',
     title: 'Cloud & Infrastructure',
     shortTitle: 'Cloud',
-    eyebrow: 'Track 02 / Automated Infrastructure',
+    eyebrow: 'Track 02 / Serverless & Automated Infrastructure',
     description:
-      'Reproducible cloud environments built with Infrastructure as Code, least-privilege IAM, and containerized deployment pipelines.',
-    previewTopics: ['AWS', 'Azure', 'Terraform', 'Docker'],
+      'Containerized, cloud-native deployments built on AWS and Azure with Docker, FastAPI, and automated pipelines.',
+    previewTopics: ['AWS Lambda', 'AWS ECR', 'Docker', 'Azure'],
   },
   ai: {
     slug: 'ai',
@@ -67,8 +67,8 @@ export const TRACKS: Record<ProjectTrack, TrackMeta> = {
     shortTitle: 'AI',
     eyebrow: 'Track 03 / Applied Intelligence',
     description:
-      'Grounded retrieval pipelines, anomaly scoring models, and evaluation-driven ML systems built with Python and PyTorch.',
-    previewTopics: ['PyTorch', 'LLMs & RAG', 'Python', 'Evals'],
+      'Applied machine learning pipelines, statistical anomaly detection, and evaluation-driven ML systems in Python.',
+    previewTopics: ['Scikit-Learn', 'Python', 'Pandas', 'NumPy'],
   },
   economics: {
     slug: 'economics',
@@ -76,8 +76,8 @@ export const TRACKS: Record<ProjectTrack, TrackMeta> = {
     shortTitle: 'Economics',
     eyebrow: 'Track 04 / Empirical Analysis',
     description:
-      'Econometric studies, causal inference models, and quantitative briefs connecting macro markets, tech regulation, and incentives.',
-    previewTopics: ['R', 'Econometrics', 'Stata', 'Python'],
+      'Quantitative studies and empirical models connecting mathematical economics, incentives, and technology markets.',
+    previewTopics: ['Econometrics', 'Statistical Analysis', 'Python', 'SQL'],
   },
 };
 
@@ -86,183 +86,124 @@ export const PROJECTS: ProjectItem[] = [
   // TRACK 1: SECURITY & NETWORKING
   // =========================================================================
   {
-    id: 'ad-telemetry-hardening',
-    title: 'Tiered Active Directory & Sysmon Telemetry Lab',
+    id: 'cyberpatriot-hardening-automation',
+    title: 'CyberPatriot Image Hardening Automation',
     track: 'security',
     featured: true,
-    securityCategory: 'Active Directory',
-    problem:
-      'Flat Active Directory domains allow rapid lateral movement and credential dumping when Tier-0 assets share sessions with standard workstations.',
-    setup:
-      'Built an isolated multi-VM Windows Server 2022 + Windows 11 lab enforcing tiered GPO boundaries, LAPS, SMB signing, and a tuned Sysmon configuration shipping logs to a central SIEM.',
-    outcome:
-      'Reduced simulated Kerberoasting and lateral-movement blast radius and surfaced 100% of test credential-access events in custom correlation alerts.',
-    techStack: ['Active Directory', 'Windows Server', 'Sysmon', 'PowerShell', 'Splunk'],
-    diagramLabel: 'Architecture: Tier-0 / Tier-1 / Tier-2 AD Forest + Log Forwarder',
-    githubUrl: 'https://github.com/oreows',
-    caseStudySlug: 'tiered-active-directory-telemetry-lab',
-    date: '2026',
-  },
-  {
-    id: 'enterprise-vlan-segmentation',
-    title: 'Zero-Trust Campus VLAN & Firewall Segmentation',
-    track: 'security',
-    securityCategory: 'Networking',
-    problem:
-      'Unsegmented lab subnets expose management interfaces and IoT endpoints directly to workstation broadcast domains.',
-    setup:
-      'Designed an 802.1Q trunked topology with dedicated Management, User, DMZ, and Telemetry VLANs enforced by stateful pfSense rules and Cisco ACLs.',
-    outcome:
-      'Eliminated cross-VLAN east-west reachability for non-whitelisted ports while maintaining sub-millisecond routed throughput in packet captures.',
-    techStack: ['Cisco IOS', 'pfSense', 'Wireshark', '802.1Q VLANs', 'ACLs'],
-    githubUrl: 'https://github.com/oreows',
-    date: '2025',
-  },
-  {
-    id: 'pcap-beacon-detector',
-    title: 'Automated PCAP C2 Beaconing & DNS Tunnel Triage',
-    track: 'security',
     securityCategory: 'Defense / SIEM',
     problem:
-      'Manual packet inspection during incident response is slow when low-and-slow periodic beacons hide inside noisy HTTP/DNS traffic.',
+      'Manual OS hardening during live CyberPatriot competition rounds took ~60 minutes and risked missed security baselines under strict time limits.',
     setup:
-      'Authored a Python + Scapy pipeline computing inter-arrival jitter variance, payload Shannon entropy, and NXDOMAIN bursts across exported PCAPs.',
+      'Led a cross-platform team to build a multi-OS (Linux & Windows) security automation framework synthesized from 5 years of threat intel and checklists, managing Python/Bash Linux scripts and QA-testing inside custom VMs.',
     outcome:
-      'Flagged synthetic Cobalt-style jitter beacons and high-entropy DNS exfiltration flows in under 3 seconds per 250 MB capture.',
-    techStack: ['Python', 'Wireshark', 'Scapy', 'TShark', 'DNS'],
-    githubUrl: 'https://github.com/oreows',
-    date: '2025',
-  },
-  {
-    id: 'purple-team-enumeration-harness',
-    title: 'Controlled Enumeration & Hardening Audit Suite',
-    track: 'security',
-    securityCategory: 'Offensive',
-    problem:
-      'Competition checklists often miss subtle privilege-escalation paths such as unquoted service paths, weak sudoers rules, and stale cron permissions.',
-    setup:
-      'Combined Nmap service profiling with custom Bash/PowerShell audit scripts to validate posture before and after system hardening.',
-    outcome:
-      'Cut baseline host audit turnaround time by ~65% across multi-OS Linux and Windows competition images.',
-    techStack: ['Nmap', 'Linux', 'Bash', 'PowerShell', 'CIS Benchmarks'],
-    githubUrl: 'https://github.com/oreows',
-    date: '2025',
+      'Cut live system hardening time by 83% (60 mins → 10 mins) with automated enforcement of IAM protocols, PAM password policies, and strict firewall rules.',
+    techStack: ['Linux', 'Python', 'Bash', 'IAM', 'PAM', 'Firewalls', 'VMware'],
+    githubUrl: 'https://github.com/oreows', // Swap for direct repo URL if public
+    date: 'Aug 2025 – Oct 2025',
   },
 
   // =========================================================================
   // TRACK 2: CLOUD & INFRASTRUCTURE
   // =========================================================================
   {
-    id: 'terraform-zero-trust-vpc',
-    title: 'Terraform Multi-Tier AWS VPC & GuardDuty Pipeline',
+    id: 'cloud-native-ml-ids',
+    title: 'Cloud-Native ML Intrusion Detection System',
     track: 'cloud',
     featured: true,
     problem:
-      'Manually provisioned cloud sandboxes frequently drift into overly permissive security groups, public S3 buckets, and unlogged IAM actions.',
+      'Needed real-time network anomaly detection capable of classifying DDoS and intrusion traffic without provisioning or managing dedicated always-on servers.',
     setup:
-      'Codified a reusable Terraform module deploying public/private subnets, NAT gateway routing, least-privilege IAM roles, VPC Flow Logs, and encrypted S3 state.',
+      'Architected a serverless IDS using FastAPI, Mangum, and AWS Lambda running a Scikit-Learn pipeline trained on CIC-IDS2017 (80+ features). Containerized with Docker (disabling BuildKit OCI provenance for Docker v2 Schema 2 compatibility on AWS ECR) and built a Python statistical traffic simulator for QA.',
     outcome:
-      'Delivered deterministic spin-up and teardown in under 4 minutes with automated static policy checks blocking public ingress misconfigurations.',
-    techStack: ['Terraform', 'AWS VPC', 'IAM', 'CloudTrail', 'GitHub Actions'],
-    diagramLabel: 'Architecture: Public ALB → Private App Subnets → Isolated Data Tier',
-    githubUrl: 'https://github.com/oreows',
-    caseStudySlug: 'terraform-zero-trust-vpc',
-    date: '2026',
-  },
-  {
-    id: 'containerized-honeypot-stack',
-    title: 'Dockerized Telemetry & Honeypot Collector Stack',
-    track: 'cloud',
-    problem:
-      'Spinning up reproducible security observation nodes across cloud VMs requires consistent isolation and log forwarding.',
-    setup:
-      'Packaged Cowrie SSH/Telnet traps, Filebeat shippers, and a lightweight dashboard inside hardened rootless Docker Compose definitions.',
-    outcome:
-      'Deployed clean observation nodes in minutes with automated log rotation and zero host-level package clutter.',
-    techStack: ['Docker', 'Linux', 'Filebeat', 'YAML', 'Networking'],
-    githubUrl: 'https://github.com/oreows',
-    date: '2025',
-  },
-  {
-    id: 'azure-hybrid-identity-sandbox',
-    title: 'Azure Entra ID & Conditional Access Lab Blueprint',
-    track: 'cloud',
-    problem:
-      'Hybrid organizations struggle to enforce MFA and device-compliance policies uniformly across cloud SaaS and on-prem resources.',
-    setup:
-      'Modeled an Azure Virtual Network paired with Entra ID role-based access control, conditional access policy templates, and resource-lock guardrails.',
-    outcome:
-      'Produced a documented reference architecture aligned with AZ-900 governance and zero-trust identity principles.',
-    techStack: ['Microsoft Azure', 'Entra ID', 'RBAC', 'VNets'],
-    githubUrl: 'https://github.com/oreows',
-    date: '2026',
+      'Achieved 95%+ classification accuracy with a verified round-trip cloud API latency of <120ms under synthetic DDoS streams.',
+    techStack: ['AWS Lambda', 'AWS ECR', 'Docker', 'FastAPI', 'Scikit-Learn', 'Python', 'Pandas', 'NumPy'],
+    githubUrl: 'https://github.com/oreows', // Swap for direct repo URL if public
+    date: 'Jun 2025 – Dec 2025',
   },
 
   // =========================================================================
   // TRACK 3: AI & MACHINE LEARNING
+  // Add AI/ML projects here as you build them (or move `cloud-native-ml-ids` to track: 'ai').
   // =========================================================================
   {
-    id: 'sec-compliance-rag',
-    title: 'Citation-Grounded Security Policy & NIST RAG Assistant',
+    id: 'f1-2024-monza-strategy-optimization',
+    title: '2024 Italian Grand Prix Pit Strategy Optimization',
     track: 'ai',
     featured: true,
     problem:
-      'General-purpose LLMs frequently hallucinate control IDs when engineers query dense NIST SP 800-53 or CIS benchmark PDFs.',
+      'Formula 1 race strategy requires balancing tire degradation against fuel-load weight reduction and ~25-second pit-lane losses—a trade-off that decided Charles Leclerc’s upset 1-stop victory at Monza over McLaren’s 2-stop strategy.',
     setup:
-      'Implemented a hybrid BM25 + dense-vector retrieval pipeline with section-aware chunking, strict citation formatting, and an automated faithfulness eval suite.',
+      'Modeled fuel-burn pace gains via linear regression on Lando Norris’s back-to-back hard stints, fitted 4th-degree polynomial degradation curves to Leclerc’s FP1/FP2 medium runs, transformed them for hard compounds using Pirelli durability ratios, and minimized total 53-lap race time via integral calculus.',
     outcome:
-      'Achieved high citation precision across test compliance queries while rejecting out-of-scope prompts with explicit abstention.',
-    techStack: ['Python', 'PyTorch', 'RAG', 'Vector Search', 'Evaluations'],
-    diagramLabel: 'Pipeline: Document Chunker → Hybrid Retriever → Grounded Generator',
-    githubUrl: 'https://github.com/oreows',
-    date: '2026',
+      'Both Medium→Hard and Hard→Medium optimizations converged on Lap 15 as the optimal pit window—matching the exact lap Leclerc pitted in real life to win the 2024 Italian Grand Prix.',
+    techStack: ['Regression Modeling', 'Calculus Optimization', 'Statistical Analysis', 'F1 Telemetry'],
+    diagramLabel: 'Model: Polynomial Tire Degradation + Fuel Burn → Integral Minimization (p ≈ Lap 15)',
+    caseStudySlug: 'f1-2024-monza-strategy-optimization',
+    date: '2024',
   },
-  {
-    id: 'netflow-anomaly-autoencoder',
-    title: 'Unsupervised NetFlow Anomaly Scoring with PyTorch',
-    track: 'ai',
-    problem:
-      'Signature-based IDS rules miss novel volumetric or timing anomalies when labeled attack telemetry is scarce.',
-    setup:
-      'Trained a PyTorch tabular autoencoder on normalized benign flow features (bytes, packet rates, duration, flag ratios) to score reconstruction error.',
-    outcome:
-      'Separated synthetic scan and exfiltration bursts from baseline traffic with calibrated precision-recall thresholds.',
-    techStack: ['PyTorch', 'Python', 'scikit-learn', 'Pandas'],
-    githubUrl: 'https://github.com/oreows',
-    date: '2025',
-  },
-
   // =========================================================================
   // TRACK 4: ECONOMICS & QUANTITATIVE POLICY
+  // Add quantitative economics projects here as you build them.
   // =========================================================================
   {
-    id: 'cloud-concentration-market-power',
-    title: 'Empirical Analysis of Cloud Hyperscaler Pricing & Switching Costs',
+    id: 'nclh-citadel-stock-pitch',
+    title: 'NCLH Long Equity Pitch & Monte Carlo Valuation Model (Citadel Competition)',
     track: 'economics',
     featured: true,
     problem:
-      'Egress fee structures and proprietary managed services create lock-in dynamics that complicate antitrust and enterprise procurement modeling.',
+      'Norwegian Cruise Line Holdings (NYSE: NCLH) traded at a distressed 8.7x 2026E EV/EBITDA ($15.14/share, 20.7% short interest) as the market conflated peak 5.3x–6.0x leverage and transient core-brand execution errors with permanent structural impairment.',
     setup:
-      'Constructed a panel dataset of regional compute, storage, and egress pricing schedules and modeled multi-cloud switching cost elasticity in R.',
+      'Built a 5-year (2026E–2030E) three-scenario operating, comps, and liquidity-covenant model (25/30/45 Bear/Base/Bull weighting) benchmarked against RCL and CCL, then stress-tested the $0 bear-case floor via a 100,000-path Monte Carlo simulation and option-implied GBM model.',
     outcome:
-      'Delivered a reproducible quantitative brief illustrating how data-gravity thresholds alter optimal multi-cloud allocation.',
-    techStack: ['R', 'Econometrics', 'Tidyverse', 'Panel Data', 'LaTeX'],
-    diagramLabel: 'Empirical Report: Cross-Region Egress Elasticity & Lock-In Curves',
-    githubUrl: 'https://github.com/oreows',
-    date: '2026',
+      'Established a probability-weighted 12-month price target of $18.94 (+25.1% upside), corroborated within $0.53 by the Monte Carlo expected value ($19.47) and showing breakeven at just ~15% bull probability.',
+    techStack: ['Financial Modeling', 'EV/EBITDA Comps', 'Monte Carlo', 'GBM', 'Excel', 'Python'],
+    diagramLabel: 'Model: 3-Scenario Valuation ($18.94 Target) + 100k-Run Monte Carlo / GBM Backtest',
+    githubUrl: 'https://github.com/tandonlurk/ArkhamKnights',
+    caseStudySlug: 'nclh-citadel-stock-pitch',
+    date: 'Oct 2026',
   },
   {
-    id: 'breach-disclosure-event-study',
-    title: 'Cyber Breach Disclosure Timing & Equity Volatility Event Study',
+    id: 'us-auto-tariffs-trade-policy',
+    title: 'U.S. 25% Auto Tariffs & North American Trade Interdependence',
     track: 'economics',
     problem:
-      'Mandatory 4-day disclosure rules aim to reduce information asymmetry, yet short-window market reactions vary sharply by sector and severity.',
+      'A widening trade deficit and heavy reliance on imported vehicles and parts prompted a 25% U.S. tariff aimed at reviving domestic auto manufacturing—creating complex trade-offs across integrated North American supply chains.',
     setup:
-      'Ran a Fama-French market-model abnormal-return event study in Python and Stata across disclosed public-firm security incidents.',
+      'Modeled the U.S. automotive market under free trade versus a 25% import tariff (world supply shift from S_World to S_World + Tariff), mapping domestic output expansion (Q1 → Q2), demand contraction (Q4 → Q3), tariff revenue, and deadweight loss.',
     outcome:
-      'Quantified cumulative abnormal return (CAR) dispersion across [-5, +10] trading windows and documented sensitivity to incident disclosure clarity.',
-    techStack: ['Python', 'Stata', 'SQL', 'Event Study', 'Statsmodels'],
-    githubUrl: 'https://github.com/oreows',
-    date: '2025',
+      'Evaluated short-term domestic producer protection against long-term risks of retaliatory tariffs, cost-push inflation for consumers, supply-chain disruption, and inefficient resource allocation.',
+    techStack: ['International Trade', 'Tariff Modeling', 'Deadweight Loss', 'Policy Analysis'],
+    diagramLabel: 'Model: U.S. Auto Trade Equilibrium — Free Trade vs. 25% Tariff',
+    demoUrl: '/docs/economics-ia-portfolio.pdf',
+    date: 'Apr 2025',
   },
+  {
+    id: 'rbi-monetary-policy-rate-cut',
+    title: 'Reserve Bank of India Repo Rate Cut & Neutral Policy Stance',
+    track: 'economics',
+    problem:
+      'Slowing GDP growth (6.4% forecast) alongside easing retail inflation forced the Reserve Bank of India (RBI) to balance stimulating aggregate demand against re-igniting inflation and weakening the rupee.',
+    setup:
+      'Analyzed the RBI’s 25 bps repo rate cut to 6.25% using a limited-reserves Money Market model (MS0 → MS1, lowering nominal rates i0 → i1) paired with an AS-AD framework illustrating rightward aggregate demand expansion.',
+    outcome:
+      'Demonstrated how pairing a measured rate cut with a "neutral" forward stance helps close a recessionary gap while preserving central bank credibility and policy flexibility against global volatility.',
+    techStack: ['Macroeconomics', 'Monetary Policy', 'Money Market', 'AS-AD Model'],
+    demoUrl: '/docs/economics-ia-portfolio.pdf',
+    date: 'Mar 2025',
+  },
+  {
+    id: 'uk-early-years-subsidy-intervention',
+    title: 'UK £126M Early Years Funding & Positive Externality Intervention',
+    track: 'economics',
+    problem:
+      'Early childhood support services generate major long-term societal gains (health, productivity, lower crime) but are under-consumed in a free market because private decisions ignore external social benefits.',
+    setup:
+      'Modeled early years support as a merit good with positive consumption externalities (MSB > MPB) and analyzed the UK’s £126M allocation as a producer subsidy shifting supply (S = MSC → S_Subsidy) toward the socially optimal output.',
+    outcome:
+      'Weighed potential long-term welfare gains against taxpayer opportunity costs (infrastructure, healthcare), measurement difficulty, and the risk of long-term provider dependence on government subsidies.',
+    techStack: ['Microeconomics', 'Market Failure', 'Externalities', 'Public Policy'],
+    demoUrl: '/docs/economics-ia-portfolio.pdf',
+    date: 'Feb 2025',
+  },
+
 ];

@@ -16,60 +16,23 @@ export interface ResearchItem {
 
 export const RESEARCH: ResearchItem[] = [
   {
-    id: 'ad-lateral-movement-telemetry',
+    id: 'bayesian-vs-kmeans-ids-anomaly-detection',
     title:
-      'Quantifying Detection Coverage Across Tiered Active Directory Authentication Boundaries (Placeholder)',
+      'Comparative Effectiveness of Bayesian Networks and k-means Clustering for Anomaly Detection in High-Dimensional Cybersecurity Data',
     authors: ['Gautam Arunkumar'],
-    venue: 'Independent Systems & Security Technical Report',
-    year: '2026',
-    status: 'Preprint / Working Paper',
-    abstract:
-      'Enterprise Windows domains frequently rely on default event-logging policies that obscure early-stage Kerberoasting and session-hijacking telemetry. This technical report evaluates a tiered administrative model paired with targeted Sysmon event filtering to measure alert signal-to-noise ratios without overwhelming SIEM ingestion budgets.',
-    tags: ['Active Directory', 'Sysmon', 'Detection Engineering', 'SIEM'],
-    pdfUrl: '/resume.pdf',
-    codeUrl: 'https://github.com/oreows',
-    bibtex: `@techreport{arunkumar2026adtelemetry,
-  author      = {Arunkumar, Gautam},
-  title       = {Quantifying Detection Coverage Across Tiered Active Directory Authentication Boundaries},
-  institution = {Purdue University (Independent Study)},
-  year        = {2026}
-}`,
-  },
-  {
-    id: 'cloud-egress-economics',
-    title:
-      'Data Gravity and Egress Fee Asymmetry in Multi-Cloud Infrastructure Markets (Placeholder)',
-    authors: ['Gautam Arunkumar'],
-    venue: 'Undergraduate Economics & Cloud Policy Brief',
-    year: '2026',
-    status: 'Working Paper',
-    abstract:
-      'Zero-egress peering proposals and cloud infrastructure bundling alter enterprise switching behavior between hyperscalers. Using publicly posted regional bandwidth schedules, this brief models how data-gravity thresholds shape equilibrium multi-cloud adoption for data-intensive AI workloads.',
-    tags: ['Economics', 'Cloud Markets', 'Industrial Organization'],
-    codeUrl: 'https://github.com/oreows',
-    bibtex: `@unpublished{arunkumar2026cloudegress,
-  author = {Arunkumar, Gautam},
-  title  = {Data Gravity and Egress Fee Asymmetry in Multi-Cloud Infrastructure Markets},
-  year   = {2026},
-  note   = {Working paper, West Lafayette, IN}
-}`,
-  },
-  {
-    id: 'rag-control-mapping',
-    title:
-      'Evaluating Citation Faithfulness in Retrieval-Augmented Compliance Assistants (Placeholder)',
-    authors: ['Gautam Arunkumar'],
-    venue: 'Applied AI Technical Note',
+    venue: 'IB Computer Science Extended Essay',
     year: '2025',
-    status: 'Technical Note',
+    status: 'Completed Paper',
     abstract:
-      'Retrieval-augmented generation systems tasked with regulatory or cybersecurity control mapping risk subtle misattribution between adjacent control families. We compare lexical BM25, dense bi-encoder, and hybrid reranking pipelines on a curated benchmark of NIST SP 800-53 queries.',
-    tags: ['AI / ML', 'RAG', 'Evaluation', 'Security Compliance'],
-    codeUrl: 'https://github.com/oreows',
-    bibtex: `@misc{arunkumar2025ragcompliance,
+      'Intrusion Detection Systems (IDS) increasingly rely on machine learning to identify malicious network traffic beyond static rule-based signatures. This study empirically compares probabilistic Bayesian Networks (implemented via Gaussian Naive Bayes) against deterministic k-means clustering across 30 independent cross-dataset generalization trials on the high-dimensional CIC-IDS2017 dataset. Evaluating stratified 70/30 splits and average confusion matrices across 8 traffic captures, Bayesian Networks outperformed k-means clustering with an 85.31% mean accuracy (15,337 avg. false positives) compared to 76.10% for k-means (45,063 avg. false positives), demonstrating stronger resilience to the curse of dimensionality and non-spherical attack distributions.',
+    tags: ['Cybersecurity', 'Anomaly Detection', 'Bayesian Networks', 'k-means', 'CIC-IDS2017', 'Scikit-Learn'],
+    pdfUrl: '/docs/bayesian-vs-kmeans-ids-research.pdf',
+    codeUrl: 'https://github.com/oreows/ExtendedEssay.git', // Temporary link — swap for direct repo URL once uploaded
+    bibtex: `@misc{arunkumar2025bayesiankmeans,
   author = {Arunkumar, Gautam},
-  title  = {Evaluating Citation Faithfulness in Retrieval-Augmented Compliance Assistants},
-  year   = {2025}
+  title  = {Comparative Effectiveness of Bayesian Networks and k-means Clustering for Anomaly Detection in High-Dimensional Cybersecurity Data},
+  year   = {2025},
+  note   = {IB Computer Science Extended Essay}
 }`,
   },
 ];

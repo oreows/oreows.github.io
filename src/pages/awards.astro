@@ -8,7 +8,7 @@ const otherAwards = AWARDS.filter((a) => !a.featured);
 
 <BaseLayout
   title="Awards"
-  description="Hall of Fame featuring AFA CyberPatriot Platinum competition honors and future collegiate awards."
+  description="Hall of Fame featuring AFA CyberPatriot Platinum, 1st Place at UCLA LA CTF, and FBLA state honors."
 >
   <section class="border-b border-[#26262B] py-14 sm:py-20">
     <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
@@ -18,7 +18,7 @@ const otherAwards = AWARDS.filter((a) => !a.featured);
           Awards &amp; Distinctions
         </h1>
         <p class="text-base leading-relaxed text-[#A1A1AA] sm:text-lg">
-          Competitive cyber defense milestones and upcoming collegiate honors.
+          National cyber defense milestones, collegiate CTF placements, and state competition honors.
         </p>
       </div>
     </div>
@@ -63,12 +63,25 @@ const otherAwards = AWARDS.filter((a) => !a.featured);
                 </div>
               ))}
             </div>
+
+            {featuredAward.link && (
+              <div class="mt-6">
+                <a
+                  href={featuredAward.link.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex items-center font-mono text-xs font-medium text-[#CFB991] transition-opacity hover:opacity-80"
+                >
+                  {featuredAward.link.label}
+                </a>
+              </div>
+            )}
           </article>
         )
       }
 
-      {/* Additional / Placeholder Milestone Grid */}
-      <div class="grid gap-6 md:grid-cols-3">
+      {/* Additional Awards Grid (Balanced 2x2 on Desktop) */}
+      <div class="grid gap-6 md:grid-cols-2">
         {
           otherAwards.map((award, idx) => (
             <article
@@ -88,7 +101,6 @@ const otherAwards = AWARDS.filter((a) => !a.featured);
                   </span>
                   <span class="font-mono text-xs text-[#A1A1AA]">{award.timeframe}</span>
                 </div>
-
                 <h3 class="mt-4 font-display text-xl font-bold text-[#F4F4F5]">
                   {award.title}
                 </h3>
@@ -98,10 +110,23 @@ const otherAwards = AWARDS.filter((a) => !a.featured);
                 </p>
               </div>
 
-              <div class="mt-6 flex flex-wrap gap-1.5 border-t border-[#26262B] pt-4">
-                {award.highlights.map((h) => (
-                  <span class="pill-tag">{h}</span>
-                ))}
+              <div class="mt-6 space-y-4 border-t border-[#26262B] pt-4">
+                <div class="flex flex-wrap gap-1.5">
+                  {award.highlights.map((h) => (
+                    <span class="pill-tag">{h}</span>
+                  ))}
+                </div>
+
+                {award.link && (
+                  <a
+                    href={award.link.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="inline-flex items-center font-mono text-xs font-medium text-[#CFB991] transition-opacity hover:opacity-80"
+                  >
+                    {award.link.label}
+                  </a>
+                )}
               </div>
             </article>
           ))

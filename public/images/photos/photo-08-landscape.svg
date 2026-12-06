@@ -1,7 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 820" fill="none">
-  <rect width="1200" height="820" fill="#151518"/>
-  <rect x="36" y="36" width="1128" height="748" stroke="#26262B" stroke-width="2"/>
-  <path d="M80 460 Q360 420 600 460 T1120 460" stroke="#CFB991" stroke-width="2" stroke-opacity="0.7"/>
-  <path d="M80 520 Q360 480 600 520 T1120 520" stroke="#F4F4F5" stroke-width="1.5" stroke-opacity="0.25"/>
-  <text x="72" y="740" font-family="monospace" font-size="22" fill="#CFB991">FRAME 08 // LANDSCAPE</text>
-</svg>
